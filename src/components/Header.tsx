@@ -12,7 +12,7 @@ import {
   Truck,
   X,
 } from 'lucide-react';
-import { DEPARTMENTS, DepartmentId } from '../data/catalog';
+import { DEPARTMENTS, DepartmentId, getDepartmentRoute } from '../data/catalog';
 import { useRouter } from '../context/RouterContext';
 import { useCart } from '../context/CartContext';
 import { useLenis } from '../context/LenisContext';
@@ -20,8 +20,6 @@ import { useNativeDialog } from '../hooks/useNativeDialog';
 import { assetUrl } from '../utils/format';
 
 interface HeaderProps {
-  activeDepartment: DepartmentId | 'Todos';
-  onSelectDepartment: (dept: DepartmentId | 'Todos') => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
 }
@@ -47,12 +45,10 @@ const MEGAMENU_GROUPS: {
 ];
 
 export const Header: React.FC<HeaderProps> = ({
-  activeDepartment,
-  onSelectDepartment,
   searchQuery,
   onSearchChange,
 }) => {
-  const { route, activeLanding, navigate } = useRouter();
+  const { route, activeLanding, activeCategory, navigate } = useRouter();
   const { totalItems, openDrawer } = useCart();
   const { scrollToId } = useLenis();
 
@@ -118,14 +114,9 @@ export const Header: React.FC<HeaderProps> = ({
   }, [route]);
 
   const handleDepartmentClick = (dept: DepartmentId) => {
-    onSelectDepartment(dept);
     setMegaMenuOpen(false);
     setMobileMenuOpen(false);
-    if (route !== '/') {
-      navigate('/', { anchor: 'catalogo' });
-    } else {
-      scrollToId('catalogo');
-    }
+    navigate(getDepartmentRoute(dept));
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -194,7 +185,6 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onSelectDepartment('Todos');
                   onSearchChange('');
                   setMegaMenuOpen(false);
                   navigate('/');
@@ -238,12 +228,13 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
 
               {QUICK_NAV_DEPTS.map((deptId) => {
-                const isActive = activeDepartment === deptId;
+                const isActive = activeCategory?.id === deptId;
                 return (
                   <button
                     key={deptId}
                     type="button"
                     onClick={() => handleDepartmentClick(deptId)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
                       isActive
                         ? 'bg-[#0E0E10] font-semibold text-[#FFFFFF]'
@@ -333,7 +324,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <ul className="mt-3 space-y-1">
                         {group.items.map((deptId) => {
                           const meta = DEPARTMENTS.find((d) => d.id === deptId);
-                          const isSelected = activeDepartment === deptId;
+                          const isSelected = activeCategory?.id === deptId;
                           return (
                             <li key={deptId}>
                               <button
@@ -432,9 +423,12 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      onSelectDepartment('Todos');
                       setMegaMenuOpen(false);
-                      scrollToId('catalogo');
+                      if (route !== '/') {
+                        navigate('/', { anchor: 'catalogo' });
+                      } else {
+                        scrollToId('catalogo');
+                      }
                     }}
                     className="inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#18181B]"
                   >
@@ -588,12 +582,15 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    onSelectDepartment('Todos');
                     setMobileMenuOpen(false);
-                    scrollToId('catalogo');
+                    if (route !== '/') {
+                      navigate('/', { anchor: 'catalogo' });
+                    } else {
+                      scrollToId('catalogo');
+                    }
                   }}
                   className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors ${
-                    activeDepartment === 'Todos'
+                    route === '/'
                       ? 'bg-[#0E0E10] text-[#FFFFFF]'
                       : 'text-[#0E0E10] hover:bg-[#F6F6F7]'
                   }`}
@@ -602,22 +599,26 @@ export const Header: React.FC<HeaderProps> = ({
                   <ChevronRight className="h-4 w-4 opacity-60" aria-hidden="true" />
                 </button>
               </li>
-              {DEPARTMENTS.map((dept) => (
-                <li key={dept.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleDepartmentClick(dept.id)}
-                    className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-medium transition-colors ${
-                      activeDepartment === dept.id
-                        ? 'bg-[#0E0E10] font-semibold text-[#FFFFFF]'
-                        : 'text-[#0E0E10] hover:bg-[#F6F6F7]'
-                    }`}
-                  >
-                    <span>{dept.label}</span>
-                    <ChevronRight className="h-4 w-4 opacity-60" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
+              {DEPARTMENTS.map((dept) => {
+                const isSelected = activeCategory?.id === dept.id;
+                return (
+                  <li key={dept.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleDepartmentClick(dept.id)}
+                      aria-current={isSelected ? 'page' : undefined}
+                      className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-medium transition-colors ${
+                        isSelected
+                          ? 'bg-[#0E0E10] font-semibold text-[#FFFFFF]'
+                          : 'text-[#0E0E10] hover:bg-[#F6F6F7]'
+                      }`}
+                    >
+                      <span>{dept.label}</span>
+                      <ChevronRight className="h-4 w-4 opacity-60" aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
 
             <button

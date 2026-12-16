@@ -14,6 +14,7 @@ export type DepartmentId =
 
 export interface DepartmentMeta {
   id: DepartmentId;
+  slug: string;
   label: string;
   tagline: string;
   group: 'Casa y Exterior' | 'Bienestar y Estilo' | 'Uso Diario y Familia';
@@ -22,65 +23,92 @@ export interface DepartmentMeta {
 export const DEPARTMENTS: DepartmentMeta[] = [
   {
     id: 'Hogar',
+    slug: 'hogar',
     label: 'Hogar',
     tagline: 'Cocina sin humo e iluminación práctica',
     group: 'Casa y Exterior',
   },
   {
     id: 'Salud',
+    slug: 'salud',
     label: 'Salud',
     tagline: 'Descanso infantil y alivio muscular',
     group: 'Bienestar y Estilo',
   },
   {
     id: 'Para ella',
+    slug: 'para-ella',
     label: 'Para ella',
     tagline: 'Organización y accesorios de diario',
     group: 'Bienestar y Estilo',
   },
   {
     id: 'Semillas',
+    slug: 'semillas',
     label: 'Semillas',
     tagline: 'Cultivo doméstico en balcón o cocina',
     group: 'Casa y Exterior',
   },
   {
     id: 'Tecnología',
+    slug: 'tecnologia',
     label: 'Tecnología',
     tagline: 'Carga inalámbrica y orden sin cables',
     group: 'Uso Diario y Familia',
   },
   {
     id: 'Para tu vehículo',
+    slug: 'para-tu-vehiculo',
     label: 'Para tu vehículo',
     tagline: 'Compresores portátiles y seguridad vial',
     group: 'Uso Diario y Familia',
   },
   {
     id: 'Cuidado Personal',
+    slug: 'cuidado-personal',
     label: 'Cuidado Personal',
     tagline: 'Peinado iónico rápido y rutina diaria',
     group: 'Bienestar y Estilo',
   },
   {
     id: 'Calzado Ortopédico',
+    slug: 'calzado-ortopedico',
     label: 'Calzado Ortopédico',
     tagline: 'Pisada anatómica y descarga plantar',
     group: 'Bienestar y Estilo',
   },
   {
     id: 'Para tu mascota',
+    slug: 'para-tu-mascota',
     label: 'Para tu mascota',
     tagline: 'Bebederos filtrados y descanso animal',
     group: 'Uso Diario y Familia',
   },
   {
     id: 'Juguetes',
+    slug: 'juguetes',
     label: 'Juguetes',
     tagline: 'Juego creativo sin pantallas en casa',
     group: 'Uso Diario y Familia',
   },
 ];
+
+export function getDepartmentBySlug(slug: string): DepartmentMeta | null {
+  const normalized = slug.trim().toLowerCase();
+  if (!normalized) return null;
+  return DEPARTMENTS.find((dept) => dept.slug === normalized) ?? null;
+}
+
+export function getDepartmentRoute(deptName: DepartmentId | string): AppRoute {
+  const normalized = deptName.trim().toLowerCase();
+  const match = DEPARTMENTS.find(
+    (dept) =>
+      dept.id.toLowerCase() === normalized ||
+      dept.label.toLowerCase() === normalized ||
+      dept.slug === normalized
+  );
+  return match ? `/categoria/${match.slug}` : '/';
+}
 
 export type ProductVisualKey =
   | 'brasa'

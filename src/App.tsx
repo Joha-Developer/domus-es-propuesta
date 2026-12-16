@@ -2,31 +2,27 @@ import React, { useState } from 'react';
 import { CartProvider } from './context/CartContext';
 import { LenisProvider } from './context/LenisContext';
 import { RouterProvider, useRouter } from './context/RouterContext';
-import { DepartmentId } from './data/catalog';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { ProposalToolbar } from './components/ProposalToolbar';
 import { ProductLandingTemplate } from './components/ProductLandingTemplate';
+import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
 
 const AppShell: React.FC = () => {
-  const { route, activeLanding, activeInfoPage } = useRouter();
-  const [activeDepartment, setActiveDepartment] = useState<DepartmentId | 'Todos'>('Todos');
+  const { route, activeLanding, activeInfoPage, activeCategory } = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [stickyLandingVisible, setStickyLandingVisible] = useState(false);
 
   const handleClearFilters = () => {
-    setActiveDepartment('Todos');
     setSearchQuery('');
   };
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#FFFFFF] text-[#0E0E10]">
       <Header
-        activeDepartment={activeDepartment}
-        onSelectDepartment={setActiveDepartment}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
@@ -34,10 +30,10 @@ const AppShell: React.FC = () => {
       <div className="flex-1">
         {activeInfoPage ? (
           <InfoPage config={activeInfoPage} />
+        ) : activeCategory ? (
+          <CategoryPage category={activeCategory} />
         ) : route === '/' || !activeLanding ? (
           <HomePage
-            activeDepartment={activeDepartment}
-            onSelectDepartment={setActiveDepartment}
             searchQuery={searchQuery}
             onClearFilters={handleClearFilters}
           />
@@ -49,7 +45,7 @@ const AppShell: React.FC = () => {
         )}
       </div>
 
-      <Footer onSelectDepartment={setActiveDepartment} />
+      <Footer />
 
       <CartDrawer />
       <ProposalToolbar liftForStickyCta={Boolean(activeLanding) && stickyLandingVisible} />

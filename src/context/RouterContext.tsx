@@ -1,16 +1,18 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { DepartmentMeta, getDepartmentBySlug } from '../data/catalog';
 import { getInfoPageByRoute, InfoPageConfig } from '../data/infoPages';
 import { extractLandingSlug, getLandingByRoute } from '../data/landings';
 import { ProductLandingConfig } from '../data/landingTypes';
 import { useLenis } from './LenisContext';
 
-export type RoutePath = '/' | `/${string}` | `/producto/${string}`;
+export type RoutePath = '/' | `/${string}` | `/producto/${string}` | `/categoria/${string}`;
 export type AppRoute = RoutePath;
 
 interface RouterContextValue {
   route: RoutePath;
   activeLanding: ProductLandingConfig | null;
   activeInfoPage: InfoPageConfig | null;
+  activeCategory: DepartmentMeta | null;
   navigate: (to: RoutePath, options?: { anchor?: string }) => void;
 }
 
@@ -30,12 +32,25 @@ function withBase(routePath: RoutePath): string {
   return BASE_PREFIX ? `${BASE_PREFIX}${routePath}` : routePath;
 }
 
+function extractCategorySlug(rawPath: string): string | null {
+  const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
+  if (!clean.startsWith('/categoria/')) return null;
+  const slug = clean.slice('/categoria/'.length);
+  if (!slug || slug.includes('/')) return null;
+  return getDepartmentBySlug(slug)?.slug ?? null;
+}
+
 function normalizeRoute(rawPath: string): RoutePath {
   const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
   if (clean === '/') return '/';
 
   if (getInfoPageByRoute(clean)) {
     return clean as RoutePath;
+  }
+
+  const categorySlug = extractCategorySlug(clean);
+  if (categorySlug) {
+    return `/categoria/${categorySlug}`;
   }
 
   const slug = extractLandingSlug(clean);
@@ -59,6 +74,10 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const activeLanding = useMemo(() => getLandingByRoute(route), [route]);
   const activeInfoPage = useMemo(() => getInfoPageByRoute(route), [route]);
+  const activeCategory = useMemo(() => {
+    const categorySlug = extractCategorySlug(route);
+    return categorySlug ? getDepartmentBySlug(categorySlug) : null;
+  }, [route]);
 
   const scrollToAnchorOrTop = useCallback(
     (anchor?: string) => {
@@ -95,12 +114,14 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     if (activeLanding) {
       document.title = activeLanding.seoTitle ?? `${activeLanding.productLabel} | Domus-ES`;
+    } else if (activeCategory) {
+      document.title = `${activeCategory.label} — Domus-ES`;
     } else if (activeInfoPage) {
       document.title = activeInfoPage.seoTitle;
     } else {
       document.title = 'Domus-ES · Tienda online en España con pago contra reembolso';
     }
-  }, [activeLanding, activeInfoPage]);
+  }, [activeLanding, activeCategory, activeInfoPage]);
 
   useEffect(() => {
     const handlePopOrHash = () => {
@@ -118,7 +139,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [scrollToTop]);
 
   return (
-    <RouterContext.Provider value={{ route, activeLanding, activeInfoPage, navigate }}>
+    <RouterContext.Provider value={{ route, activeLanding, activeInfoPage, activeCategory, navigate }}>
       {children}
     </RouterContext.Provider>
   );

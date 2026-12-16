@@ -1,11 +1,7 @@
 import React from 'react';
 import { Mail, MapPin, ShieldCheck, Truck } from 'lucide-react';
-import { DEPARTMENTS, DepartmentId } from '../data/catalog';
+import { DEPARTMENTS, getDepartmentRoute } from '../data/catalog';
 import { RoutePath, useRouter } from '../context/RouterContext';
-
-interface FooterProps {
-  onSelectDepartment: (dept: DepartmentId | 'Todos') => void;
-}
 
 const CUSTOMER_HELP_LINKS: { label: string; route: RoutePath }[] = [
   { label: 'Atención al cliente', route: '/atencion-al-cliente' },
@@ -22,13 +18,8 @@ const LEGAL_LINKS: { label: string; route: RoutePath }[] = [
   { label: 'Aviso legal', route: '/aviso-legal' },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onSelectDepartment }) => {
+export const Footer: React.FC = () => {
   const { navigate } = useRouter();
-
-  const handleDeptClick = (dept: DepartmentId) => {
-    onSelectDepartment(dept);
-    navigate('/', { anchor: 'catalogo' });
-  };
 
   return (
     <footer className="border-t border-[#27272A] bg-[#0E0E10] pt-14 pb-44 text-[#FFFFFF] md:pb-12">
@@ -80,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectDepartment }) => {
                 <li key={dept.id}>
                   <button
                     type="button"
-                    onClick={() => handleDeptClick(dept.id)}
+                    onClick={() => navigate(getDepartmentRoute(dept.id))}
                     className="text-left transition-colors hover:text-[#FFFFFF]"
                   >
                     {dept.label}

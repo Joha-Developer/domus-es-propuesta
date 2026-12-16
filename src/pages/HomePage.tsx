@@ -19,7 +19,6 @@ import {
   RotateCcw,
   SearchX,
   ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Sparkles,
   Sprout,
@@ -29,19 +28,18 @@ import {
 import {
   DEPARTMENTS,
   DepartmentId,
+  getDepartmentRoute,
   HOME_FAQS,
   HOME_REVIEWS,
   PRODUCTS,
 } from '../data/catalog';
 import { useRouter } from '../context/RouterContext';
-import { useCart } from '../context/CartContext';
 import { useLenis } from '../context/LenisContext';
-import { assetUrl, formatEUR } from '../utils/format';
+import { assetUrl } from '../utils/format';
+import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
 
 interface HomePageProps {
-  activeDepartment: DepartmentId | 'Todos';
-  onSelectDepartment: (dept: DepartmentId | 'Todos') => void;
   searchQuery: string;
   onClearFilters: () => void;
 }
@@ -71,15 +69,13 @@ const MARQUEE_BENEFITS: {
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({
-  activeDepartment,
-  onSelectDepartment,
   searchQuery,
   onClearFilters,
 }) => {
   const { navigate } = useRouter();
-  const { addItem } = useCart();
   const { scrollToId } = useLenis();
 
+  const [selectedTab, setSelectedTab] = useState<DepartmentId | 'Todos'>('Todos');
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false,
   );
@@ -104,12 +100,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   useEffect(() => {
     setShowAllCatalog(false);
-  }, [activeDepartment, searchQuery]);
+  }, [selectedTab, searchQuery]);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return PRODUCTS.filter((product) => {
-      const matchesDept = activeDepartment === 'Todos' || product.department === activeDepartment;
+      const matchesDept = selectedTab === 'Todos' || product.department === selectedTab;
       if (!matchesDept) return false;
       if (!query) return true;
       return (
@@ -118,16 +114,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         product.department.toLowerCase().includes(query)
       );
     });
-  }, [activeDepartment, searchQuery]);
+  }, [selectedTab, searchQuery]);
 
   const initialCount = isMobile ? 2 : 4;
   const visibleProducts = showAllCatalog ? filteredProducts : filteredProducts.slice(0, initialCount);
   const hasMoreProducts = filteredProducts.length > initialCount;
   const remainingCount = Math.max(0, filteredProducts.length - initialCount);
 
-  const handleDepartmentSelectAndScroll = (dept: DepartmentId) => {
-    onSelectDepartment(dept);
-    scrollToId('catalogo');
+  const handleClearAll = () => {
+    setSelectedTab('Todos');
+    onClearFilters();
   };
 
   return (
@@ -276,7 +272,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
             <p className="text-sm text-[#52525B]">
-              Pulsa cualquier categoría para <strong className="font-semibold text-[#0E0E10]">filtrar al instante</strong>.
+              Pulsa cualquier categoría para <strong className="font-semibold text-[#0E0E10]">explorar su selección</strong>.
             </p>
           </div>
         </Reveal>
@@ -284,56 +280,31 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
           {DEPARTMENTS.map((dept, idx) => {
             const Icon = DEPARTMENT_ICONS[dept.id];
-            const isSelected = activeDepartment === dept.id;
             const deptCount = productCountByDept[dept.id] ?? 0;
             const deptIndex = String(idx + 1).padStart(2, '0');
             return (
               <Reveal key={dept.id} y={18} delay={idx * 40} className="h-full min-w-0">
                 <button
                   type="button"
-                  onClick={() => handleDepartmentSelectAndScroll(dept.id)}
-                  className={`group flex h-full w-full min-w-0 flex-col items-start justify-between rounded-2xl border p-3.5 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:p-4 ${
-                    isSelected
-                      ? 'border-[#0E0E10] bg-[#0E0E10] text-[#FFFFFF]'
-                      : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#0E0E10]/40 hover:bg-[#F6F6F7]'
-                  }`}
+                  onClick={() => navigate(getDepartmentRoute(dept.id))}
+                  className="group flex h-full w-full min-w-0 flex-col items-start justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#FFFFFF] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:p-4"
                 >
                   <div className="flex w-full items-start justify-between gap-2">
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        isSelected
-                          ? 'bg-white/15 text-[#FFFFFF]'
-                          : 'bg-[#F4F4F5] text-[#0E0E10] group-hover:bg-[#0E0E10] group-hover:text-white'
-                      }`}
-                    >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#0E0E10] transition-colors group-hover:bg-white/15 group-hover:text-[#FFFFFF]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span
-                      className={`tabular-nums text-[11px] font-bold tracking-wider ${
-                        isSelected ? 'text-[#A1A1AA]' : 'text-[#A1A1AA] group-hover:text-[#0E0E10]'
-                      }`}
-                    >
+                    <span className="tabular-nums text-[11px] font-bold tracking-wider text-[#A1A1AA] transition-colors group-hover:text-[#D4D4D8]">
                       {deptIndex}
                     </span>
                   </div>
                   <div className="mt-4 w-full min-w-0">
-                    <p className={`truncate text-sm font-bold ${isSelected ? 'text-[#FFFFFF]' : 'text-[#0E0E10]'}`}>
+                    <p className="truncate text-sm font-bold text-[#0E0E10] transition-colors group-hover:text-[#FFFFFF]">
                       {dept.label}
                     </p>
-                    <p
-                      className={`mt-1 line-clamp-2 text-xs ${
-                        isSelected ? 'text-[#D4D4D8]' : 'text-[#71717A]'
-                      }`}
-                    >
+                    <p className="mt-1 line-clamp-2 text-xs text-[#71717A] transition-colors group-hover:text-[#D4D4D8]">
                       {dept.tagline}
                     </p>
-                    <div
-                      className={`mt-3 flex items-center justify-between border-t pt-2.5 text-[11px] font-semibold ${
-                        isSelected
-                          ? 'border-white/15 text-[#D4D4D8]'
-                          : 'border-[#E4E4E7] text-[#52525B]'
-                      }`}
-                    >
+                    <div className="mt-3 flex items-center justify-between border-t border-[#E4E4E7] pt-2.5 text-[11px] font-semibold text-[#52525B] transition-colors group-hover:border-white/15 group-hover:text-[#D4D4D8]">
                       <span className="tabular-nums">
                         {deptCount > 0
                           ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
@@ -373,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                   <button
                     type="button"
-                    onClick={onClearFilters}
+                    onClick={handleClearAll}
                     className="font-bold text-[#0E0E10] underline"
                   >
                     Limpiar
@@ -391,10 +362,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeDepartment === 'Todos'}
-                onClick={() => onSelectDepartment('Todos')}
+                aria-selected={selectedTab === 'Todos'}
+                onClick={() => setSelectedTab('Todos')}
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-                  activeDepartment === 'Todos'
+                  selectedTab === 'Todos'
                     ? 'bg-[#0E0E10] text-[#FFFFFF]'
                     : 'border border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:bg-[#FFFFFF] hover:text-[#0E0E10]'
                 }`}
@@ -403,14 +374,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
 
               {DEPARTMENTS.map((dept) => {
-                const selected = activeDepartment === dept.id;
+                const selected = selectedTab === dept.id;
                 return (
                   <button
                     key={dept.id}
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    onClick={() => onSelectDepartment(dept.id)}
+                    onClick={() => setSelectedTab(dept.id)}
                     className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                       selected
                         ? 'bg-[#0E0E10] text-[#FFFFFF]'
@@ -431,13 +402,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F6F6F7] text-[#71717A]">
                   <SearchX className="h-6 w-6" aria-hidden="true" />
                 </div>
-                {searchQuery.trim() === '' && activeDepartment !== 'Todos' ? (
+                {searchQuery.trim() === '' && selectedTab !== 'Todos' ? (
                   <>
                     <h3 className="mt-4 text-lg font-bold text-[#0E0E10]">
                       Próximamente incorporaremos el producto destacado de esta categoría
                     </h3>
                     <p className="mx-auto mt-1.5 max-w-md text-sm text-[#52525B]">
-                      Estamos preparando la selección de <strong className="text-[#0E0E10]">{activeDepartment}</strong> con envío directo desde España.
+                      Estamos preparando la selección de <strong className="text-[#0E0E10]">{selectedTab}</strong> con envío directo desde España.
                     </p>
                   </>
                 ) : (
@@ -452,7 +423,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 )}
                 <button
                   type="button"
-                  onClick={onClearFilters}
+                  onClick={handleClearAll}
                   className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#0E0E10] px-6 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-[#18181B]"
                 >
                   Ver productos disponibles
@@ -464,104 +435,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 {visibleProducts.map((product, idx) => (
                   <Reveal key={product.id} y={24} delay={(idx % 4) * 60} className="h-full min-w-0">
-                    <article
-                      role="link"
-                      tabIndex={0}
-                      aria-label={`Ver ${product.name}`}
-                      onClick={() => product.route && navigate(product.route)}
-                      onKeyDown={(e) => {
-                        if (
-                          (e.key === 'Enter' || e.key === ' ') &&
-                          e.target === e.currentTarget
-                        ) {
-                          e.preventDefault();
-                          if (product.route) navigate(product.route);
-                        }
-                      }}
-                      className="group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0E10] focus-visible:ring-offset-2"
-                    >
-                      {/* Visual (1/1) */}
-                      <div className="relative block aspect-square w-full overflow-hidden border-b border-[#E4E4E7] bg-[#F6F6F7]">
-                        <img
-                          src={assetUrl(product.image)}
-                          alt={product.name}
-                          loading="lazy"
-                          className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        />
-                      </div>
-
-                      {/* Content */}
-                      <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-5">
-                        <div className="min-w-0">
-                          <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs">
-                            <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[#52525B]">
-                              <span
-                                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                                style={{ backgroundColor: product.accentHex }}
-                                aria-hidden="true"
-                              />
-                              <span className="truncate">{product.department}</span>
-                            </span>
-                            <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#52525B]">
-                              <Star
-                                className="h-3 w-3 fill-[#D97706] text-[#D97706] sm:h-3.5 sm:w-3.5"
-                                aria-hidden="true"
-                              />
-                              <span className="tabular-nums">
-                                {product.rating} ({product.reviewsCount})
-                              </span>
-                            </span>
-                          </div>
-
-                          <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#0E0E10] transition-colors group-hover:text-[#52525B] sm:mt-2 sm:text-base">
-                            {product.name}
-                          </h3>
-                          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#52525B] sm:mt-1.5 sm:text-xs">
-                            {product.subtitle}
-                          </p>
-                        </div>
-
-                        <div className="mt-3 min-w-0 border-t border-[#E4E4E7] pt-2.5 sm:mt-4 sm:pt-3">
-                          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1 sm:gap-2">
-                            <span className="tabular-nums text-base font-extrabold text-[#0E0E10] sm:text-lg">
-                              {formatEUR(product.price)}
-                            </span>
-                            <span className="tabular-nums text-[11px] text-[#71717A] line-through sm:text-xs">
-                              {formatEUR(product.compareAt)}
-                            </span>
-                            <span className="tabular-nums rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-1.5 py-0.5 text-[10px] font-bold text-[#0E0E10] sm:px-2 sm:text-[11px]">
-                              -{product.discountPct}%
-                            </span>
-                          </div>
-
-                          <div className="mt-2.5 flex min-w-0 items-center gap-1.5 sm:mt-3 sm:gap-2">
-                            <span className="inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-[#0E0E10] px-2 text-[11px] font-bold text-[#FFFFFF] transition-colors group-hover:bg-[#18181B] sm:min-h-10 sm:gap-1.5 sm:px-3 sm:text-xs">
-                              <span className="truncate">Ver producto</span>
-                              <ArrowRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                addItem({
-                                  id: product.id,
-                                  name: product.name,
-                                  subtitle: product.subtitle,
-                                  price: product.price,
-                                  compareAt: product.compareAt,
-                                  image: product.image,
-                                  visualKey: product.visualKey,
-                                });
-                              }}
-                              aria-label={`Añadir ${product.name} al carrito`}
-                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7] sm:h-10 sm:w-auto sm:px-3"
-                            >
-                              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
+                    <ProductCard product={product} />
                   </Reveal>
                 ))}
               </div>
