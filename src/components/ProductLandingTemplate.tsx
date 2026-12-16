@@ -82,8 +82,11 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   const { addItem } = useCart();
   const { scrollToId } = useLenis();
 
+  const packs = config.packs ?? [];
+  const hasPacks = packs.length > 0;
+
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-  const [selectedPackId, setSelectedPackId] = useState(config.packs[0].id);
+  const [selectedPackId, setSelectedPackId] = useState(packs[0]?.id ?? '');
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>(() =>
     getInitialVariants(config.variants)
   );
@@ -100,7 +103,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
 
   useEffect(() => {
     setActiveSlideIdx(0);
-    setSelectedPackId(config.packs[0].id);
+    setSelectedPackId(config.packs?.[0]?.id ?? '');
     setSelectedVariants(getInitialVariants(config.variants));
     setActiveChapterIdx(0);
     setIsPlayingDemo(false);
@@ -108,9 +111,18 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   }, [config]);
 
   const selectedPack = useMemo(
-    () => config.packs.find((p) => p.id === selectedPackId) ?? config.packs[0],
-    [config.packs, selectedPackId]
+    () => packs.find((p) => p.id === selectedPackId) ?? packs[0],
+    [packs, selectedPackId]
   );
+
+  const activePrice = hasPacks && selectedPack ? selectedPack.price : (config.price ?? 0);
+  const activeCompareAt =
+    hasPacks && selectedPack ? selectedPack.compareAt : (config.compareAt ?? activePrice);
+  const directSavings = Math.max(0, activeCompareAt - activePrice);
+  const directDiscountPct =
+    activeCompareAt > activePrice
+      ? Math.round((directSavings / activeCompareAt) * 100)
+      : 0;
 
   const resolvedVariants = useMemo(() => {
     if (!config.variants || config.variants.length === 0) return [];
@@ -133,12 +145,43 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   );
 
   const variantSummary = useMemo(() => {
-    if (resolvedVariants.length === 0) return selectedPack.title;
     const parts = resolvedVariants.map(({ group, option }) =>
       formatVariantSummaryPart(group, option)
     );
-    return `${parts.join(' · ')} · ${selectedPack.title}`;
-  }, [resolvedVariants, selectedPack.title]);
+    if (hasPacks && selectedPack) {
+      return parts.length > 0
+        ? `${parts.join(' · ')} · ${selectedPack.title}`
+        : selectedPack.title;
+    }
+    return parts.length > 0
+      ? `${parts.join(' · ')} · ${config.productLabel}`
+      : config.productLabel;
+  }, [resolvedVariants, hasPacks, selectedPack, config.productLabel]);
+
+  const codPack = useMemo(() => {
+    if (hasPacks && selectedPack) return selectedPack;
+    return {
+      id: `${config.id}-single`,
+      cartProductId: `${config.id}-single`,
+      title: config.productLabel,
+      price: activePrice,
+      compareAt: activeCompareAt,
+      savingsText:
+        directSavings > 0
+          ? `-${directDiscountPct}% · Ahorra ${formatEUR(directSavings)}`
+          : '',
+      units: 1,
+    };
+  }, [
+    hasPacks,
+    selectedPack,
+    config.id,
+    config.productLabel,
+    activePrice,
+    activeCompareAt,
+    directSavings,
+    directDiscountPct,
+  ]);
 
   const activeChapter =
     config.demoSection.chapters[activeChapterIdx] ?? config.demoSection.chapters[0];
@@ -178,13 +221,27 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   }, [isPlayingDemo, config.demoSection.chapters.length]);
 
   const handleAddPackToCart = () => {
+    if (hasPacks && selectedPack) {
+      addItem({
+        id: variantIds ? `${config.id}-${selectedPack.id}` : selectedPack.cartProductId,
+        variantKey: variantIds || undefined,
+        name: variantSummary,
+        subtitle: `${selectedPack.units === 1 ? '1 unidad' : `${selectedPack.units} unidades`} · Envío gratis`,
+        price: selectedPack.price,
+        compareAt: selectedPack.compareAt,
+        image: config.cartImage,
+        visualKey: config.visualKey,
+      });
+      return;
+    }
+
     addItem({
-      id: variantIds ? `${config.id}-${selectedPack.id}` : selectedPack.cartProductId,
+      id: `${config.id}-single`,
       variantKey: variantIds || undefined,
       name: variantSummary,
-      subtitle: `${selectedPack.units === 1 ? '1 unidad' : `${selectedPack.units} unidades`} · Envío gratis`,
-      price: selectedPack.price,
-      compareAt: selectedPack.compareAt,
+      subtitle: '1 unidad · Envío gratis',
+      price: activePrice,
+      compareAt: activeCompareAt,
       image: config.cartImage,
       visualKey: config.visualKey,
     });
@@ -309,6 +366,27 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 })}
               </ul>
 
+              {/* Direct Price Block (when product has no packs) */}
+              {!hasPacks && (
+                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7]/70 px-4 py-3.5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="tabular-nums text-3xl font-extrabold text-[#0E0E10]">
+                      {formatEUR(activePrice)}
+                    </span>
+                    {activeCompareAt > activePrice && (
+                      <span className="tabular-nums text-base text-[#71717A] line-through">
+                        {formatEUR(activeCompareAt)}
+                      </span>
+                    )}
+                  </div>
+                  {directSavings > 0 && (
+                    <span className="tabular-nums inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+                      -{directDiscountPct}% · Ahorra {formatEUR(directSavings)}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {/* Multi-Attribute Product Variants */}
               {config.variants && config.variants.length > 0 && (
                 <div className="mt-6 space-y-4">
@@ -409,73 +487,75 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               )}
 
               {/* Clean & Uniform Pack Selector */}
-              <div className="mt-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
-                  Selecciona tu pack con envío gratis en España
-                </p>
-                <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {config.packs.map((pack) => {
-                    const selected = pack.id === selectedPackId;
-                    return (
-                      <button
-                        key={pack.id}
-                        type="button"
-                        onClick={() => setSelectedPackId(pack.id)}
-                        aria-pressed={selected}
-                        style={
-                          selected
-                            ? {
-                                borderColor: 'var(--lp-accent)',
-                                backgroundColor: 'var(--lp-accent-soft)',
-                              }
-                            : undefined
-                        }
-                        className={`flex flex-col justify-between rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
-                          selected ? '' : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#D4D4D8]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-extrabold text-[#0E0E10] sm:text-base">
-                            {pack.title}
-                          </span>
-                          <span
-                            style={
-                              selected
-                                ? {
-                                    borderColor: 'var(--lp-accent)',
-                                    backgroundColor: 'var(--lp-accent)',
-                                  }
-                                : undefined
-                            }
-                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                              selected
-                                ? 'text-[#FFFFFF]'
-                                : 'border-[#D4D4D8] bg-[#FFFFFF]'
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {selected && <Check className="h-3 w-3" />}
-                          </span>
-                        </div>
-
-                        <div className="mt-3 border-t border-[#E4E4E7]/80 pt-2.5">
-                          <div className="flex items-baseline gap-2">
-                            <span className="tabular-nums text-2xl font-extrabold text-[#0E0E10]">
-                              {formatEUR(pack.price)}
+              {hasPacks && (
+                <div className="mt-6">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+                    {config.packsSectionTitle ?? 'Selecciona tu pack con envío gratis en España'}
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {packs.map((pack) => {
+                      const selected = pack.id === selectedPackId;
+                      return (
+                        <button
+                          key={pack.id}
+                          type="button"
+                          onClick={() => setSelectedPackId(pack.id)}
+                          aria-pressed={selected}
+                          style={
+                            selected
+                              ? {
+                                  borderColor: 'var(--lp-accent)',
+                                  backgroundColor: 'var(--lp-accent-soft)',
+                                }
+                              : undefined
+                          }
+                          className={`flex flex-col justify-between rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                            selected ? '' : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#D4D4D8]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-extrabold text-[#0E0E10] sm:text-base">
+                              {pack.title}
                             </span>
-                            <span className="tabular-nums text-xs text-[#71717A] line-through">
-                              {formatEUR(pack.compareAt)}
+                            <span
+                              style={
+                                selected
+                                  ? {
+                                      borderColor: 'var(--lp-accent)',
+                                      backgroundColor: 'var(--lp-accent)',
+                                    }
+                                  : undefined
+                              }
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                selected
+                                  ? 'text-[#FFFFFF]'
+                                  : 'border-[#D4D4D8] bg-[#FFFFFF]'
+                              }`}
+                              aria-hidden="true"
+                            >
+                              {selected && <Check className="h-3 w-3" />}
                             </span>
                           </div>
-                          <span className="tabular-nums mt-1.5 inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
-                            {pack.savingsText}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+
+                          <div className="mt-3 border-t border-[#E4E4E7]/80 pt-2.5">
+                            <div className="flex items-baseline gap-2">
+                              <span className="tabular-nums text-2xl font-extrabold text-[#0E0E10]">
+                                {formatEUR(pack.price)}
+                              </span>
+                              <span className="tabular-nums text-xs text-[#71717A] line-through">
+                                {formatEUR(pack.compareAt)}
+                              </span>
+                            </div>
+                            <span className="tabular-nums mt-1.5 inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+                              {pack.savingsText}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Dual CTAs */}
               <div className="mt-5 space-y-2.5">
@@ -488,7 +568,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 >
                   <Truck className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span className="tabular-nums">
-                    Pedir ahora contra reembolso — {formatEUR(selectedPack.price)}
+                    Pedir ahora contra reembolso — {formatEUR(activePrice)}
                   </span>
                 </button>
 
@@ -965,7 +1045,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               <p className="truncate text-xs font-bold text-[#0E0E10]">{variantSummary}</p>
               <div className="flex items-baseline gap-1.5">
                 <span className="tabular-nums text-sm font-extrabold text-[#0E0E10]">
-                  {formatEUR(selectedPack.price)}
+                  {formatEUR(activePrice)}
                 </span>
                 <span className="text-[11px] font-semibold text-[#15803D]">Envío gratis</span>
               </div>
@@ -985,7 +1065,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
       <CodOrderModal
         isOpen={codModalOpen}
         onClose={() => setCodModalOpen(false)}
-        selectedPack={selectedPack}
+        selectedPack={codPack}
         packLabel={variantSummary}
         productLabel={config.productLabel}
         theme={config.theme}

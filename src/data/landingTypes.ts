@@ -100,7 +100,10 @@ export interface ProductLandingConfig {
   subtitleSegments: SubtitleSegment[];
   bullets: LandingBullet[];
   variants?: ProductVariantGroup[];
-  packs: LandingPack[];
+  price?: number;
+  compareAt?: number;
+  packsSectionTitle?: string;
+  packs?: LandingPack[];
   storyBlocks: ProductStoryBlock[];
   demoSection: {
     eyebrow: string;
