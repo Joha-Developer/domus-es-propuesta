@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Banknote,
@@ -65,6 +65,23 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { addItem } = useCart();
   const { scrollToId } = useLenis();
 
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false,
+  );
+  const [showAllCatalog, setShowAllCatalog] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    setShowAllCatalog(false);
+  }, [activeDepartment, searchQuery]);
+
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return PRODUCTS.filter((product) => {
@@ -78,6 +95,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       );
     });
   }, [activeDepartment, searchQuery]);
+
+  const initialCount = isMobile ? 2 : 4;
+  const visibleProducts = showAllCatalog ? filteredProducts : filteredProducts.slice(0, initialCount);
+  const hasMoreProducts = filteredProducts.length > initialCount;
+  const remainingCount = Math.max(0, filteredProducts.length - initialCount);
 
   const handleDepartmentSelectAndScroll = (dept: DepartmentId) => {
     onSelectDepartment(dept);
@@ -135,93 +157,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt="Espacio de hogar luminoso en España con productos Domus-ES"
                   className="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0E10]/50 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
               </div>
             </Reveal>
-
-            {/* Clean Floating Featured Products Card */}
-            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:absolute sm:right-4 sm:bottom-4 sm:left-4 sm:mt-0">
-              <Reveal y={16} delay={220}>
-                <button
-                  type="button"
-                  onClick={() => navigate('/brasa')}
-                  className="group flex w-full items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/92 p-3 text-left shadow-lg backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-                >
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E4E4E7]">
-                    <img
-                      src={assetUrl('/images/original/brasa/brasa-1.webp')}
-                      alt="Barbacoa Brasa Antihumo"
-                      className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#C84B28]" aria-hidden="true" />
-                      <span className="text-[11px] font-bold text-[#52525B]">Hogar</span>
-                      <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#52525B]">
-                        · <Star className="h-3 w-3 fill-[#D97706] text-[#D97706]" aria-hidden="true" />
-                        <span className="tabular-nums">4,8</span>
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-sm font-bold text-[#0E0E10]">
-                      Brasa · Barbacoa Antihumo
-                    </p>
-                    <div className="mt-0.5 flex items-baseline gap-2">
-                      <span className="tabular-nums text-sm font-extrabold text-[#0E0E10]">39,99 €</span>
-                      <span className="tabular-nums text-xs text-[#71717A] line-through">59,99 €</span>
-                      <span className="tabular-nums rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-bold text-[#15803D]">
-                        -33%
-                      </span>
-                    </div>
-                  </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6F6F7] text-[#0E0E10] transition-colors group-hover:bg-[#0E0E10] group-hover:text-[#FFFFFF]">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </button>
-              </Reveal>
-
-              <Reveal y={16} delay={290}>
-                <button
-                  type="button"
-                  onClick={() => navigate('/babynap')}
-                  className="group flex w-full items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/92 p-3 text-left shadow-lg backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-                >
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E4E4E7]">
-                    <img
-                      src={assetUrl('/images/original/babynap/babynap-1.jpg')}
-                      alt="BabyNap Cojín para Bebés"
-                      className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#3F7D6B]" aria-hidden="true" />
-                      <span className="text-[11px] font-bold text-[#52525B]">Salud</span>
-                      <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#52525B]">
-                        · <Star className="h-3 w-3 fill-[#D97706] text-[#D97706]" aria-hidden="true" />
-                        <span className="tabular-nums">4,9</span>
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-sm font-bold text-[#0E0E10]">
-                      BabyNap · Cojín para Bebés
-                    </p>
-                    <div className="mt-0.5 flex items-baseline gap-2">
-                      <span className="tabular-nums text-sm font-extrabold text-[#0E0E10]">36,99 €</span>
-                      <span className="tabular-nums text-xs text-[#71717A] line-through">56,99 €</span>
-                      <span className="tabular-nums rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-bold text-[#15803D]">
-                        -35%
-                      </span>
-                    </div>
-                  </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6F6F7] text-[#0E0E10] transition-colors group-hover:bg-[#0E0E10] group-hover:text-[#FFFFFF]">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </button>
-              </Reveal>
-            </div>
           </div>
         </div>
       </section>
@@ -448,110 +385,134 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </Reveal>
           ) : (
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {filteredProducts.map((product, idx) => (
-                <Reveal key={product.id} y={24} delay={idx * 80} className="h-full">
-                  <article
-                    role="link"
-                    tabIndex={0}
-                    aria-label={`Ver ${product.name}`}
-                    onClick={() => product.route && navigate(product.route)}
-                    onKeyDown={(e) => {
-                      if (
-                        (e.key === 'Enter' || e.key === ' ') &&
-                        e.target === e.currentTarget
-                      ) {
-                        e.preventDefault();
-                        if (product.route) navigate(product.route);
-                      }
-                    }}
-                    className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0E10] focus-visible:ring-offset-2"
-                  >
-                    {/* Visual (1/1) */}
-                    <div className="relative block aspect-square w-full overflow-hidden border-b border-[#E4E4E7] bg-[#F6F6F7]">
-                      <img
-                        src={assetUrl(product.image)}
-                        alt={product.name}
-                        loading="lazy"
-                        className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
+            <>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                {visibleProducts.map((product, idx) => (
+                  <Reveal key={product.id} y={24} delay={(idx % 4) * 60} className="h-full">
+                    <article
+                      role="link"
+                      tabIndex={0}
+                      aria-label={`Ver ${product.name}`}
+                      onClick={() => product.route && navigate(product.route)}
+                      onKeyDown={(e) => {
+                        if (
+                          (e.key === 'Enter' || e.key === ' ') &&
+                          e.target === e.currentTarget
+                        ) {
+                          e.preventDefault();
+                          if (product.route) navigate(product.route);
+                        }
+                      }}
+                      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0E10] focus-visible:ring-offset-2"
+                    >
+                      {/* Visual (1/1) */}
+                      <div className="relative block aspect-square w-full overflow-hidden border-b border-[#E4E4E7] bg-[#F6F6F7]">
+                        <img
+                          src={assetUrl(product.image)}
+                          alt={product.name}
+                          loading="lazy"
+                          className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
 
-                    {/* Content */}
-                    <div className="flex flex-1 flex-col justify-between p-4">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#52525B]">
-                            <span
-                              className="h-1.5 w-1.5 rounded-full"
-                              style={{ backgroundColor: product.accentHex }}
-                              aria-hidden="true"
-                            />
-                            {product.department}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#52525B]">
-                            <Star
-                              className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]"
-                              aria-hidden="true"
-                            />
-                            <span className="tabular-nums">
-                              {product.rating} ({product.reviewsCount})
+                      {/* Content */}
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs">
+                            <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[#52525B]">
+                              <span
+                                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: product.accentHex }}
+                                aria-hidden="true"
+                              />
+                              <span className="truncate">{product.department}</span>
                             </span>
-                          </span>
+                            <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#52525B]">
+                              <Star
+                                className="h-3 w-3 fill-[#D97706] text-[#D97706] sm:h-3.5 sm:w-3.5"
+                                aria-hidden="true"
+                              />
+                              <span className="tabular-nums">
+                                {product.rating} ({product.reviewsCount})
+                              </span>
+                            </span>
+                          </div>
+
+                          <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#0E0E10] transition-colors group-hover:text-[#52525B] sm:mt-2 sm:text-base">
+                            {product.name}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#52525B] sm:mt-1.5 sm:text-xs">
+                            {product.subtitle}
+                          </p>
                         </div>
 
-                        <h3 className="mt-2 text-base font-bold leading-snug text-[#0E0E10] transition-colors group-hover:text-[#52525B]">
-                          {product.name}
-                        </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
-                          {product.subtitle}
-                        </p>
+                        <div className="mt-3 border-t border-[#E4E4E7] pt-2.5 sm:mt-4 sm:pt-3">
+                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 sm:gap-2">
+                            <span className="tabular-nums text-base font-extrabold text-[#0E0E10] sm:text-lg">
+                              {formatEUR(product.price)}
+                            </span>
+                            <span className="tabular-nums text-[11px] text-[#71717A] line-through sm:text-xs">
+                              {formatEUR(product.compareAt)}
+                            </span>
+                            <span className="tabular-nums rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-1.5 py-0.5 text-[10px] font-bold text-[#0E0E10] sm:px-2 sm:text-[11px]">
+                              -{product.discountPct}%
+                            </span>
+                          </div>
+
+                          <div className="mt-2.5 flex items-center gap-1.5 sm:mt-3 sm:gap-2">
+                            <span className="inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-[#0E0E10] px-2 text-[11px] font-bold text-[#FFFFFF] transition-colors group-hover:bg-[#18181B] sm:min-h-10 sm:gap-1.5 sm:px-3 sm:text-xs">
+                              <span className="truncate">Ver producto</span>
+                              <ArrowRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                addItem({
+                                  id: product.id,
+                                  name: product.name,
+                                  subtitle: product.subtitle,
+                                  price: product.price,
+                                  compareAt: product.compareAt,
+                                  image: product.image,
+                                  visualKey: product.visualKey,
+                                });
+                              }}
+                              aria-label={`Añadir ${product.name} al carrito`}
+                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7] sm:h-10 sm:w-auto sm:px-3"
+                            >
+                              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
 
-                      <div className="mt-4 border-t border-[#E4E4E7] pt-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="tabular-nums text-lg font-extrabold text-[#0E0E10]">
-                            {formatEUR(product.price)}
-                          </span>
-                          <span className="tabular-nums text-xs text-[#71717A] line-through">
-                            {formatEUR(product.compareAt)}
-                          </span>
-                          <span className="tabular-nums rounded-full border border-[#E4E4E7] bg-[#F4F4F5] px-2 py-0.5 text-[11px] font-bold text-[#0E0E10]">
-                            -{product.discountPct}%
-                          </span>
-                        </div>
-
-                        <div className="mt-3 flex gap-2">
-                          <span className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0E0E10] px-3 text-xs font-bold text-[#FFFFFF] transition-colors group-hover:bg-[#18181B]">
-                            <span>Ver producto</span>
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              addItem({
-                                id: product.id,
-                                name: product.name,
-                                subtitle: product.subtitle,
-                                price: product.price,
-                                compareAt: product.compareAt,
-                                image: product.image,
-                                visualKey: product.visualKey,
-                              });
-                            }}
-                            aria-label={`Añadir ${product.name} al carrito`}
-                            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] px-3 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7]"
-                          >
-                            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+              {hasMoreProducts && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCatalog((prev) => !prev)}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-6 text-sm font-bold text-[#0E0E10] shadow-xs transition-all duration-200 hover:border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                  >
+                    <span>
+                      {showAllCatalog
+                        ? 'Mostrar menos'
+                        : `Mostrar más (${remainingCount})`}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        showAllCatalog ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

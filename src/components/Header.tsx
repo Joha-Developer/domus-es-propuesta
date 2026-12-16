@@ -61,7 +61,32 @@ export const Header: React.FC<HeaderProps> = ({
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mobileMenuDialogRef = useNativeDialog(mobileMenuOpen, () => setMobileMenuOpen(false));
+
+  const clearMegaMenuCloseTimeout = () => {
+    if (closeTimeoutRef.current !== null) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  };
+
+  const openMegaMenu = () => {
+    clearMegaMenuCloseTimeout();
+    setMegaMenuOpen(true);
+  };
+
+  const scheduleMegaMenuClose = () => {
+    clearMegaMenuCloseTimeout();
+    closeTimeoutRef.current = setTimeout(() => {
+      setMegaMenuOpen(false);
+      closeTimeoutRef.current = null;
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => clearMegaMenuCloseTimeout();
+  }, []);
 
   // Close desktop megamenu on Escape or outside click
   useEffect(() => {
@@ -185,7 +210,12 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 type="button"
-                onClick={() => setMegaMenuOpen((open) => !open)}
+                onClick={() => {
+                  clearMegaMenuCloseTimeout();
+                  setMegaMenuOpen((open) => !open);
+                }}
+                onMouseEnter={openMegaMenu}
+                onMouseLeave={scheduleMegaMenuClose}
                 aria-expanded={megaMenuOpen}
                 aria-controls="desktop-megamenu"
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
@@ -284,6 +314,8 @@ export const Header: React.FC<HeaderProps> = ({
             <div
               id="desktop-megamenu"
               data-lenis-prevent
+              onMouseEnter={openMegaMenu}
+              onMouseLeave={scheduleMegaMenuClose}
               className="absolute right-3 left-3 top-[calc(100%+8px)] z-50 hidden max-h-[78dvh] overflow-y-auto rounded-3xl border border-black/[0.10] bg-white/[0.97] p-6 shadow-[0_24px_64px_rgba(14,14,16,0.16)] backdrop-blur-2xl backdrop-saturate-150 lg:block sm:right-6 sm:left-6 lg:right-8 lg:left-8"
             >
               <div className="grid grid-cols-12 gap-6">
