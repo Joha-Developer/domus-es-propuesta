@@ -9,9 +9,10 @@ import { CartDrawer } from './components/CartDrawer';
 import { ProposalToolbar } from './components/ProposalToolbar';
 import { ProductLandingTemplate } from './components/ProductLandingTemplate';
 import { HomePage } from './pages/HomePage';
+import { InfoPage } from './pages/InfoPage';
 
 const AppShell: React.FC = () => {
-  const { route, activeLanding } = useRouter();
+  const { route, activeLanding, activeInfoPage } = useRouter();
   const [activeDepartment, setActiveDepartment] = useState<DepartmentId | 'Todos'>('Todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [stickyLandingVisible, setStickyLandingVisible] = useState(false);
@@ -31,7 +32,9 @@ const AppShell: React.FC = () => {
       />
 
       <div className="flex-1">
-        {route === '/' || !activeLanding ? (
+        {activeInfoPage ? (
+          <InfoPage config={activeInfoPage} />
+        ) : route === '/' || !activeLanding ? (
           <HomePage
             activeDepartment={activeDepartment}
             onSelectDepartment={setActiveDepartment}

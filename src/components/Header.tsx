@@ -142,7 +142,11 @@ export const Header: React.FC<HeaderProps> = ({
   const handleFaqClick = () => {
     setMobileMenuOpen(false);
     setMegaMenuOpen(false);
-    scrollToId('faqs');
+    if (route === '/' || (activeLanding && document.getElementById('faqs'))) {
+      scrollToId('faqs');
+    } else {
+      navigate('/', { anchor: 'faqs' });
+    }
   };
 
   const isLanding = Boolean(activeLanding);

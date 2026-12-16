@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   Banknote,
   Car,
   CheckCircle2,
@@ -11,7 +12,10 @@ import {
   HeartPulse,
   Home,
   MapPin,
+  Pause,
   PawPrint,
+  Play,
+  Quote,
   RotateCcw,
   SearchX,
   ShieldCheck,
@@ -55,6 +59,17 @@ const DEPARTMENT_ICONS: Record<DepartmentId, React.ComponentType<{ className?: s
   Juguetes: Gamepad2,
 };
 
+const MARQUEE_BENEFITS: {
+  label: string;
+  Icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { label: 'Envío gratis 48–72 h', Icon: Truck },
+  { label: 'Pago contra reembolso', Icon: Banknote },
+  { label: 'Tarjeta y Bizum 100% seguros', Icon: ShieldCheck },
+  { label: '30 días de prueba', Icon: RotateCcw },
+  { label: 'Garantía legal 3 años', Icon: Award },
+];
+
 export const HomePage: React.FC<HomePageProps> = ({
   activeDepartment,
   onSelectDepartment,
@@ -69,6 +84,15 @@ export const HomePage: React.FC<HomePageProps> = ({
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false,
   );
   const [showAllCatalog, setShowAllCatalog] = useState(false);
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
+  const productCountByDept = useMemo(() => {
+    const counts: Partial<Record<DepartmentId, number>> = {};
+    for (const product of PRODUCTS) {
+      counts[product.department] = (counts[product.department] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 639px)');
@@ -145,6 +169,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#E4E4E7] pt-4 text-xs font-medium text-[#52525B] sm:text-sm">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0E0E10]">
+                  <Star className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]" aria-hidden="true" />
+                  <span className="tabular-nums">4,8/5 valoración media</span>
+                </span>
+                <span className="text-[#D4D4D8]" aria-hidden="true">·</span>
+                <span className="tabular-nums">
+                  <strong className="font-semibold text-[#0E0E10]">+1.200</strong> pedidos en España
+                </span>
+                <span className="text-[#D4D4D8]" aria-hidden="true">·</span>
+                <span>
+                  <strong className="font-semibold text-[#0E0E10]">Pago flexible</strong> al recibir o con Bizum
+                </span>
+              </div>
             </Reveal>
           </div>
 
@@ -163,56 +202,64 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 2. Barra de Beneficios Logísticos */}
-      <section aria-label="Ventajas de compra en Domus-ES" className="border-y border-[#E4E4E7] bg-[#F6F6F7]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8">
-          <Reveal y={18} delay={0} className="min-w-0">
-            <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-[#0E0E10]">
-                <Truck className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#0E0E10]">Envío gratis 48–72 h</p>
-                <p className="mt-0.5 text-xs text-[#52525B]">Desde almacén en España</p>
-              </div>
+      {/* 2. Banner Negro Marquee en Movimiento */}
+      <section
+        aria-label="Ventajas de compra en Domus-ES"
+        className="border-y border-[#27272A] bg-[#0E0E10] text-white"
+      >
+        <div
+          data-paused={marqueePaused ? 'true' : 'false'}
+          className="marquee-viewport relative flex items-center overflow-hidden py-3.5"
+        >
+          <div className="marquee-track hover:[animation-play-state:paused]">
+            {/* Pista 1 (visible para lectores de pantalla) */}
+            <div className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
+              {MARQUEE_BENEFITS.map(({ label, Icon }) => (
+                <div
+                  key={`track-1-${label}`}
+                  className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                  <span className="whitespace-nowrap">{label}</span>
+                  <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                </div>
+              ))}
             </div>
-          </Reveal>
 
-          <Reveal y={18} delay={70} className="min-w-0">
-            <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-[#15803D]">
-                <Banknote className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#0E0E10]">Pago contra reembolso</p>
-                <p className="mt-0.5 text-xs text-[#52525B]">Paga en mano al mensajero</p>
-              </div>
+            {/* Pista 2 duplicada para bucle continuo sin saltos */}
+            <div
+              aria-hidden="true"
+              className="marquee-duplicate flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+            >
+              {MARQUEE_BENEFITS.map(({ label, Icon }) => (
+                <div
+                  key={`track-2-${label}`}
+                  className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                  <span className="whitespace-nowrap">{label}</span>
+                  <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                </div>
+              ))}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal y={18} delay={140} className="min-w-0">
-            <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-[#0E0E10]">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#0E0E10]">Tarjeta y Bizum seguros</p>
-                <p className="mt-0.5 text-xs text-[#52525B]">Pasarela cifrada sin recargos</p>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal y={18} delay={210} className="min-w-0">
-            <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] text-[#0E0E10]">
-                <RotateCcw className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#0E0E10]">30 días de prueba</p>
-                <p className="mt-0.5 text-xs text-[#52525B]">Devolución sencilla en España</p>
-              </div>
-            </div>
-          </Reveal>
+          <button
+            type="button"
+            onClick={() => setMarqueePaused((prev) => !prev)}
+            aria-label={
+              marqueePaused
+                ? 'Reanudar movimiento de ventajas'
+                : 'Pausar movimiento de ventajas'
+            }
+            className="absolute right-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#18181B]/90 text-white/80 backdrop-blur-xs transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-4"
+          >
+            {marqueePaused ? (
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </section>
 
@@ -238,6 +285,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           {DEPARTMENTS.map((dept, idx) => {
             const Icon = DEPARTMENT_ICONS[dept.id];
             const isSelected = activeDepartment === dept.id;
+            const deptCount = productCountByDept[dept.id] ?? 0;
+            const deptIndex = String(idx + 1).padStart(2, '0');
             return (
               <Reveal key={dept.id} y={18} delay={idx * 40} className="h-full min-w-0">
                 <button
@@ -249,14 +298,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                       : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#0E0E10]/40 hover:bg-[#F6F6F7]'
                   }`}
                 >
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      isSelected
-                        ? 'bg-white/15 text-[#FFFFFF]'
-                        : 'bg-[#F6F6F7] text-[#0E0E10] group-hover:bg-[#0E0E10] group-hover:text-[#FFFFFF]'
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex w-full items-start justify-between gap-2">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                        isSelected
+                          ? 'bg-white/15 text-[#FFFFFF]'
+                          : 'bg-[#F4F4F5] text-[#0E0E10] group-hover:bg-[#0E0E10] group-hover:text-white'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span
+                      className={`tabular-nums text-[11px] font-bold tracking-wider ${
+                        isSelected ? 'text-[#A1A1AA]' : 'text-[#A1A1AA] group-hover:text-[#0E0E10]'
+                      }`}
+                    >
+                      {deptIndex}
+                    </span>
                   </div>
                   <div className="mt-4 w-full min-w-0">
                     <p className={`truncate text-sm font-bold ${isSelected ? 'text-[#FFFFFF]' : 'text-[#0E0E10]'}`}>
@@ -269,6 +327,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                     >
                       {dept.tagline}
                     </p>
+                    <div
+                      className={`mt-3 flex items-center justify-between border-t pt-2.5 text-[11px] font-semibold ${
+                        isSelected
+                          ? 'border-white/15 text-[#D4D4D8]'
+                          : 'border-[#E4E4E7] text-[#52525B]'
+                      }`}
+                    >
+                      <span className="tabular-nums">
+                        {deptCount > 0
+                          ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
+                          : 'Ver selección'}
+                      </span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                 </button>
               </Reveal>
@@ -533,9 +608,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             <Reveal y={22} delay={0} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D]">
-                  <Banknote className="h-5 w-5" aria-hidden="true" />
+              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
+                    <Banknote className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
+                    Pago al recibir
+                  </span>
                 </div>
                 <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Contra reembolso</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
@@ -547,9 +627,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </Reveal>
 
             <Reveal y={22} delay={90} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#0E0E10]">
-                  <Smartphone className="h-5 w-5" aria-hidden="true" />
+              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
+                    <Smartphone className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
+                    Sin comisiones
+                  </span>
                 </div>
                 <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Tarjeta o Bizum</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
@@ -561,9 +646,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </Reveal>
 
             <Reveal y={22} delay={180} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#0E0E10]">
-                  <MapPin className="h-5 w-5" aria-hidden="true" />
+              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
+                    24 h laborables
+                  </span>
                 </div>
                 <h3 className="mt-4 text-base font-bold text-[#0E0E10]">
                   Envío ágil desde España
@@ -613,13 +703,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                           />
                         ))}
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#15803D]">
-                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                        <span>Verificada</span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#15803D]/20 bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                        <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>Compra verificada</span>
                       </span>
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#0E0E10]">«{review.comment}»</p>
+                    <Quote
+                      className="mt-3 h-4 w-4 text-[#D4D4D8]"
+                      aria-hidden="true"
+                    />
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#0E0E10]">«{review.comment}»</p>
                   </div>
 
                   <div className="mt-4 border-t border-[#E4E4E7] pt-3">

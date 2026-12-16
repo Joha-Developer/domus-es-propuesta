@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { getInfoPageByRoute, InfoPageConfig } from '../data/infoPages';
 import { extractLandingSlug, getLandingByRoute } from '../data/landings';
 import { ProductLandingConfig } from '../data/landingTypes';
 import { useLenis } from './LenisContext';
@@ -9,6 +10,7 @@ export type AppRoute = RoutePath;
 interface RouterContextValue {
   route: RoutePath;
   activeLanding: ProductLandingConfig | null;
+  activeInfoPage: InfoPageConfig | null;
   navigate: (to: RoutePath, options?: { anchor?: string }) => void;
 }
 
@@ -32,6 +34,10 @@ function normalizeRoute(rawPath: string): RoutePath {
   const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
   if (clean === '/') return '/';
 
+  if (getInfoPageByRoute(clean)) {
+    return clean as RoutePath;
+  }
+
   const slug = extractLandingSlug(clean);
   if (!slug) return '/';
 
@@ -52,6 +58,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const { scrollToTop, scrollToId } = useLenis();
 
   const activeLanding = useMemo(() => getLandingByRoute(route), [route]);
+  const activeInfoPage = useMemo(() => getInfoPageByRoute(route), [route]);
 
   const scrollToAnchorOrTop = useCallback(
     (anchor?: string) => {
@@ -88,10 +95,12 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     if (activeLanding) {
       document.title = activeLanding.seoTitle ?? `${activeLanding.productLabel} | Domus-ES`;
+    } else if (activeInfoPage) {
+      document.title = activeInfoPage.seoTitle;
     } else {
       document.title = 'Domus-ES · Tienda online en España con pago contra reembolso';
     }
-  }, [activeLanding]);
+  }, [activeLanding, activeInfoPage]);
 
   useEffect(() => {
     const handlePopOrHash = () => {
@@ -109,7 +118,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [scrollToTop]);
 
   return (
-    <RouterContext.Provider value={{ route, activeLanding, navigate }}>
+    <RouterContext.Provider value={{ route, activeLanding, activeInfoPage, navigate }}>
       {children}
     </RouterContext.Provider>
   );

@@ -108,3 +108,44 @@ details.faq-item:not([open])::details-content {
     animation: none;
   }
 }
+
+/* Continuous horizontal marquee for black benefits bar */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marqueeScroll 32s linear infinite;
+  }
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport[data-paused='true'] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.75rem;
+    padding-inline: 1rem;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+}
