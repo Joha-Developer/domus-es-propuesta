@@ -8,6 +8,7 @@ interface CodOrderModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedPack: LandingPack;
+  packLabel?: string;
   productLabel: string;
   theme: LandingTheme;
 }
@@ -30,9 +31,11 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
   isOpen,
   onClose,
   selectedPack,
+  packLabel,
   productLabel,
   theme,
 }) => {
+  const displayPackLabel = packLabel ?? selectedPack.title;
   const [values, setValues] = useState<FormValues>({
     fullName: '',
     phone: '',
@@ -131,7 +134,7 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
               </p>
               <p className="mt-2 text-sm text-[#52525B]">
                 Gracias, <span className="font-bold text-[#0E0E10]">{orderConfirmed.customerName}</span>. Hemos
-                registrado tu <span className="font-bold text-[#0E0E10]">{selectedPack.title}</span> hacia{' '}
+                registrado tu <span className="font-bold text-[#0E0E10]">{displayPackLabel}</span> hacia{' '}
                 <span className="font-bold text-[#0E0E10]">{orderConfirmed.cityProvince}</span>.
               </p>
 
@@ -160,8 +163,8 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {/* Selected Pack Summary */}
               <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-3.5">
-                <div>
-                  <p className="text-sm font-bold text-[#0E0E10]">{selectedPack.title}</p>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[#0E0E10]">{displayPackLabel}</p>
                   <p className="text-xs text-[#15803D]">
                     Entrega estimada: {timeline.deliveryRangeLabel}
                   </p>

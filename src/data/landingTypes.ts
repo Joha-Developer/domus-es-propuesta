@@ -29,6 +29,19 @@ export interface LandingBullet {
   text: string;
 }
 
+export interface ProductVariantOption {
+  id: string;
+  label: string;
+  swatchHex?: string; // si tiene color, se muestra círculo swatch
+}
+
+export interface ProductVariantGroup {
+  id: string;
+  label: string; // ej. "Color", "Talla", "Diseño", "Medida"
+  type: 'swatch' | 'pills';
+  options: ProductVariantOption[];
+}
+
 export interface LandingPack {
   id: string;
   cartProductId: string;
@@ -86,6 +99,7 @@ export interface ProductLandingConfig {
   headline: string;
   subtitleSegments: SubtitleSegment[];
   bullets: LandingBullet[];
+  variants?: ProductVariantGroup[];
   packs: LandingPack[];
   storyBlocks: ProductStoryBlock[];
   demoSection: {

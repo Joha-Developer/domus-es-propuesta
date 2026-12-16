@@ -7,6 +7,7 @@ export interface CartItem {
   id: string;
   name: string;
   subtitle: string;
+  variantKey?: string;
   price: number;
   compareAt?: number;
   quantity: number;
@@ -73,8 +74,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addItem = useCallback(
     (incoming: Omit<CartItem, 'quantity'>, quantity = 1, openOnAdd = true) => {
+      const resolvedId = incoming.variantKey
+        ? `${incoming.id}-${incoming.variantKey}`
+        : incoming.id;
       setItems((prev) => {
-        const existingIndex = prev.findIndex((i) => i.id === incoming.id);
+        const existingIndex = prev.findIndex((i) => i.id === resolvedId);
         if (existingIndex >= 0) {
           const next = [...prev];
           next[existingIndex] = {
@@ -83,7 +87,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           };
           return next;
         }
-        return [...prev, { ...incoming, quantity }];
+        return [...prev, { ...incoming, id: resolvedId, quantity }];
       });
       if (openOnAdd) {
         setIsDrawerOpen(true);

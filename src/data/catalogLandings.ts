@@ -382,6 +382,18 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       text: 'se lava en lavadora y ocupa el espacio de una camiseta doblada.',
     },
   ],
+  variants: [
+    {
+      id: 'diseno',
+      label: 'Diseño',
+      type: 'pills',
+      options: [
+        { id: 'modelo-1', label: 'Modelo 1' },
+        { id: 'modelo-2', label: 'Modelo 2' },
+        { id: 'modelo-3', label: 'Modelo 3' },
+      ],
+    },
+  ],
   packs: [
     {
       id: 'joy-pack-1',
@@ -966,6 +978,28 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       icon: 'sparkles',
       lead: 'Lavable a 30 °C:',
       text: 'se mete directa a la lavadora y recupera su volumen al secar.',
+    },
+  ],
+  variants: [
+    {
+      id: 'color',
+      label: 'Color',
+      type: 'swatch',
+      options: [
+        { id: 'beige', label: 'Beige', swatchHex: '#D8C7B2' },
+        { id: 'gris', label: 'Gris', swatchHex: '#8E8E93' },
+      ],
+    },
+    {
+      id: 'medida',
+      label: 'Medida',
+      type: 'pills',
+      options: [
+        { id: '1-plaza', label: '1 Plaza' },
+        { id: '2-plazas', label: '2 Plazas' },
+        { id: '3-plazas', label: '3 Plazas' },
+        { id: '4-plazas', label: '4 Plazas' },
+      ],
     },
   ],
   packs: [
@@ -2433,6 +2467,31 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
       text: 'agarre seguro en aceras mojadas, baldosas o uso diario prolongado.',
     },
   ],
+  variants: [
+    {
+      id: 'color',
+      label: 'Color',
+      type: 'swatch',
+      options: [
+        { id: 'negro', label: 'Negro', swatchHex: '#18181B' },
+        { id: 'gris', label: 'Gris', swatchHex: '#71717A' },
+        { id: 'cafe', label: 'Café', swatchHex: '#6F4E37' },
+      ],
+    },
+    {
+      id: 'talla',
+      label: 'Talla',
+      type: 'pills',
+      options: [
+        { id: '36', label: '36' },
+        { id: '37', label: '37' },
+        { id: '38', label: '38' },
+        { id: '39', label: '39' },
+        { id: '40', label: '40' },
+        { id: '41', label: '41' },
+      ],
+    },
+  ],
   packs: [
     {
       id: 'am-pack-1',
@@ -2724,6 +2783,30 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
       icon: 'check',
       lead: 'Suela dentada antideslizante:',
       text: 'goma flexible con tacos profundos para aceras mojadas o caminos.',
+    },
+  ],
+  variants: [
+    {
+      id: 'color',
+      label: 'Color',
+      type: 'swatch',
+      options: [
+        { id: 'negro', label: 'Negro', swatchHex: '#18181B' },
+        { id: 'rojo', label: 'Rojo', swatchHex: '#7A1C24' },
+      ],
+    },
+    {
+      id: 'talla',
+      label: 'Talla',
+      type: 'pills',
+      options: [
+        { id: '36', label: '36' },
+        { id: '37', label: '37' },
+        { id: '38', label: '38' },
+        { id: '39', label: '39' },
+        { id: '40', label: '40' },
+        { id: '41', label: '41' },
+      ],
     },
   ],
   packs: [

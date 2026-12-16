@@ -253,7 +253,7 @@ export const CartDrawer: React.FC = () => {
                         <div className="flex min-w-0 flex-1 flex-col justify-between">
                           <div className="flex min-w-0 items-start justify-between gap-2">
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-bold text-[#0E0E10]">
+                              <p className="line-clamp-2 text-sm font-bold leading-snug text-[#0E0E10]">
                                 {item.name}
                               </p>
                               <p className="mt-0.5 line-clamp-1 text-xs text-[#71717A]">

@@ -16,7 +16,12 @@ import {
   Truck,
   Wind,
 } from 'lucide-react';
-import { LandingBullet, ProductLandingConfig } from '../data/landingTypes';
+import {
+  LandingBullet,
+  ProductLandingConfig,
+  ProductVariantGroup,
+  ProductVariantOption,
+} from '../data/landingTypes';
 import { useCart } from '../context/CartContext';
 import { useLenis } from '../context/LenisContext';
 import { assetUrl, formatEUR, getSpainShippingTimeline } from '../utils/format';
@@ -42,6 +47,24 @@ function renderRichBody(text: string): React.ReactNode {
   });
 }
 
+function getInitialVariants(variants?: ProductVariantGroup[]): Record<string, string> {
+  if (!variants || variants.length === 0) return {};
+  const initial: Record<string, string> = {};
+  for (const group of variants) {
+    if (group.options.length > 0) {
+      initial[group.id] = group.options[0].id;
+    }
+  }
+  return initial;
+}
+
+function formatVariantSummaryPart(group: ProductVariantGroup, option: ProductVariantOption): string {
+  if (group.label.toLowerCase() === 'talla' && !option.label.toLowerCase().includes('talla')) {
+    return `Talla ${option.label}`;
+  }
+  return option.label;
+}
+
 const BULLET_ICONS: Record<LandingBullet['icon'], React.ComponentType<{ className?: string }>> = {
   flame: Flame,
   wind: Wind,
@@ -61,6 +84,9 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
 
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [selectedPackId, setSelectedPackId] = useState(config.packs[0].id);
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>(() =>
+    getInitialVariants(config.variants)
+  );
   const [codModalOpen, setCodModalOpen] = useState(false);
 
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
@@ -75,6 +101,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   useEffect(() => {
     setActiveSlideIdx(0);
     setSelectedPackId(config.packs[0].id);
+    setSelectedVariants(getInitialVariants(config.variants));
     setActiveChapterIdx(0);
     setIsPlayingDemo(false);
     setReviewFilter(config.reviewsSection.categories[0]);
@@ -84,6 +111,34 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
     () => config.packs.find((p) => p.id === selectedPackId) ?? config.packs[0],
     [config.packs, selectedPackId]
   );
+
+  const resolvedVariants = useMemo(() => {
+    if (!config.variants || config.variants.length === 0) return [];
+    return config.variants
+      .map((group) => {
+        const selectedId = selectedVariants[group.id];
+        const option = group.options.find((opt) => opt.id === selectedId) ?? group.options[0];
+        if (!option) return null;
+        return { group, option };
+      })
+      .filter(
+        (entry): entry is { group: ProductVariantGroup; option: ProductVariantOption } =>
+          entry !== null
+      );
+  }, [config.variants, selectedVariants]);
+
+  const variantIds = useMemo(
+    () => resolvedVariants.map(({ option }) => option.id).join('-'),
+    [resolvedVariants]
+  );
+
+  const variantSummary = useMemo(() => {
+    if (resolvedVariants.length === 0) return selectedPack.title;
+    const parts = resolvedVariants.map(({ group, option }) =>
+      formatVariantSummaryPart(group, option)
+    );
+    return `${parts.join(' · ')} · ${selectedPack.title}`;
+  }, [resolvedVariants, selectedPack.title]);
 
   const activeChapter =
     config.demoSection.chapters[activeChapterIdx] ?? config.demoSection.chapters[0];
@@ -124,8 +179,9 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
 
   const handleAddPackToCart = () => {
     addItem({
-      id: selectedPack.cartProductId,
-      name: selectedPack.title,
+      id: variantIds ? `${config.id}-${selectedPack.id}` : selectedPack.cartProductId,
+      variantKey: variantIds || undefined,
+      name: variantSummary,
       subtitle: `${selectedPack.units === 1 ? '1 unidad' : `${selectedPack.units} unidades`} · Envío gratis`,
       price: selectedPack.price,
       compareAt: selectedPack.compareAt,
@@ -252,6 +308,105 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                   );
                 })}
               </ul>
+
+              {/* Multi-Attribute Product Variants */}
+              {config.variants && config.variants.length > 0 && (
+                <div className="mt-6 space-y-4">
+                  {config.variants.map((group) => {
+                    const activeId = selectedVariants[group.id] ?? group.options[0]?.id;
+                    const activeOption =
+                      group.options.find((opt) => opt.id === activeId) ?? group.options[0];
+
+                    return (
+                      <div key={group.id}>
+                        <p className="text-xs font-bold text-[#52525B]">
+                          <span className="uppercase tracking-wider">{group.label}:</span>{' '}
+                          <span className="font-extrabold text-[#0E0E10]">
+                            {activeOption?.label}
+                          </span>
+                        </p>
+
+                        {group.type === 'swatch' ? (
+                          <div
+                            role="radiogroup"
+                            aria-label={group.label}
+                            className="mt-2 flex flex-wrap items-center gap-2.5"
+                          >
+                            {group.options.map((option) => {
+                              const selected = option.id === activeOption?.id;
+                              return (
+                                <button
+                                  key={option.id}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={selected}
+                                  aria-label={`${group.label}: ${option.label}`}
+                                  title={option.label}
+                                  onClick={() =>
+                                    setSelectedVariants((prev) => ({
+                                      ...prev,
+                                      [group.id]: option.id,
+                                    }))
+                                  }
+                                  style={{
+                                    backgroundColor: option.swatchHex ?? '#18181B',
+                                    boxShadow: selected
+                                      ? '0 0 0 2px #FFFFFF, 0 0 0 4px var(--lp-accent)'
+                                      : 'inset 0 0 0 1px rgba(14, 14, 16, 0.16)',
+                                  }}
+                                  className="h-8 w-8 rounded-full transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E0E10]"
+                                >
+                                  <span className="sr-only">{option.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div
+                            role="radiogroup"
+                            aria-label={group.label}
+                            className="mt-2 flex flex-wrap items-center gap-2"
+                          >
+                            {group.options.map((option) => {
+                              const selected = option.id === activeOption?.id;
+                              return (
+                                <button
+                                  key={option.id}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={selected}
+                                  onClick={() =>
+                                    setSelectedVariants((prev) => ({
+                                      ...prev,
+                                      [group.id]: option.id,
+                                    }))
+                                  }
+                                  style={
+                                    selected
+                                      ? {
+                                          borderColor: 'var(--lp-accent)',
+                                          backgroundColor: 'var(--lp-accent)',
+                                          color: '#FFFFFF',
+                                        }
+                                      : undefined
+                                  }
+                                  className={`tabular-nums inline-flex h-10 min-w-[44px] items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                                    selected
+                                      ? ''
+                                      : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#0E0E10] hover:border-[#D4D4D8]'
+                                  }`}
+                                >
+                                  {option.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Clean & Uniform Pack Selector */}
               <div className="mt-6">
@@ -807,7 +962,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
         <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E4E4E7] bg-[#FFFFFF]/95 px-3 py-2.5 shadow-2xl backdrop-blur-md md:hidden">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold text-[#0E0E10]">{selectedPack.title}</p>
+              <p className="truncate text-xs font-bold text-[#0E0E10]">{variantSummary}</p>
               <div className="flex items-baseline gap-1.5">
                 <span className="tabular-nums text-sm font-extrabold text-[#0E0E10]">
                   {formatEUR(selectedPack.price)}
@@ -831,6 +986,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
         isOpen={codModalOpen}
         onClose={() => setCodModalOpen(false)}
         selectedPack={selectedPack}
+        packLabel={variantSummary}
         productLabel={config.productLabel}
         theme={config.theme}
       />
