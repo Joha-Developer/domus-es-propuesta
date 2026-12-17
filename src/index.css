@@ -127,12 +127,11 @@ details.faq-item:not([open])::details-content {
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
-    animation: marqueeScroll 32s linear infinite;
+    animation: marqueeScroll 38s linear infinite;
   }
 }
 
-.marquee-viewport:hover .marquee-track,
-.marquee-viewport[data-paused='true'] .marquee-track {
+.marquee-viewport:hover .marquee-track {
   animation-play-state: paused;
 }
 

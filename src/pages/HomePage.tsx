@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   ChevronDown,
   MapPin,
-  Pause,
-  Play,
   Quote,
   RotateCcw,
   SearchX,
@@ -37,7 +35,7 @@ interface HomePageProps {
 
 const MARQUEE_BENEFITS: {
   label: string;
-  Icon: React.ComponentType<{ className?: string }>;
+  Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }[] = [
   { label: 'Envío gratis 48–72 h', Icon: Truck },
   { label: 'Pago contra reembolso', Icon: Banknote },
@@ -58,7 +56,6 @@ export const HomePage: React.FC<HomePageProps> = ({
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false,
   );
   const [showAllCatalog, setShowAllCatalog] = useState(false);
-  const [marqueePaused, setMarqueePaused] = useState(false);
 
   const productCountByDept = useMemo(() => {
     const counts: Partial<Record<DepartmentId, number>> = {};
@@ -173,22 +170,23 @@ export const HomePage: React.FC<HomePageProps> = ({
         aria-label="Ventajas de compra en Domus-ES"
         className="border-y border-[#27272A] bg-[#0E0E10] text-white"
       >
-        <div
-          data-paused={marqueePaused ? 'true' : 'false'}
-          className="marquee-viewport relative flex items-center py-3.5 pr-12 sm:pr-14"
-        >
+        <div className="marquee-viewport relative flex items-center py-3">
           <div className="min-w-0 flex-1 overflow-hidden">
             <div className="marquee-track hover:[animation-play-state:paused]">
               {/* Pista 1 (visible para lectores de pantalla) */}
-              <div className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
+              <div className="flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8">
                 {MARQUEE_BENEFITS.map(({ label, Icon }) => (
                   <div
                     key={`track-1-${label}`}
-                    className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                    className="flex shrink-0 items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#E4E4E7]"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
+                    <Icon
+                      className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                     <span className="whitespace-nowrap">{label}</span>
-                    <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                    <span className="ml-3.5 h-3 w-px bg-white/15 sm:ml-5" aria-hidden="true" />
                   </div>
                 ))}
               </div>
@@ -196,38 +194,25 @@ export const HomePage: React.FC<HomePageProps> = ({
               {/* Pista 2 duplicada para bucle continuo sin saltos */}
               <div
                 aria-hidden="true"
-                className="marquee-duplicate flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+                className="marquee-duplicate flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8"
               >
                 {MARQUEE_BENEFITS.map(({ label, Icon }) => (
                   <div
                     key={`track-2-${label}`}
-                    className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                    className="flex shrink-0 items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#E4E4E7]"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
+                    <Icon
+                      className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                     <span className="whitespace-nowrap">{label}</span>
-                    <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                    <span className="ml-3.5 h-3 w-px bg-white/15 sm:ml-5" aria-hidden="true" />
                   </div>
                 ))}
               </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setMarqueePaused((prev) => !prev)}
-            aria-label={
-              marqueePaused
-                ? 'Reanudar movimiento de ventajas'
-                : 'Pausar movimiento de ventajas'
-            }
-            className="absolute right-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#18181B]/90 text-white/80 backdrop-blur-xs transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-4"
-          >
-            {marqueePaused ? (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
         </div>
       </section>
 

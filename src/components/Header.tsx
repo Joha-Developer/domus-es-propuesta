@@ -154,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-black/[0.08] bg-white/75 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_-1px_0_rgba(255,255,255,0.6),0_4px_24px_rgba(0,0,0,0.04)]"
+        className="sticky top-0 z-40 border-b border-black/[0.08] bg-white/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_-1px_0_rgba(255,255,255,0.6),0_4px_24px_rgba(0,0,0,0.04)]"
       >
       {/* Top Announcement Bar */}
       <div className="bg-[#0E0E10] px-3 py-2 text-center text-[11px] font-medium tracking-wide text-[#FFFFFF] sm:text-xs">
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Desktop Single-Row Nav: Categorías (Megamenu) + Quick Links */}
             <nav
               aria-label="Navegación principal de Domus-ES"
-              className="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2"
+              className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-7"
             >
               <button
                 type="button"
@@ -212,15 +212,15 @@ export const Header: React.FC<HeaderProps> = ({
                 onMouseLeave={scheduleMegaMenuClose}
                 aria-expanded={megaMenuOpen}
                 aria-controls="desktop-megamenu"
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b py-1 text-[13px] tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
                   megaMenuOpen
-                    ? 'bg-[#0E0E10] text-[#FFFFFF]'
-                    : 'bg-black/[0.04] text-[#0E0E10] hover:bg-black/[0.08]'
+                    ? 'border-[#0E0E10] font-semibold text-[#0E0E10]'
+                    : 'border-transparent font-medium text-[#52525B] hover:border-[#0E0E10] hover:text-[#0E0E10]'
                 }`}
               >
                 <span>Categorías</span>
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     megaMenuOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -235,10 +235,10 @@ export const Header: React.FC<HeaderProps> = ({
                     type="button"
                     onClick={() => handleDepartmentClick(deptId)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                    className={`shrink-0 whitespace-nowrap border-b py-1 text-[13px] tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
                       isActive
-                        ? 'bg-[#0E0E10] font-semibold text-[#FFFFFF]'
-                        : 'text-[#52525B] hover:bg-black/[0.05] hover:text-[#0E0E10]'
+                        ? 'border-[#0E0E10] font-semibold text-[#0E0E10]'
+                        : 'border-transparent font-medium text-[#52525B] hover:border-[#0E0E10] hover:text-[#0E0E10]'
                     }`}
                   >
                     {deptId}
@@ -249,7 +249,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={handleFaqClick}
-                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-[#52525B] transition-colors hover:bg-black/[0.05] hover:text-[#0E0E10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                className="shrink-0 whitespace-nowrap border-b border-transparent py-1 text-[13px] font-medium tracking-wide text-[#52525B] transition-colors hover:border-[#0E0E10] hover:text-[#0E0E10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
               >
                 ¿Tienes alguna duda?
               </button>
@@ -271,7 +271,7 @@ export const Header: React.FC<HeaderProps> = ({
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Buscar producto..."
-                  className="h-10 w-40 rounded-full border border-[#E4E4E7] bg-white/90 pr-3 pl-9 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:border-[#0E0E10] focus:outline-none xl:w-52"
+                  className="h-10 w-40 rounded-md border border-[#D4D4D8] bg-white/80 pr-3 pl-9 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:border-[#0E0E10] focus:outline-none xl:w-52"
                 />
               </form>
 
@@ -293,7 +293,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={openDrawer}
                 aria-label={`Abrir carrito (${totalItems} productos)`}
-                className="relative inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#E4E4E7] bg-white/90 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#D4D4D8] hover:bg-[#F6F6F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[#D4D4D8] bg-white/80 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
               >
                 <ShoppingBag className="h-4 w-4 text-[#0E0E10]" aria-hidden="true" />
                 <span className="hidden sm:inline">Carrito</span>
@@ -514,7 +514,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={openDrawer}
                 aria-label={`Abrir carrito (${totalItems} productos)`}
-                className="relative inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#E4E4E7] bg-white/90 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#D4D4D8] hover:bg-[#F6F6F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[#D4D4D8] bg-white/80 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
               >
                 <ShoppingBag className="h-4 w-4 text-[#0E0E10]" aria-hidden="true" />
                 <span className="hidden sm:inline">Carrito</span>
