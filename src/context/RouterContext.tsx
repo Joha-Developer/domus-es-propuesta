@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { DepartmentMeta, getDepartmentBySlug } from '../data/catalog';
-import { getInfoPageByRoute, InfoPageConfig } from '../data/infoPages';
-import { extractLandingSlug, getLandingByRoute } from '../data/landings';
+import { DEPARTMENTS, DepartmentMeta, getDepartmentBySlug } from '../data/catalog';
+import { getInfoPageByRoute, INFO_PAGES_MAP, InfoPageConfig } from '../data/infoPages';
+import { extractLandingSlug, getLandingByRoute, PRODUCT_LANDINGS_MAP } from '../data/landings';
 import { ProductLandingConfig } from '../data/landingTypes';
 import { useLenis } from './LenisContext';
 
@@ -10,6 +10,7 @@ export type AppRoute = RoutePath;
 
 interface RouterContextValue {
   route: RoutePath;
+  isNotFound: boolean;
   activeLanding: ProductLandingConfig | null;
   activeInfoPage: InfoPageConfig | null;
   activeCategory: DepartmentMeta | null;
@@ -32,52 +33,75 @@ function withBase(routePath: RoutePath): string {
   return BASE_PREFIX ? `${BASE_PREFIX}${routePath}` : routePath;
 }
 
+function cleanPath(rawPath: string): string {
+  const withoutQuery = rawPath.split('?')[0].trim();
+  if (!withoutQuery) return '/';
+  const withLeadingSlash = withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
+  return withLeadingSlash.replace(/\/+$/, '') || '/';
+}
+
 function extractCategorySlug(rawPath: string): string | null {
-  const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
+  const clean = cleanPath(rawPath);
   if (!clean.startsWith('/categoria/')) return null;
   const slug = clean.slice('/categoria/'.length);
   if (!slug || slug.includes('/')) return null;
-  return getDepartmentBySlug(slug)?.slug ?? null;
+  const normalized = slug.toLowerCase();
+  return DEPARTMENTS.find((dept) => dept.slug === normalized)?.slug ?? null;
 }
 
-function normalizeRoute(rawPath: string): RoutePath {
-  const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
-  if (clean === '/') return '/';
+export interface ResolvedRoute {
+  route: RoutePath;
+  isNotFound: boolean;
+}
 
-  if (getInfoPageByRoute(clean)) {
-    return clean as RoutePath;
+export function resolveRoute(rawPath: string): ResolvedRoute {
+  const clean = cleanPath(rawPath);
+  if (clean === '/') {
+    return { route: '/', isNotFound: false };
+  }
+
+  const infoPageSlug = clean.startsWith('/') ? clean.slice(1) : clean;
+  if (infoPageSlug && !infoPageSlug.includes('/') && INFO_PAGES_MAP[infoPageSlug]) {
+    return { route: INFO_PAGES_MAP[infoPageSlug].route, isNotFound: false };
   }
 
   const categorySlug = extractCategorySlug(clean);
   if (categorySlug) {
-    return `/categoria/${categorySlug}`;
+    return { route: `/categoria/${categorySlug}`, isNotFound: false };
   }
 
   const slug = extractLandingSlug(clean);
-  if (!slug) return '/';
+  if (slug && PRODUCT_LANDINGS_MAP[slug]) {
+    const landingRoute: RoutePath = clean.startsWith('/producto/')
+      ? `/producto/${slug}`
+      : `/${slug}`;
+    return { route: landingRoute, isNotFound: false };
+  }
 
-  return clean.startsWith('/producto/') ? `/producto/${slug}` : `/${slug}`;
+  return { route: clean as RoutePath, isNotFound: true };
 }
 
 function resolveInitialRoute(): RoutePath {
   const hash = window.location.hash;
   if (hash.startsWith('#/')) {
-    return normalizeRoute(hash.slice(1));
+    return resolveRoute(hash.slice(1)).route;
   }
 
-  return normalizeRoute(stripBase(window.location.pathname));
+  return resolveRoute(stripBase(window.location.pathname)).route;
 }
 
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<RoutePath>(() => resolveInitialRoute());
   const { scrollToTop, scrollToId } = useLenis();
 
-  const activeLanding = useMemo(() => getLandingByRoute(route), [route]);
-  const activeInfoPage = useMemo(() => getInfoPageByRoute(route), [route]);
+  const { isNotFound } = useMemo(() => resolveRoute(route), [route]);
+  const activeLanding = useMemo(() => (isNotFound ? null : getLandingByRoute(route)), [isNotFound, route]);
+  const activeInfoPage = useMemo(() => (isNotFound ? null : getInfoPageByRoute(route)), [isNotFound, route]);
   const activeCategory = useMemo(() => {
+    if (isNotFound) return null;
     const categorySlug = extractCategorySlug(route);
     return categorySlug ? getDepartmentBySlug(categorySlug) : null;
-  }, [route]);
+  }, [isNotFound, route]);
 
   const scrollToAnchorOrTop = useCallback(
     (anchor?: string) => {
@@ -96,7 +120,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const navigate = useCallback(
     (to: RoutePath, options?: { anchor?: string }) => {
-      const targetRoute = normalizeRoute(to);
+      const targetRoute = resolveRoute(to).route;
       const targetUrl = withBase(targetRoute);
       if (window.location.pathname !== targetUrl || window.location.hash.startsWith('#/')) {
         try {
@@ -112,7 +136,9 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   );
 
   useEffect(() => {
-    if (activeLanding) {
+    if (isNotFound) {
+      document.title = 'Página no encontrada (404) — Domus-ES';
+    } else if (activeLanding) {
       document.title = activeLanding.seoTitle ?? `${activeLanding.productLabel} | Domus-ES`;
     } else if (activeCategory) {
       document.title = `${activeCategory.label} — Domus-ES`;
@@ -121,7 +147,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     } else {
       document.title = 'Domus-ES · Tienda online en España con pago contra reembolso';
     }
-  }, [activeLanding, activeCategory, activeInfoPage]);
+  }, [isNotFound, activeLanding, activeCategory, activeInfoPage]);
 
   useEffect(() => {
     const handlePopOrHash = () => {
@@ -139,7 +165,9 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [scrollToTop]);
 
   return (
-    <RouterContext.Provider value={{ route, activeLanding, activeInfoPage, activeCategory, navigate }}>
+    <RouterContext.Provider
+      value={{ route, isNotFound, activeLanding, activeInfoPage, activeCategory, navigate }}
+    >
       {children}
     </RouterContext.Provider>
   );

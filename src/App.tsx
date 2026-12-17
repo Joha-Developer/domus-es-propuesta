@@ -10,9 +10,10 @@ import { ProductLandingTemplate } from './components/ProductLandingTemplate';
 import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const AppShell: React.FC = () => {
-  const { route, activeLanding, activeInfoPage, activeCategory } = useRouter();
+  const { route, isNotFound, activeLanding, activeInfoPage, activeCategory } = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [stickyLandingVisible, setStickyLandingVisible] = useState(false);
 
@@ -28,7 +29,9 @@ const AppShell: React.FC = () => {
       />
 
       <div className="flex-1">
-        {activeInfoPage ? (
+        {isNotFound ? (
+          <NotFoundPage setSearchQuery={setSearchQuery} />
+        ) : activeInfoPage ? (
           <InfoPage config={activeInfoPage} />
         ) : activeCategory ? (
           <CategoryPage category={activeCategory} />
