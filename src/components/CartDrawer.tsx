@@ -181,7 +181,7 @@ export const CartDrawer: React.FC = () => {
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[#15803D]">
-                Pedido demo registrado
+                Solicitud de pedido registrada
               </p>
               <p className="tabular-nums mt-1 text-2xl font-extrabold text-[#0E0E10]">
                 {confirmedOrder.orderNumber}

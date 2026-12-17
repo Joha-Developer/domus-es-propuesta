@@ -3,25 +3,16 @@ import {
   ArrowRight,
   Award,
   Banknote,
-  Car,
   CheckCircle2,
   ChevronDown,
-  Cpu,
-  Footprints,
-  Gamepad2,
-  HeartPulse,
-  Home,
   MapPin,
   Pause,
-  PawPrint,
   Play,
   Quote,
   RotateCcw,
   SearchX,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  Sprout,
   Star,
   Truck,
 } from 'lucide-react';
@@ -43,19 +34,6 @@ interface HomePageProps {
   searchQuery: string;
   onClearFilters: () => void;
 }
-
-const DEPARTMENT_ICONS: Record<DepartmentId, React.ComponentType<{ className?: string }>> = {
-  Hogar: Home,
-  Salud: HeartPulse,
-  'Para ella': Sparkles,
-  Semillas: Sprout,
-  Tecnología: Cpu,
-  'Para tu vehículo': Car,
-  'Cuidado Personal': Sparkles,
-  'Calzado Ortopédico': Footprints,
-  'Para tu mascota': PawPrint,
-  Juguetes: Gamepad2,
-};
 
 const MARQUEE_BENEFITS: {
   label: string;
@@ -134,23 +112,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Left: 7 cols */}
           <div className="lg:col-span-7">
             <Reveal y={20} delay={0}>
-              <h1 className="font-editorial text-[2.45rem] leading-[1.06] tracking-[-0.015em] text-[#0E0E10] sm:text-5xl lg:text-[3.8rem]">
-                Compra en España y{' '}
-                <strong className="font-normal italic underline decoration-[#0E0E10]/25 decoration-2 underline-offset-8">
-                  paga al recibir
-                </strong>{' '}
-                tu pedido en casa.
+              <h1 className="font-editorial font-normal text-[2.45rem] leading-[1.03] tracking-[-0.02em] text-[#0E0E10] sm:text-5xl lg:text-[3.8rem]">
+                Compra en España y <em className="italic">paga al recibir</em> tu pedido en casa.
               </h1>
             </Reveal>
 
             <Reveal y={20} delay={80}>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#52525B] sm:text-lg">
-                Artículos seleccionados para tu hogar, salud y día a día con{' '}
-                <strong className="font-bold text-[#0E0E10]">envío gratis en 48–72 horas</strong>.
-                Elige pagar <strong className="font-bold text-[#0E0E10]">contra reembolso</strong>,
-                con <strong className="font-bold text-[#0E0E10]">Bizum</strong> o{' '}
-                <strong className="font-bold text-[#0E0E10]">tarjeta</strong>, siempre con 30 días de
-                prueba.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B] sm:text-lg">
+                Artículos para tu hogar, salud y día a día con envío gratis en 48–72 h.
+                Paga contra reembolso, con Bizum o tarjeta, siempre con 30 días de prueba.
               </p>
             </Reveal>
 
@@ -186,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Right: 5 cols */}
           <div className="relative lg:col-span-5">
             <Reveal y={24} delay={120}>
-              <div className="group relative overflow-hidden rounded-3xl border border-[#E4E4E7] bg-[#F6F6F7] shadow-sm">
+              <div className="group relative overflow-hidden rounded-sm bg-[#F6F6F7]">
                 <img
                   src={assetUrl('/images/hero-home.jpg')}
                   alt="Espacio de hogar luminoso en España con productos Domus-ES"
@@ -205,38 +175,40 @@ export const HomePage: React.FC<HomePageProps> = ({
       >
         <div
           data-paused={marqueePaused ? 'true' : 'false'}
-          className="marquee-viewport relative flex items-center overflow-hidden py-3.5"
+          className="marquee-viewport relative flex items-center py-3.5 pr-12 sm:pr-14"
         >
-          <div className="marquee-track hover:[animation-play-state:paused]">
-            {/* Pista 1 (visible para lectores de pantalla) */}
-            <div className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
-              {MARQUEE_BENEFITS.map(({ label, Icon }) => (
-                <div
-                  key={`track-1-${label}`}
-                  className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-                  <span className="whitespace-nowrap">{label}</span>
-                  <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
-                </div>
-              ))}
-            </div>
+          <div className="min-w-0 flex-1 overflow-hidden">
+            <div className="marquee-track hover:[animation-play-state:paused]">
+              {/* Pista 1 (visible para lectores de pantalla) */}
+              <div className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
+                {MARQUEE_BENEFITS.map(({ label, Icon }) => (
+                  <div
+                    key={`track-1-${label}`}
+                    className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{label}</span>
+                    <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
 
-            {/* Pista 2 duplicada para bucle continuo sin saltos */}
-            <div
-              aria-hidden="true"
-              className="marquee-duplicate flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
-            >
-              {MARQUEE_BENEFITS.map(({ label, Icon }) => (
-                <div
-                  key={`track-2-${label}`}
-                  className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
-                  <span className="whitespace-nowrap">{label}</span>
-                  <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
-                </div>
-              ))}
+              {/* Pista 2 duplicada para bucle continuo sin saltos */}
+              <div
+                aria-hidden="true"
+                className="marquee-duplicate flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+              >
+                {MARQUEE_BENEFITS.map(({ label, Icon }) => (
+                  <div
+                    key={`track-2-${label}`}
+                    className="flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-white sm:text-sm"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{label}</span>
+                    <span className="ml-4 h-1 w-1 rounded-full bg-white/30" aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -259,62 +231,59 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 3. Grid de 10 Categorías Originales (5 cols desktop / 2 móvil) */}
+      {/* 3. Índice Editorial de 10 Categorías (2 columnas) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <Reveal y={20}>
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
                 Catálogo completo Domus-ES
               </p>
-              <h2 className="font-editorial mt-1 text-3xl text-[#0E0E10] sm:text-4xl">
-                Explora nuestras <strong>10 categorías</strong>
+              <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
+                Explora nuestras 10 categorías
               </h2>
             </div>
             <p className="text-sm text-[#52525B]">
-              Pulsa cualquier categoría para <strong className="font-semibold text-[#0E0E10]">explorar su selección</strong>.
+              Selecciona una categoría para ver su selección disponible.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
+        <div className="mt-8 grid grid-cols-1 border-t border-[#E4E4E7] md:grid-cols-2 md:gap-x-10">
           {DEPARTMENTS.map((dept, idx) => {
-            const Icon = DEPARTMENT_ICONS[dept.id];
             const deptCount = productCountByDept[dept.id] ?? 0;
             const deptIndex = String(idx + 1).padStart(2, '0');
             return (
-              <Reveal key={dept.id} y={18} delay={idx * 40} className="h-full min-w-0">
+              <Reveal key={dept.id} y={14} delay={idx * 30} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => navigate(getDepartmentRoute(dept.id))}
-                  className="group flex h-full w-full min-w-0 flex-col items-start justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#FFFFFF] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:p-4"
+                  className="group flex w-full min-w-0 items-center justify-between gap-4 border-b border-[#E4E4E7] py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:py-5"
                 >
-                  <div className="flex w-full items-start justify-between gap-2">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#0E0E10] transition-colors group-hover:bg-white/15 group-hover:text-[#FFFFFF]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="tabular-nums text-[11px] font-bold tracking-wider text-[#A1A1AA] transition-colors group-hover:text-[#D4D4D8]">
+                  <div className="flex min-w-0 items-baseline gap-3.5 sm:gap-4">
+                    <span className="tabular-nums shrink-0 text-xs font-medium tracking-wider text-[#A1A1AA] transition-colors group-hover:text-[#0E0E10]">
                       {deptIndex}
                     </span>
-                  </div>
-                  <div className="mt-4 w-full min-w-0">
-                    <p className="truncate text-sm font-bold text-[#0E0E10] transition-colors group-hover:text-[#FFFFFF]">
-                      {dept.label}
-                    </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#71717A] transition-colors group-hover:text-[#D4D4D8]">
-                      {dept.tagline}
-                    </p>
-                    <div className="mt-3 flex items-center justify-between border-t border-[#E4E4E7] pt-2.5 text-[11px] font-semibold text-[#52525B] transition-colors group-hover:border-white/15 group-hover:text-[#D4D4D8]">
-                      <span className="tabular-nums">
-                        {deptCount > 0
-                          ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
-                          : 'Ver selección'}
+                    <div className="min-w-0">
+                      <span className="block truncate text-base font-semibold text-[#0E0E10] transition-transform duration-200 group-hover:translate-x-1 sm:text-lg">
+                        {dept.label}
                       </span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
+                      <span className="mt-0.5 block truncate text-xs text-[#71717A]">
+                        {dept.tagline}
+                      </span>
                     </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3 text-xs font-medium text-[#71717A]">
+                    <span className="tabular-nums whitespace-nowrap">
+                      {deptCount > 0
+                        ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
+                        : 'Ver selección'}
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0E0E10]"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                   </div>
                 </button>
               </Reveal>
@@ -329,10 +298,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <Reveal y={18}>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
                   Stock directo en España
                 </p>
-                <h2 className="font-editorial mt-1 text-3xl text-[#0E0E10] sm:text-4xl">
+                <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
                   Productos destacados
                 </h2>
               </div>
@@ -405,7 +374,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {searchQuery.trim() === '' && selectedTab !== 'Todos' ? (
                   <>
                     <h3 className="mt-4 text-lg font-bold text-[#0E0E10]">
-                      Próximamente incorporaremos el producto destacado de esta categoría
+                      Selección en preparación — consulta el resto de artículos disponibles
                     </h3>
                     <p className="mx-auto mt-1.5 max-w-md text-sm text-[#52525B]">
                       Estamos preparando la selección de <strong className="text-[#0E0E10]">{selectedTab}</strong> con envío directo desde España.
@@ -471,71 +440,69 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal y={20}>
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
                 Compra con total flexibilidad
               </p>
-              <h2 className="font-editorial mt-1 text-3xl text-[#0E0E10] sm:text-4xl">
-                Paga como te resulte <strong>más cómodo</strong>
+              <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
+                Paga como te resulte más cómodo
               </h2>
             </div>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-9 grid grid-cols-1 divide-y divide-[#E4E4E7] border-y border-[#E4E4E7] md:grid-cols-3 md:divide-x md:divide-y-0">
             <Reveal y={22} delay={0} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
-                    <Banknote className="h-5 w-5" aria-hidden="true" />
+              <article className="flex h-full flex-col justify-between py-6 md:py-8 md:pr-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
+                      <span className="tabular-nums text-[#A1A1AA]">01</span>
+                      <span>Pago al recibir</span>
+                    </span>
+                    <Banknote className="h-5 w-5 shrink-0 text-[#0E0E10]" strokeWidth={1.6} aria-hidden="true" />
                   </div>
-                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
-                    Pago al recibir
-                  </span>
+                  <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Contra reembolso</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                    Realiza tu pedido sin introducir tarjeta y abona el importe exacto al mensajero al recibir el paquete en casa.
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Contra reembolso</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  Realiza tu pedido{' '}
-                  <strong className="font-semibold text-[#0E0E10]">sin introducir tarjeta</strong> y
-                  abona el importe exacto al mensajero al recibir el paquete en casa.
-                </p>
               </article>
             </Reveal>
 
             <Reveal y={22} delay={90} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
-                    <Smartphone className="h-5 w-5" aria-hidden="true" />
+              <article className="flex h-full flex-col justify-between py-6 md:px-8 md:py-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
+                      <span className="tabular-nums text-[#A1A1AA]">02</span>
+                      <span>Sin comisiones</span>
+                    </span>
+                    <Smartphone className="h-5 w-5 shrink-0 text-[#0E0E10]" strokeWidth={1.6} aria-hidden="true" />
                   </div>
-                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
-                    Sin comisiones
-                  </span>
+                  <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Tarjeta o Bizum</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                    Paga al instante con Bizum, Visa o Mastercard mediante pasarela cifrada SSL y cero comisiones adicionales.
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#0E0E10]">Tarjeta o Bizum</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  Paga al instante con{' '}
-                  <strong className="font-semibold text-[#0E0E10]">Bizum, Visa o Mastercard</strong>{' '}
-                  mediante pasarela cifrada SSL y cero comisiones adicionales.
-                </p>
               </article>
             </Reveal>
 
             <Reveal y={22} delay={180} className="h-full">
-              <article className="h-full rounded-2xl border border-[#E4E4E7] border-t-[3px] border-t-[#0E0E10] bg-[#F6F6F7] p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0E0E10] text-[#FFFFFF]">
-                    <MapPin className="h-5 w-5" aria-hidden="true" />
+              <article className="flex h-full flex-col justify-between py-6 md:py-8 md:pl-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
+                      <span className="tabular-nums text-[#A1A1AA]">03</span>
+                      <span>48–72 h laborables</span>
+                    </span>
+                    <MapPin className="h-5 w-5 shrink-0 text-[#0E0E10]" strokeWidth={1.6} aria-hidden="true" />
                   </div>
-                  <span className="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#0E0E10]">
-                    24 h laborables
-                  </span>
+                  <h3 className="mt-4 text-base font-bold text-[#0E0E10]">
+                    Envío ágil desde España
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                    Despacho en 48–72 h laborables, seguimiento por correo y atención directa en soporte@domus-es.com.
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#0E0E10]">
-                  Envío ágil desde España
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  Despacho en <strong className="font-semibold text-[#0E0E10]">48–72 h laborables</strong>,
-                  seguimiento por correo y atención directa en soporte@domus-es.com.
-                </p>
               </article>
             </Reveal>
           </div>
@@ -548,24 +515,24 @@ export const HomePage: React.FC<HomePageProps> = ({
           <Reveal y={20}>
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
                   Opiniones reales de clientes
                 </p>
-                <h2 className="font-editorial mt-1 text-3xl text-[#0E0E10] sm:text-4xl">
+                <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
                   Valoraciones verificadas en España
                 </h2>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold text-[#0E0E10]">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#0E0E10]">
                 <Star className="h-4 w-4 fill-[#D97706] text-[#D97706]" aria-hidden="true" />
                 <span className="tabular-nums">4,8 / 5 de media en 3.100+ pedidos</span>
-              </div>
+              </p>
             </div>
           </Reveal>
 
           <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOME_REVIEWS.map((review, idx) => (
               <Reveal key={review.id} y={22} delay={idx * 75} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md">
+                <article className="flex h-full flex-col justify-between rounded-sm border border-[#E4E4E7] bg-[#FFFFFF] p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-0.5" aria-label={`${review.rating} de 5 estrellas`}>
@@ -577,7 +544,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           />
                         ))}
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#15803D]/20 bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D]">
                         <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                         <span>Compra verificada</span>
                       </span>
@@ -610,10 +577,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal y={20}>
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
                 ¿Tienes alguna duda?
               </p>
-              <h2 className="font-editorial mt-1 text-3xl text-[#0E0E10] sm:text-4xl">
+              <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
                 Preguntas frecuentes sobre Domus-ES
               </h2>
             </div>

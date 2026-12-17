@@ -159,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Top Announcement Bar */}
       <div className="bg-[#0E0E10] px-3 py-2 text-center text-[11px] font-medium tracking-wide text-[#FFFFFF] sm:text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
-          <Truck className="hidden h-3.5 w-3.5 shrink-0 text-[#4ADE80] sm:inline-block" aria-hidden="true" />
+          <Truck className="hidden h-3.5 w-3.5 shrink-0 text-[#A1A1AA] sm:inline-block" aria-hidden="true" />
           <p className="leading-snug">
             Envío gratis 48–72 h en España · Paga <strong>contra reembolso</strong>, con <strong>Bizum</strong> o <strong>Tarjeta</strong> · 30 días de prueba
           </p>
@@ -640,10 +640,13 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   navigate('/brasa');
                 }}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl bg-[#C84B28] px-3.5 text-xs font-bold text-[#FFFFFF]"
+                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] px-3.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#E4E4E7]/60"
               >
-                <span>Brasa — Barbacoa Antihumo</span>
-                <span>39,99 €</span>
+                <span className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#C84B28]" aria-hidden="true" />
+                  <span>Brasa — Barbacoa Antihumo</span>
+                </span>
+                <span className="tabular-nums text-[#52525B]">39,99 €</span>
               </button>
               <button
                 type="button"
@@ -651,10 +654,13 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   navigate('/babynap');
                 }}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl bg-[#3F7D6B] px-3.5 text-xs font-bold text-[#FFFFFF]"
+                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] px-3.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#E4E4E7]/60"
               >
-                <span>BabyNap — Cojín para Bebés</span>
-                <span>36,99 €</span>
+                <span className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#3F7D6B]" aria-hidden="true" />
+                  <span>BabyNap — Cojín para Bebés</span>
+                </span>
+                <span className="tabular-nums text-[#52525B]">36,99 €</span>
               </button>
             </div>
           </div>

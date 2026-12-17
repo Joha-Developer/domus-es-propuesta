@@ -113,7 +113,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
               <PackageOpen className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-4 text-lg font-bold text-[#0E0E10]">
-              Próximamente incorporaremos nuevos artículos en {category.label}
+              Selección en preparación — consulta el resto de artículos disponibles
             </h2>
             <p className="mx-auto mt-1.5 max-w-md text-sm text-[#52525B]">
               Estamos preparando esta selección con envío directo desde España. Mientras tanto,

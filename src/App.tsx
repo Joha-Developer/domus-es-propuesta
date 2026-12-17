@@ -5,7 +5,6 @@ import { RouterProvider, useRouter } from './context/RouterContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
-import { ProposalToolbar } from './components/ProposalToolbar';
 import { ProductLandingTemplate } from './components/ProductLandingTemplate';
 import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
@@ -15,7 +14,6 @@ import { NotFoundPage } from './pages/NotFoundPage';
 const AppShell: React.FC = () => {
   const { route, isNotFound, activeLanding, activeInfoPage, activeCategory } = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
-  const [stickyLandingVisible, setStickyLandingVisible] = useState(false);
 
   const handleClearFilters = () => {
     setSearchQuery('');
@@ -41,17 +39,13 @@ const AppShell: React.FC = () => {
             onClearFilters={handleClearFilters}
           />
         ) : (
-          <ProductLandingTemplate
-            config={activeLanding}
-            onStickyCtaChange={setStickyLandingVisible}
-          />
+          <ProductLandingTemplate config={activeLanding} />
         )}
       </div>
 
       <Footer />
 
       <CartDrawer />
-      <ProposalToolbar liftForStickyCta={Boolean(activeLanding) && stickyLandingVisible} />
     </div>
   );
 };

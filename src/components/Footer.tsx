@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
   const { navigate } = useRouter();
 
   return (
-    <footer className="border-t border-[#27272A] bg-[#0E0E10] pt-14 pb-44 text-[#FFFFFF] md:pb-12">
+    <footer className="border-t border-[#27272A] bg-[#0E0E10] pt-14 pb-10 text-[#FFFFFF]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand + Payment Badges */}
@@ -45,17 +45,17 @@ export const Footer: React.FC = () => {
             </div>
             <div className="mt-5 space-y-2 text-xs text-[#A1A1AA]">
               <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
                 <a href="mailto:soporte@domus-es.com" className="transition-colors hover:text-[#FFFFFF]">
                   soporte@domus-es.com
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Truck className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <Truck className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
                 <span>Envío gratuito 48–72 h laborables</span>
               </p>
               <p className="flex items-center gap-2">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
                 <span>30 días de prueba · Garantía legal 3 años</span>
               </p>
             </div>
@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
               </p>
               <p className="mt-0.5">[Razón Social / NIF Demo]</p>
               <p className="mt-1 flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
                 <span>Madrid, España</span>
               </p>
             </div>

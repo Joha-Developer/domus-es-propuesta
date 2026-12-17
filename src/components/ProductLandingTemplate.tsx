@@ -261,7 +261,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
   const activeSlide = config.gallerySlides[activeSlideIdx] ?? config.gallerySlides[0];
 
   return (
-    <main style={cssVars} className="bg-[#FFFFFF] text-[#0E0E10]">
+    <main style={cssVars} className="bg-[#FFFFFF] pb-24 text-[#0E0E10] md:pb-0">
       {/* 1. Above the Fold (#FFFFFF) */}
       <section className="bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-8 lg:pb-14">
@@ -284,7 +284,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               </div>
 
               {/* Thumbnails */}
-              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5">
+              <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto scroll-smooth pb-1 lg:grid lg:grid-cols-6 lg:gap-2.5 lg:overflow-visible lg:pb-0">
                 {config.gallerySlides.map((slide, index) => {
                   const active = index === activeSlideIdx;
                   return (
@@ -299,7 +299,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                           ? { borderColor: 'var(--lp-accent)', boxShadow: '0 0 0 2px var(--lp-accent-soft)' }
                           : undefined
                       }
-                      className={`group overflow-hidden rounded-xl border-2 bg-[#FFFFFF] text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                      className={`group h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FFFFFF] text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] lg:h-auto lg:w-auto ${
                         active ? '' : 'border-[#E4E4E7] hover:border-[#D4D4D8]'
                       }`}
                     >
@@ -583,31 +583,29 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               </div>
 
               {/* Dynamic Real Spain Shipping Timeline */}
-              <div className="mt-4 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[#0E0E10]">
+              <div className="mt-5 border-y border-[#E4E4E7] py-3">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <p className="font-semibold text-[#0E0E10]">
                     Previsión real de entrega en España
                   </p>
-                  <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
-                    Envío 0,00 €
-                  </span>
+                  <span className="font-bold text-[#15803D]">Envío 0,00 €</span>
                 </div>
 
-                <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-[#F6F6F7] p-2.5">
-                    <p className="text-[11px] font-bold text-[var(--lp-accent)]">1. Pedido</p>
+                <div className="mt-2.5 grid grid-cols-3 divide-x divide-[#E4E4E7] text-center">
+                  <div className="px-1.5 first:pl-0">
+                    <p className="text-[11px] font-semibold text-[var(--lp-accent)]">1. Pedido</p>
                     <p className="mt-0.5 text-xs font-semibold text-[#0E0E10]">
                       {timeline.orderedLabel}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-[#F6F6F7] p-2.5">
-                    <p className="text-[11px] font-bold text-[#52525B]">2. Salida (24 h lab.)</p>
+                  <div className="px-1.5">
+                    <p className="text-[11px] font-semibold text-[#52525B]">2. Salida (24 h lab.)</p>
                     <p className="mt-0.5 text-xs font-semibold text-[#0E0E10]">
                       {timeline.shippedLabel}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-[#ECFDF5] p-2.5">
-                    <p className="text-[11px] font-bold text-[#15803D]">3. Entrega (2–3 d. lab.)</p>
+                  <div className="px-1.5 last:pr-0">
+                    <p className="text-[11px] font-semibold text-[#15803D]">3. Entrega (2–3 d. lab.)</p>
                     <p className="mt-0.5 text-xs font-bold text-[#0E0E10]">
                       {timeline.deliveryRangeLabel}
                     </p>
