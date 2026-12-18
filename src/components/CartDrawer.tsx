@@ -93,8 +93,8 @@ const PAYMENT_OPTIONS: {
   },
   {
     id: 'Tarjeta',
-    label: 'Tarjeta (Visa / Mastercard)',
-    helper: 'Pago cifrado SSL 100% seguro',
+    label: 'Tarjeta',
+    helper: 'Visa / Mastercard · Pago cifrado SSL 100% seguro',
     icon: CreditCard,
   },
 ];
@@ -123,6 +123,8 @@ export const CartDrawer: React.FC = () => {
   } | null>(null);
 
   const recommendedProducts = useMemo(() => getRecommendedProducts(items, 4), [items]);
+  const activePaymentOption =
+    PAYMENT_OPTIONS.find((option) => option.id === paymentMethod) ?? PAYMENT_OPTIONS[0];
 
   const handleClose = () => {
     setConfirmedOrder(null);
@@ -146,13 +148,14 @@ export const CartDrawer: React.FC = () => {
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       aria-labelledby="cart-drawer-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="my-0 mr-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] overflow-hidden border-l border-[#E4E4E7] bg-[#F6F6F7] p-0 text-[#0E0E10] shadow-2xl sm:max-w-[440px]"
+      className="my-0 mr-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] overflow-hidden border-l border-[#E4E4E7] bg-white p-0 text-[#0E0E10] shadow-2xl sm:max-w-[440px]"
     >
-      <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
+      <div className="flex h-full max-h-[100dvh] min-h-0 w-full min-w-0 flex-col bg-white">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FFFFFF] px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FFFFFF] px-4 py-3 sm:px-5 sm:py-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 shrink-0 text-[#0E0E10]" aria-hidden="true" />
             <h2 id="cart-drawer-title" className="truncate text-base font-bold text-[#0E0E10]">
@@ -173,7 +176,7 @@ export const CartDrawer: React.FC = () => {
         {/* Body */}
         <div
           data-lenis-prevent
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y bg-[#F6F6F7] px-3.5 py-3.5 sm:px-5 sm:py-5"
         >
           {confirmedOrder ? (
             <div className="rounded-2xl border border-[#15803D]/25 bg-[#ECFDF5] p-5 text-center sm:p-6">
@@ -309,11 +312,20 @@ export const CartDrawer: React.FC = () => {
                     ))}
                   </ul>
 
-                  <div className="min-w-0 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 sm:p-4">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
-                      Elige cómo prefieres pagar
-                    </p>
-                    <div className="mt-3 space-y-2">
+                  <div className="min-w-0 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 sm:p-3.5">
+                    <div className="flex min-w-0 items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#52525B]">
+                        Método de pago
+                      </p>
+                      <span className="shrink-0 text-[11px] font-medium text-[#15803D]">
+                        Sin comisiones
+                      </span>
+                    </div>
+                    <div
+                      role="radiogroup"
+                      aria-label="Método de pago"
+                      className="mt-2 grid grid-cols-3 gap-1.5"
+                    >
                       {PAYMENT_OPTIONS.map((option) => {
                         const Icon = option.icon;
                         const active = paymentMethod === option.id;
@@ -321,40 +333,31 @@ export const CartDrawer: React.FC = () => {
                           <button
                             key={option.id}
                             type="button"
+                            role="radio"
+                            aria-checked={active}
                             onClick={() => setPaymentMethod(option.id)}
-                            className={`flex w-full min-w-0 items-start gap-2.5 rounded-xl border p-3 text-left transition-colors sm:gap-3 ${
+                            className={`flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1.5 py-2 text-center transition-colors sm:px-2 sm:py-2.5 ${
                               active
-                                ? 'border-[#0E0E10] bg-[#F6F6F7]'
-                                : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#D4D4D8]'
+                                ? 'border-[#0E0E10] bg-[#0E0E10] text-[#FFFFFF]'
+                                : 'border-[#E4E4E7] bg-[#F6F6F7] text-[#0E0E10] hover:border-[#D4D4D8] hover:bg-[#FFFFFF]'
                             }`}
                           >
                             <Icon
-                              className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                active ? 'text-[#0E0E10]' : 'text-[#52525B]'
+                              className={`h-4 w-4 shrink-0 ${
+                                active ? 'text-[#FFFFFF]' : 'text-[#52525B]'
                               }`}
+                              aria-hidden="true"
                             />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex min-w-0 items-center justify-between gap-2">
-                                <span className="min-w-0 break-words text-sm font-bold leading-snug text-[#0E0E10]">
-                                  {option.label}
-                                </span>
-                                <span
-                                  className={`h-4 w-4 shrink-0 rounded-full border-2 ${
-                                    active
-                                      ? 'border-[#0E0E10] bg-[#0E0E10]'
-                                      : 'border-[#D4D4D8] bg-[#FFFFFF]'
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                              </div>
-                              <p className="mt-0.5 text-xs leading-relaxed text-[#52525B]">
-                                {option.helper}
-                              </p>
-                            </div>
+                            <span className="w-full break-words text-[11px] font-bold leading-tight sm:text-xs">
+                              {option.label}
+                            </span>
                           </button>
                         );
                       })}
                     </div>
+                    <p className="mt-2 text-[11px] leading-snug text-[#52525B]">
+                      {activePaymentOption.helper}
+                    </p>
                   </div>
                 </div>
               )}
@@ -445,8 +448,8 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer Summary */}
         {items.length > 0 && !confirmedOrder && (
-          <div className="shrink-0 border-t border-[#E4E4E7] bg-[#FFFFFF] px-4 py-3.5 sm:px-5 sm:py-4">
-            <div className="space-y-1.5 text-sm">
+          <div className="shrink-0 border-t border-[#E4E4E7] bg-[#FFFFFF] p-3.5 sm:p-5">
+            <div className="space-y-1 text-xs sm:space-y-1.5 sm:text-sm">
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-[#52525B]">
                 <span>Subtotal</span>
                 <span className="tabular-nums font-medium text-[#0E0E10]">
@@ -457,7 +460,7 @@ export const CartDrawer: React.FC = () => {
                 <span>Envío 48–72 h en España</span>
                 <span className="tabular-nums font-bold text-[#15803D]">0,00 € (Gratis)</span>
               </div>
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-[#E4E4E7] pt-2 text-base font-extrabold text-[#0E0E10]">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-[#E4E4E7] pt-1.5 text-sm font-extrabold text-[#0E0E10] sm:pt-2 sm:text-base">
                 <span>Total (IVA incluido)</span>
                 <span className="tabular-nums">{formatEUR(subtotal)}</span>
               </div>
@@ -466,12 +469,12 @@ export const CartDrawer: React.FC = () => {
             <button
               type="button"
               onClick={handleConfirmOrder}
-              className="mt-3.5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 py-2.5 text-center text-sm font-bold leading-snug text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+              className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 py-2 text-center text-sm font-bold leading-snug text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:mt-3.5 sm:min-h-12 sm:py-2.5"
             >
               Confirmar pedido ({paymentMethod}) — {formatEUR(subtotal)}
             </button>
 
-            <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-[#71717A]">
+            <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] sm:mt-2.5">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
               <span>30 días de prueba · Sin recargos ocultos</span>
             </div>
