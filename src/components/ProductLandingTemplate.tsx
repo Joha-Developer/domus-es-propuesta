@@ -318,10 +318,14 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
 
             {/* Right: Offer, Clean Pack Selector, Dual CTAs & Spain Shipping Timeline */}
             <Reveal y={22} delay={100} className="lg:col-span-6">
+              <h1 className="font-editorial text-[2.2rem] leading-[1.06] tracking-[-0.015em] text-[#0E0E10] sm:text-5xl">
+                {config.headline}
+              </h1>
+
               <button
                 type="button"
                 onClick={() => scrollToId('resenas')}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7]"
+                className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7]"
               >
                 <span className="flex items-center gap-0.5" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -332,10 +336,6 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                   {config.rating}/5 · {config.reviewsCount} opiniones verificadas
                 </span>
               </button>
-
-              <h1 className="font-editorial mt-3.5 text-[2.2rem] leading-[1.06] tracking-[-0.015em] text-[#0E0E10] sm:text-5xl">
-                {config.headline}
-              </h1>
 
               <p className="mt-3.5 text-base leading-relaxed text-[#52525B] sm:text-lg">
                 {config.subtitleSegments.map((seg, idx) =>
@@ -349,26 +349,9 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 )}
               </p>
 
-              <ul className="mt-5 space-y-2.5">
-                {config.bullets.map((bullet) => {
-                  const Icon = BULLET_ICONS[bullet.icon];
-                  return (
-                    <li key={bullet.lead} className="flex items-start gap-3 text-sm text-[#0E0E10] sm:text-base">
-                      <Icon
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lp-accent)]"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong className="font-bold">{bullet.lead}</strong> {bullet.text}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-
               {/* Direct Price Block (when product has no packs) */}
               {!hasPacks && (
-                <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7]/70 px-4 py-3.5">
+                <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7]/70 px-4 py-3.5">
                   <div className="flex items-baseline gap-2.5">
                     <span className="tabular-nums text-3xl font-extrabold text-[#0E0E10]">
                       {formatEUR(activePrice)}
@@ -387,9 +370,80 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 </div>
               )}
 
+              {/* Clean & Uniform Pack Selector */}
+              {hasPacks && (
+                <div className="mt-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+                    {config.packsSectionTitle ?? 'Selecciona tu pack con envío gratis en España'}
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {packs.map((pack) => {
+                      const selected = pack.id === selectedPackId;
+                      return (
+                        <button
+                          key={pack.id}
+                          type="button"
+                          onClick={() => setSelectedPackId(pack.id)}
+                          aria-pressed={selected}
+                          style={
+                            selected
+                              ? {
+                                  borderColor: 'var(--lp-accent)',
+                                  backgroundColor: 'var(--lp-accent-soft)',
+                                }
+                              : undefined
+                          }
+                          className={`flex flex-col justify-between rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
+                            selected ? '' : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#D4D4D8]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-extrabold text-[#0E0E10] sm:text-base">
+                              {pack.title}
+                            </span>
+                            <span
+                              style={
+                                selected
+                                  ? {
+                                      borderColor: 'var(--lp-accent)',
+                                      backgroundColor: 'var(--lp-accent)',
+                                    }
+                                  : undefined
+                              }
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                selected
+                                  ? 'text-[#FFFFFF]'
+                                  : 'border-[#D4D4D8] bg-[#FFFFFF]'
+                              }`}
+                              aria-hidden="true"
+                            >
+                              {selected && <Check className="h-3 w-3" />}
+                            </span>
+                          </div>
+
+                          <div className="mt-3 border-t border-[#E4E4E7]/80 pt-2.5">
+                            <div className="flex items-baseline gap-2">
+                              <span className="tabular-nums text-2xl font-extrabold text-[#0E0E10]">
+                                {formatEUR(pack.price)}
+                              </span>
+                              <span className="tabular-nums text-xs text-[#71717A] line-through">
+                                {formatEUR(pack.compareAt)}
+                              </span>
+                            </div>
+                            <span className="tabular-nums mt-1.5 inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+                              {pack.savingsText}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Multi-Attribute Product Variants */}
               {config.variants && config.variants.length > 0 && (
-                <div className="mt-6 space-y-4">
+                <div className="mt-5 space-y-4">
                   {config.variants.map((group) => {
                     const activeId = selectedVariants[group.id] ?? group.options[0]?.id;
                     const activeOption =
@@ -486,77 +540,6 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 </div>
               )}
 
-              {/* Clean & Uniform Pack Selector */}
-              {hasPacks && (
-                <div className="mt-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
-                    {config.packsSectionTitle ?? 'Selecciona tu pack con envío gratis en España'}
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {packs.map((pack) => {
-                      const selected = pack.id === selectedPackId;
-                      return (
-                        <button
-                          key={pack.id}
-                          type="button"
-                          onClick={() => setSelectedPackId(pack.id)}
-                          aria-pressed={selected}
-                          style={
-                            selected
-                              ? {
-                                  borderColor: 'var(--lp-accent)',
-                                  backgroundColor: 'var(--lp-accent-soft)',
-                                }
-                              : undefined
-                          }
-                          className={`flex flex-col justify-between rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
-                            selected ? '' : 'border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#D4D4D8]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-extrabold text-[#0E0E10] sm:text-base">
-                              {pack.title}
-                            </span>
-                            <span
-                              style={
-                                selected
-                                  ? {
-                                      borderColor: 'var(--lp-accent)',
-                                      backgroundColor: 'var(--lp-accent)',
-                                    }
-                                  : undefined
-                              }
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                                selected
-                                  ? 'text-[#FFFFFF]'
-                                  : 'border-[#D4D4D8] bg-[#FFFFFF]'
-                              }`}
-                              aria-hidden="true"
-                            >
-                              {selected && <Check className="h-3 w-3" />}
-                            </span>
-                          </div>
-
-                          <div className="mt-3 border-t border-[#E4E4E7]/80 pt-2.5">
-                            <div className="flex items-baseline gap-2">
-                              <span className="tabular-nums text-2xl font-extrabold text-[#0E0E10]">
-                                {formatEUR(pack.price)}
-                              </span>
-                              <span className="tabular-nums text-xs text-[#71717A] line-through">
-                                {formatEUR(pack.compareAt)}
-                              </span>
-                            </div>
-                            <span className="tabular-nums mt-1.5 inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
-                              {pack.savingsText}
-                            </span>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
               {/* Dual CTAs */}
               <div className="mt-5 space-y-2.5">
                 <button
@@ -578,9 +561,27 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#0E0E10] bg-[#FFFFFF] px-6 text-sm font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
                 >
                   <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Añadir al carrito · Pagar con Tarjeta o Bizum</span>
+                  <span>Añadir al carrito</span>
                 </button>
               </div>
+
+              {/* Bullets de ventajas */}
+              <ul className="mt-5 space-y-2.5">
+                {config.bullets.map((bullet) => {
+                  const Icon = BULLET_ICONS[bullet.icon];
+                  return (
+                    <li key={bullet.lead} className="flex items-start gap-3 text-sm text-[#0E0E10] sm:text-base">
+                      <Icon
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lp-accent)]"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <strong className="font-bold">{bullet.lead}</strong> {bullet.text}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
 
               {/* Dynamic Real Spain Shipping Timeline */}
               <div className="mt-5 border-y border-[#E4E4E7] py-3">

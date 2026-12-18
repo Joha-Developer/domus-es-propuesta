@@ -2,7 +2,7 @@ import { ProductLandingConfig } from './landingTypes';
 
 export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
   id: 'brasa',
-  seoTitle: 'Brasa — Barbacoa de carbón sin humo | Domus-ES',
+  seoTitle: 'Brasa · Barbacoa portátil de carbón | Domus-ES',
   productLabel: 'Brasa',
   visualKey: 'brasa',
   cartImage: '/images/original/brasa/brasa-1.webp',
@@ -27,8 +27,8 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'brasa-orig-5',
       src: '/images/original/brasa/brasa-5.jpg',
-      label: 'En la mesa',
-      alt: 'Barbacoa Brasa cocinando sobre mesa sin humo',
+      label: 'Mesa exterior',
+      alt: 'Barbacoa Brasa cocinando sobre mesa exterior sin humo',
     },
     {
       id: 'brasa-orig-tlp-5',
@@ -64,9 +64,11 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     { stars: 2, pct: 1 },
     { stars: 1, pct: 0 },
   ],
-  headline: 'Barbacoa de carbón sin humo para tu balcón, terraza o mesa',
+  headline: 'Brasa · Barbacoa portátil de carbón',
   subtitleSegments: [
-    { text: 'Disfruta del sabor auténtico a la brasa sin llenar de humo el piso. Brasa ' },
+    { text: 'Diseñada ' },
+    { text: 'exclusivamente para uso al aire libre', bold: true },
+    { text: ' (terraza, jardín, balcón ventilado o camping). Brasa ' },
     { text: 'separa la grasa del carbón ardiente', bold: true },
     { text: ' y enciende con aire forzado: ' },
     { text: 'lista en 4 minutos', bold: true },
@@ -75,7 +77,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
   bullets: [
     {
       icon: 'flame',
-      lead: '95% menos humo:',
+      lead: '95% menos humo al aire libre:',
       text: 'depósito de carbón sellado y cuenco recoge-grasas sin goteo.',
     },
     {
@@ -86,7 +88,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     {
       icon: 'shield',
       lead: 'Carcasa toque frío:',
-      text: 'doble pared segura sobre mesas de madera o cristal.',
+      text: 'doble pared segura sobre mesas de exterior en terraza, jardín o camping.',
     },
     {
       icon: 'sparkles',
@@ -119,11 +121,11 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'brasa-story-1',
       eyebrow: 'Tecnología antihumo',
       title: 'Menos humo, todo el sabor de la brasa',
-      body: 'Su depósito central cerrado evita que la grasa caiga sobre el carbón ardiente (hasta **95% menos humo**). Asa en **balcón, terraza o mesa** sin molestias para tus vecinos.',
+      body: 'Su depósito central cerrado evita que la grasa caiga sobre el carbón ardiente (hasta **95% menos humo**). Asa únicamente al aire libre en **terraza, jardín, balcón ventilado o camping** sin molestias.',
       highlights: [
         'Hasta un 95% menos humo visible',
         'Sabor real a carbón vegetal',
-        'Ideal para pisos, terrazas y balcones',
+        'Exclusiva para uso al aire libre: terraza, jardín, balcón ventilado o camping',
       ],
       image: '/images/original/brasa/brasa-tlp-5.webp',
       imageAlt: 'Barbacoa de carbón sin humo Brasa cocinando en mesa de terraza',
@@ -175,7 +177,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
         title: 'Cocina sin goteo ni humareda',
         subtitle:
           'Calor uniforme con elevador de parrilla para reponer carbón cómodamente en cualquier momento.',
-        caption: 'Paso 2 · Cero goteo sobre el carbón: cocina carne, verduras o marisco en tu mesa.',
+        caption: 'Paso 2 · Cero goteo sobre el carbón: cocina carne, verduras o marisco al aire libre.',
         image: '/images/original/brasa/brasa-3.webp',
         progressPct: 68,
       },
@@ -195,7 +197,8 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     eyebrow: 'Especificaciones reales',
     heading: 'Ficha técnica de Barbacoa Brasa',
     specs: [
-      { label: 'Dimensiones totales', value: '31 cm diámetro × 9,5 cm alto compacto de mesa' },
+      { label: 'Dimensiones totales', value: '31 cm diámetro × 9,5 cm alto compacto portátil' },
+      { label: 'Uso recomendado', value: 'Únicamente al aire libre (terraza, jardín, balcón ventilado o camping)' },
       { label: 'Parrilla y cuenca', value: 'Parrilla 26,5 cm · Cuenca interior 28 cm · Elevador 19 cm' },
       { label: 'Peso neto', value: '3,4 kg (portátil con bolsa incluida)' },
       { label: 'Capacidad recomendada', value: '2 a 4 comensales por carga' },
@@ -214,17 +217,17 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   reviewsSection: {
-    heading: 'Cómo la usan en pisos, terrazas y escapadas',
-    categories: ['Todas', 'Balcón / Piso', 'Terraza', 'Camping / Escapada'],
+    heading: 'Cómo la usan en terrazas, balcones ventilados y escapadas',
+    categories: ['Todas', 'Balcón ventilado', 'Terraza', 'Camping / Escapada'],
     reviews: [
       {
         id: 'br-1',
         author: 'Alejandro V.',
         city: 'Barcelona',
-        category: 'Balcón / Piso',
+        category: 'Balcón ventilado',
         rating: 5,
         date: 'Hace 4 días',
-        title: 'Cenas en un cuarto piso sin humo ni quejas',
+        title: 'Cenas en el balcón sin humo ni quejas',
         comment:
           'Vivimos en un piso en el Eixample con balcón estrecho. Al encender suelta un hilo mínimo dos minutos y luego cero humo. Los laterales no queman y se limpia en el lavavajillas.',
         packBought: '1 × Barbacoa Brasa',
@@ -257,7 +260,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
         id: 'br-4',
         author: 'Nuria F.',
         city: 'A Coruña',
-        category: 'Balcón / Piso',
+        category: 'Balcón ventilado',
         rating: 4,
         date: 'Hace 3 semanas',
         title: 'Sabor a carbón real sin olor impregnado',
@@ -273,9 +276,9 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     faqs: [
       {
         id: 'b-faq-1',
-        question: '¿De verdad no hace humo? ¿Puedo usarla en el balcón de un piso?',
+        question: '¿Puedo usarla en interiores o es únicamente para uso al aire libre?',
         answer:
-          'Reduce el humo hasta un 95% porque la grasa no cae sobre el carbón ardiente. Solo verás una bruma ligera durante los primeros 2–3 minutos de encendido; después la combustión es limpia para balcones o terrazas ventiladas.',
+          'Debe usarse únicamente al aire libre (terraza, jardín, balcón ventilado o camping). Aunque reduce el humo visible hasta un 95% porque la grasa no cae sobre el carbón ardiente, toda barbacoa de carbón genera monóxido de carbono y nunca debe utilizarse en estancias cerradas ni en interiores.',
       },
       {
         id: 'b-faq-2',

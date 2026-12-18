@@ -216,68 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 3. Índice Editorial de 10 Categorías (2 columnas) */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <Reveal y={20}>
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
-                Catálogo completo Domus-ES
-              </p>
-              <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
-                Explora nuestras 10 categorías
-              </h2>
-            </div>
-            <p className="text-sm text-[#52525B]">
-              Selecciona una categoría para ver su selección disponible.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-8 grid grid-cols-1 border-t border-[#E4E4E7] md:grid-cols-2 md:gap-x-10">
-          {DEPARTMENTS.map((dept, idx) => {
-            const deptCount = productCountByDept[dept.id] ?? 0;
-            const deptIndex = String(idx + 1).padStart(2, '0');
-            return (
-              <Reveal key={dept.id} y={14} delay={idx * 30} className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => navigate(getDepartmentRoute(dept.id))}
-                  className="group flex w-full min-w-0 items-center justify-between gap-4 border-b border-[#E4E4E7] py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:py-5"
-                >
-                  <div className="flex min-w-0 items-baseline gap-3.5 sm:gap-4">
-                    <span className="tabular-nums shrink-0 text-xs font-medium tracking-wider text-[#A1A1AA] transition-colors group-hover:text-[#0E0E10]">
-                      {deptIndex}
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block truncate text-base font-semibold text-[#0E0E10] transition-transform duration-200 group-hover:translate-x-1 sm:text-lg">
-                        {dept.label}
-                      </span>
-                      <span className="mt-0.5 block truncate text-xs text-[#71717A]">
-                        {dept.tagline}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 text-xs font-medium text-[#71717A]">
-                    <span className="tabular-nums whitespace-nowrap">
-                      {deptCount > 0
-                        ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
-                        : 'Ver selección'}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0E0E10]"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </button>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 4. Catálogo Interactivo Destacado (#catalogo) */}
+      {/* 3. Catálogo Interactivo Destacado (#catalogo) */}
       <section id="catalogo" className="scroll-mt-24 border-t border-[#E4E4E7] bg-[#F6F6F7] py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal y={18}>
@@ -417,6 +356,72 @@ export const HomePage: React.FC<HomePageProps> = ({
               )}
             </>
           )}
+        </div>
+      </section>
+
+      {/* 4. Índice Editorial de 10 Categorías (#departamentos, 2 columnas) */}
+      <section
+        id="departamentos"
+        className="scroll-mt-24 border-t border-[#E4E4E7] bg-[#FFFFFF] py-12 lg:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal y={20}>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
+                  Catálogo completo Domus-ES
+                </p>
+                <h2 className="font-editorial mt-1 text-3xl font-normal text-[#0E0E10] sm:text-4xl">
+                  Explora nuestras 10 categorías
+                </h2>
+              </div>
+              <p className="text-sm text-[#52525B]">
+                Selecciona una categoría para ver su selección disponible.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 border-t border-[#E4E4E7] md:grid-cols-2 md:gap-x-10">
+            {DEPARTMENTS.map((dept, idx) => {
+              const deptCount = productCountByDept[dept.id] ?? 0;
+              const deptIndex = String(idx + 1).padStart(2, '0');
+              return (
+                <Reveal key={dept.id} y={14} delay={idx * 30} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => navigate(getDepartmentRoute(dept.id))}
+                    className="group flex w-full min-w-0 items-center justify-between gap-4 border-b border-[#E4E4E7] py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:py-5"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-3.5 sm:gap-4">
+                      <span className="tabular-nums shrink-0 text-xs font-medium tracking-wider text-[#A1A1AA] transition-colors group-hover:text-[#0E0E10]">
+                        {deptIndex}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block truncate text-base font-semibold text-[#0E0E10] transition-transform duration-200 group-hover:translate-x-1 sm:text-lg">
+                          {dept.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-xs text-[#71717A]">
+                          {dept.tagline}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3 text-xs font-medium text-[#71717A]">
+                      <span className="tabular-nums whitespace-nowrap">
+                        {deptCount > 0
+                          ? `${deptCount} ${deptCount === 1 ? 'producto' : 'productos'}`
+                          : 'Ver selección'}
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0E0E10]"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 

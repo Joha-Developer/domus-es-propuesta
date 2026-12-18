@@ -151,9 +151,9 @@ export const PRODUCTS: Product[] = [
   {
     id: 'brasa-single',
     visualKey: 'brasa',
-    name: 'Brasa — Barbacoa Antihumo Compacta',
+    name: 'Brasa · Barbacoa portátil de carbón',
     shortTitle: 'Brasa',
-    subtitle: 'Carbón activo en 4 minutos para balcón, terraza o mesa interior.',
+    subtitle: 'Carbón activo en 4 min exclusivamente al aire libre: terraza, jardín, balcón ventilado o camping.',
     department: 'Hogar',
     price: 39.99,
     compareAt: 59.99,
@@ -455,7 +455,7 @@ export const HOME_REVIEWS: HomeReview[] = [
     id: 'hr-1',
     author: 'Carmen R.',
     city: 'Madrid',
-    product: 'Brasa — Barbacoa Antihumo',
+    product: 'Brasa · Barbacoa portátil de carbón',
     rating: 5,
     comment:
       'La pedí contra reembolso porque era mi primera compra y en 48 horas la tenía en casa. La estrenamos en el balcón sin molestar a ningún vecino.',
@@ -475,7 +475,7 @@ export const HOME_REVIEWS: HomeReview[] = [
     id: 'hr-3',
     author: 'Javier M.',
     city: 'Sevilla',
-    product: 'Brasa — Barbacoa Antihumo',
+    product: 'Brasa · Barbacoa portátil de carbón',
     rating: 5,
     comment:
       'Enciende rapidísimo con la turbina regulable y luego la parrilla va directa al lavavajillas. Para cenar en la terraza es comodísima.',

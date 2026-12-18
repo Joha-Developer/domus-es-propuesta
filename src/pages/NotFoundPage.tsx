@@ -51,7 +51,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
             <Reveal y={16} delay={90}>
               <p
                 aria-hidden="true"
-                className="font-editorial mt-5 select-none text-[5.5rem] leading-none tracking-[-0.03em] text-[#0E0E10] sm:text-[7.5rem]"
+                className="font-editorial mt-5 select-none text-[4rem] leading-none tracking-[-0.03em] text-[#0E0E10]"
               >
                 404
               </p>
@@ -83,7 +83,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                   type="search"
                   value={localQuery}
                   onChange={(e) => setLocalQuery(e.target.value)}
-                  placeholder="Buscar parrilla, cojín, calzado, cargador..."
+                  placeholder="Buscar productos"
                   className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none"
                 />
                 <button
