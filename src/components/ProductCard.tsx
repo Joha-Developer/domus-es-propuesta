@@ -32,16 +32,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
           if (product.route) navigate(product.route);
         }
       }}
-      className="dm-card group flex h-full min-w-0 cursor-pointer flex-col border-r border-b border-[#D4D4CE] bg-[#FAFAFA] transition-colors hover:bg-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0C0C0C]"
+      className="dm-card group flex h-full min-w-0 cursor-pointer flex-col rounded-2xl p-2 transition-colors hover:bg-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A] sm:p-2.5"
     >
-      {/* Visual 1:1 sin recortes con swap a la 2.ª foto en :hover */}
-      <div className="dm-card-media relative aspect-square w-full overflow-hidden border-b border-[#D4D4CE] bg-[#F2F2F0]">
+      {/* Visual 1:1 sin recortes con swap suave a 2.ª foto en :hover */}
+      <div className="dm-card-media relative aspect-square w-full overflow-hidden rounded-xl bg-[#F1ECE4]">
         <img
           src={assetUrl(product.image)}
           alt={product.name}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          className="h-full w-full object-cover"
+          className="dm-card-primary h-full w-full object-cover"
         />
         {hoverImage && (
           <img
@@ -55,28 +55,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
         )}
       </div>
 
-      {/* Contenido alineado para mantener precio y acción al pie */}
-      <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-4">
+      {/* Contenido con aire limpio */}
+      <div className="flex min-w-0 flex-1 flex-col justify-between pt-3.5">
         <div className="min-w-0">
-          <p className="dm-mono truncate text-[10px] uppercase tracking-[0.1em] text-[#52524E]">
+          <p className="truncate text-xs font-medium text-[#57534E]">
             {product.department}
           </p>
-          <h3 className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-[#0C0C0C] sm:text-[15px]">
+          <h3 className="mt-1 line-clamp-2 text-[15px] font-semibold leading-snug text-[#1C1917]">
             {product.name}
           </h3>
         </div>
 
-        <div className="mt-4 flex min-w-0 flex-col gap-3">
-          <div className="dm-mono flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="text-sm font-semibold text-[#0C0C0C] sm:text-[15px]">
+        <div className="mt-3.5 flex min-w-0 flex-col gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="dm-price text-base font-bold text-[#1C1917]">
               {formatEUR(product.price)}
             </span>
             {hasDiscount && (
               <>
-                <span className="text-xs text-[#52524E] line-through">
+                <span className="dm-price text-xs text-[#57534E] line-through">
                   {formatEUR(product.compareAt)}
                 </span>
-                <span className="text-xs font-semibold text-[#9E2A2B]">
+                <span className="rounded-full bg-[#FDF1EC] px-2 py-0.5 text-xs font-semibold text-[#C2572A]">
                   −{product.discountPct}%
                 </span>
               </>
@@ -98,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
               });
             }}
             aria-label={`Añadir ${product.name} a la cesta`}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#1B3B5A] px-4 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
           >
             Añadir a la cesta
           </button>

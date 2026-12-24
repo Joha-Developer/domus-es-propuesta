@@ -7,7 +7,7 @@ interface RevealProps {
   className?: string;
 }
 
-function prefersReducedMotion(): boolean {
+function getPrefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return true;
   if (!('IntersectionObserver' in window)) return true;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,12 +16,30 @@ function prefersReducedMotion(): boolean {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  y = 24,
+  y = 20,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [reducedMotion] = useState<boolean>(() => prefersReducedMotion());
-  const [isVisible, setIsVisible] = useState<boolean>(() => prefersReducedMotion());
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => getPrefersReducedMotion());
+  const [isVisible, setIsVisible] = useState<boolean>(() => getPrefersReducedMotion());
+  const [isSettled, setIsSettled] = useState<boolean>(() => getPrefersReducedMotion());
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setReducedMotion(true);
+        setIsVisible(true);
+        setIsSettled(true);
+      } else {
+        setReducedMotion(false);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   useEffect(() => {
     if (isVisible || reducedMotion) return;
@@ -40,7 +58,7 @@ export const Reveal: React.FC<RevealProps> = ({
         }
       },
       {
-        threshold: 0.02,
+        threshold: 0.04,
         rootMargin: '0px 0px -24px 0px',
       }
     );
@@ -57,15 +75,17 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
-      className={className}
+      onTransitionEnd={(e) => {
+        if (isVisible && e.target === e.currentTarget && e.propertyName === 'transform') {
+          setIsSettled(true);
+        }
+      }}
+      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(0, ${y}px, 0)`,
-        transitionProperty: 'opacity, transform',
-        transitionDuration: '650ms',
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         transitionDelay: `${delay}ms`,
-        willChange: isVisible ? 'auto' : 'transform, opacity',
+        willChange: isSettled ? 'auto' : 'transform, opacity',
       }}
     >
       {children}

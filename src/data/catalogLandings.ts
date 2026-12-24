@@ -132,7 +132,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ml-story-1',
       eyebrow: 'Iluminación sin cables',
       title: 'Atmósfera cálida automática desde el atardecer',
-      body: 'Olvídate de enchufes, alargadores o interruptores. Su panel solar capta energía durante el día para encenderse **automáticamente al anochecer** con luz ámbar acogedora.',
+      body: 'Olvídate de enchufes, alargadores o interruptores. Su panel solar capta energía durante el día para encenderse automáticamente al anochecer con luz ámbar acogedora.',
       highlights: [
         'Cero consumo eléctrico y cero instalación',
         'Hasta 8–12 horas de luz tras carga completa',
@@ -145,7 +145,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ml-story-2',
       eyebrow: 'Diseño calado artesanal',
       title: 'Proyección mandala envolvente en mesas y caminos',
-      body: 'La carcasa metálica perforada convierte una luz LED cálida en un **mosaico mandala tridimensional** ideal para cenas al aire libre, balcones o senderos de jardín.',
+      body: 'La carcasa metálica perforada convierte una luz LED cálida en un mosaico mandala tridimensional ideal para cenas al aire libre, balcones o senderos de jardín.',
       highlights: [
         'Asa integrada para colgar o apoyar en mesa',
         'Luz cálida confortable sin deslumbramientos',
@@ -158,7 +158,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ml-story-3',
       eyebrow: 'Todo el año al aire libre',
       title: 'Sellado IP65 preparado para lluvia y heladas',
-      body: 'Diseñada para permanecer en exterior sin deteriorarse. Su sellado **IP65 impermeable** protege panel y batería frente a chaparrones, humedad nocturna y polvo.',
+      body: 'Diseñada para permanecer en exterior sin deteriorarse. Su sellado IP65 impermeable protege panel y batería frente a chaparrones, humedad nocturna y polvo.',
       highlights: [
         'Grado de estanqueidad IP65 certificado',
         'Materiales anticorrosión para exterior',
@@ -202,8 +202,8 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de MandaLed',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de MandaLed',
     specs: [
       { label: 'Alimentación', value: 'Panel solar integrado + batería recargable Ni-MH' },
       { label: 'Autonomía nocturna', value: '8 a 12 horas continuas tras carga diurna' },
@@ -212,7 +212,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Sensor integrado', value: 'Sensor crepuscular automático (encendido/apagado)' },
       { label: 'Colocación', value: 'De sobremesa, suelo o colgada mediante asa metálica' },
     ],
-    boxTitle: 'Lista para colgar o apoyar nada más abrir',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Sin cables ni herramientas: pon el interruptor en ON y deja que cargue al sol.',
     boxItems: [
       'Lámpara solar calada MandaLed con panel integrado',
@@ -256,7 +256,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
         category: 'Terraza / Balcón',
         rating: 5,
         date: 'Hace 2 semanas',
-        title: 'Sin enchufes en mi balcón y queda espectacular',
+        title: 'Sin enchufes en mi balcón y queda muy acogedora',
         comment:
           'No tengo toma de corriente fuera y era justo lo que buscaba. Se enciende sola sobre las nueve y aguanta hasta el amanecer.',
         packBought: '1 × Lámpara MandaLed',
@@ -448,7 +448,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'joy-story-1',
       eyebrow: 'Sin daños en la madera',
       title: 'Adiós a las cintas adhesivas y marcas al retirar',
-      body: 'A diferencia del papel decorativo o vinilos de un solo uso, Joy envuelve las esquinas con **banda elástica de tensión**, dejando la pintura y barniz de tu puerta intactos.',
+      body: 'A diferencia del papel decorativo o vinilos de un solo uso, Joy envuelve las esquinas con banda elástica de tensión, dejando la pintura y barniz de tu puerta intactos.',
       highlights: [
         'Instalación limpia en menos de medio minuto',
         'No tapa la mirilla ni impide abrir o cerrar',
@@ -461,7 +461,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'joy-story-2',
       eyebrow: 'Interior y exterior',
       title: 'Tejido técnico impermeable con colores vivos',
-      body: 'Confeccionada en poliéster elástico de alta densidad con estampado de alta definición **resistente al agua y rayos UV**, perfecta tanto para portales exteriores como puertas interiores.',
+      body: 'Confeccionada en poliéster elástico de alta densidad con estampado de alta definición resistente al agua y rayos UV, perfecta tanto para portales exteriores como puertas interiores.',
       highlights: [
         'Soporta lluvia, rocío y bajas temperaturas',
         'Estampado nítido resistente al lavado',
@@ -474,7 +474,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'joy-story-3',
       eyebrow: 'Reutilizable cada Navidad',
       title: 'Guárdala doblada y estrénala cada diciembre',
-      body: 'Al pasar Reyes, la retiras en segundos, la metes en la lavadora en ciclo suave y queda **como nueva para la próxima Navidad**, sin generar residuos.',
+      body: 'Al pasar Reyes, la retiras en un momento, la metes en la lavadora en ciclo suave y queda lista para la próxima Navidad, sin generar residuos.',
       highlights: [
         'Lavable a máquina en programa suave',
         'Plegado ultracompacto que cabe en cualquier cajón',
@@ -486,7 +486,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
   ],
   demoSection: {
     eyebrow: 'Montaje sin herramientas',
-    heading: 'Decora tu puerta en 3 pasos y sin esfuerzo',
+    heading: 'Decora tu puerta en 3 pasos sin adhesivos',
     chapters: [
       {
         id: 'joy-ch-1',
@@ -511,15 +511,15 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
         time: '0:35',
         title: 'Disfruta todo diciembre',
         subtitle: 'Lista para recibir invitados o resistir lluvia en el exterior sin moverse.',
-        caption: 'Paso 3 · Resultado espectacular y reutilizable año tras año.',
+        caption: 'Paso 3 · Acabado uniforme y reutilizable año tras año.',
         image: '/images/original/joy/joy-1.jpg',
         progressPct: 100,
       },
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de Joy',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de Joy',
     specs: [
       { label: 'Medidas estándar', value: '91 × 203 cm (tejido elástico adaptable)' },
       { label: 'Material', value: 'Poliéster técnico elástico de alta resistencia' },
@@ -528,7 +528,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Mantenimiento', value: 'Lavable a máquina (agua fría / ciclo suave)' },
       { label: 'Reutilización', value: 'Plegable y reutilizable múltiples temporadas' },
     ],
-    boxTitle: 'Lista para vestir tu puerta hoy mismo',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Sácala del paquete y colócala en 30 segundos sin manchar ni taladrar.',
     boxItems: [
       '1 cubierta decorativa elástica Joy (91 × 203 cm)',
@@ -741,7 +741,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'fe-story-1',
       eyebrow: 'Cocina saludable',
       title: 'Cero teflón, cero PFOA y antiadherencia que dura décadas',
-      body: 'Las sartenes convencionales se rayan y pierden su capa en meses. Feura está forjada en **hierro puro sin químicos**, desarrollando una pátina antiadherente natural que mejora cuanto más cocinas.',
+      body: 'Las sartenes convencionales se rayan y pierden su capa en meses. Feura está forjada en hierro puro sin químicos, desarrollando una pátina antiadherente natural que mejora cuanto más cocinas.',
       highlights: [
         '100% libre de PTFE, PFOA y recubrimientos sintéticos',
         'Apta para utensilios metálicos sin miedo a rayar',
@@ -754,7 +754,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'fe-story-2',
       eyebrow: 'Formato mini wok 22 cm',
       title: 'Fondo hondo para saltear, guisar o sellar sin salpicar',
-      body: 'Sus paredes curvas de **10,5 cm de profundidad** concentran el calor en la base y evitan salpicaduras de aceite en la encimera, con mango ergonómico de madera que **no transmite calor**.',
+      body: 'Sus paredes curvas de 10,5 cm de profundidad concentran el calor en la base y evitan salpicaduras de aceite en la encimera, con mango ergonómico de madera que no transmite calor.',
       highlights: [
         '22 cm de diámetro ideales para 1 a 3 raciones',
         'Mango largo remachado en madera toque frío',
@@ -767,7 +767,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'fe-story-3',
       eyebrow: 'Versatilidad total',
       title: 'Funciona en inducción, gas y vitrocerámica con total estabilidad',
-      body: 'Su base plana mecanizada asienta firme sobre **placas de inducción y vitrocerámica**, además de responder al instante sobre fuego de gas.',
+      body: 'Su base plana mecanizada asienta firme sobre placas de inducción y vitrocerámica, además de responder con rapidez sobre fuego de gas.',
       highlights: [
         'Base plana optimizada para inducción y vitro',
         'Calentamiento veloz con menos consumo energético',
@@ -811,8 +811,8 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de Sartén Wok Feura',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de Sartén Wok Feura',
     specs: [
       { label: 'Diámetro superior', value: '22 cm (formato mini wok versátil)' },
       { label: 'Profundidad', value: '10,5 cm aprox. con paredes altas antisalpicaduras' },
@@ -821,7 +821,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Compatibilidad', value: 'Inducción, gas, vitrocerámica, eléctrica y fuego' },
       { label: 'Mantenimiento', value: 'Lavado a mano rápido y secado ligero con aceite' },
     ],
-    boxTitle: 'Lista para cocinar sano desde el primer día',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Incluye su tapa de madera a medida para aprovechar vapor y cocción lenta.',
     boxItems: [
       'Sartén mini wok japonesa Feura de hierro forjado (22 cm)',
@@ -981,7 +981,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
   ],
   headline: 'Funda de sofá acolchada efecto borreguito que no se mueve ni con mascotas',
   subtitleSegments: [
-    { text: 'Renueva y protege tu sofá al instante con un tacto cálido de nube. CoverSoft incorpora ' },
+    { text: 'Renueva y protege tu sofá con un tacto cálido tipo borreguito. CoverSoft incorpora ' },
     { text: 'reverso antideslizante con puntos de silicona', bold: true },
     { text: ' y se lava entera ' },
     { text: 'en lavadora a 30 °C', bold: true },
@@ -1064,7 +1064,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cs-story-1',
       eyebrow: 'Fijación sin correas',
       title: 'Se queda en su sitio incluso tras horas de siesta',
-      body: 'Las sábanas o mantas terminan arrugadas en el suelo. CoverSoft integra un **reverso con puntos de silicona antideslizante** que agarra sobre tela o piel sin dañar el tapizado.',
+      body: 'Las sábanas o mantas terminan arrugadas en el suelo. CoverSoft integra un reverso con puntos de silicona antideslizante que agarra sobre tela o piel sin dañar el tapizado.',
       highlights: [
         'Cero correas antiestéticas por detrás del sofá',
         'No resbala en sofás de tela ni polipiel',
@@ -1077,10 +1077,10 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cs-story-2',
       eyebrow: 'Protección pet-friendly',
       title: 'Pensada para convivir con perros, gatos y peques',
-      body: 'Su tejido tupido actúa como barrera frente a **pelos, patitas húmedas y rozaduras**, manteniendo tu sofá como el primer día mientras tu mascota descansa encantada.',
+      body: 'Su tejido tupido actúa como barrera frente a pelos, patitas húmedas y rozaduras, manteniendo tu sofá limpio mientras tu mascota descansa cómoda.',
       highlights: [
         'Resiste arañazos cotidianos y mordisqueos ligeros',
-        'Los pelos se sacuden o aspiran en segundos',
+        'Los pelos se sacuden o aspiran en pocos segundos',
         'Acolchado mullido que protege las costuras del sofá',
       ],
       image: '/images/original/coversoft/coversoft-5.webp',
@@ -1090,7 +1090,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cs-story-3',
       eyebrow: 'Higiene en casa',
       title: 'Directa a la lavadora a 30 °C y lista otra vez',
-      body: '¿Se ha caído café o chocolate? Retírala en segundos, lávala en **ciclo suave a 30 °C** y vuelve a tener el salón impecable sin tintorerías.',
+      body: '¿Se ha caído café o chocolate? Retírala fácilmente, lávala en ciclo suave a 30 °C y vuelve a tener el salón limpio sin tintorerías.',
       highlights: [
         'Lavado a máquina en agua fría o 30 °C',
         'No encoge ni pierde suavidad tras los lavados',
@@ -1101,8 +1101,8 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
     },
   ],
   demoSection: {
-    eyebrow: 'Rutina sin complicaciones',
-    heading: 'Protege tu salón en segundos y olvídate de recolocar',
+    eyebrow: 'Mantenimiento sencillo',
+    heading: 'Protege tu salón y olvídate de recolocar la funda',
     chapters: [
       {
         id: 'cs-ch-1',
@@ -1116,7 +1116,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       {
         id: 'cs-ch-2',
         time: '0:15',
-        title: 'Agarre inmediato al sentarse',
+        title: 'Agarre firme al sentarse',
         subtitle: 'El reverso de silicona fija la funda aunque salten niños o mascotas.',
         caption: 'Paso 2 · Se mantiene plana y acolchada todo el día.',
         image: '/images/original/coversoft/coversoft-4.webp',
@@ -1127,15 +1127,15 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
         time: '0:35',
         title: 'Lavado rápido a 30 °C',
         subtitle: 'Sacude, lava en lavadora y vuelve a colocar con suavidad intacta.',
-        caption: 'Paso 3 · Siempre limpia y mullida como el primer día.',
+        caption: 'Paso 3 · Siempre limpia y mullida tras cada lavado.',
         image: '/images/original/coversoft/coversoft-5.webp',
         progressPct: 100,
       },
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de CoverSoft',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de CoverSoft',
     specs: [
       { label: 'Cara superior', value: 'Felpa acolchada tipo borreguito de alta densidad' },
       { label: 'Cara inferior', value: 'Reverso antideslizante con puntos de silicona' },
@@ -1144,8 +1144,8 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Lavado', value: 'Lavable a máquina a 30 °C (sin lejía ni plancha)' },
       { label: 'Apto mascotas', value: 'Sí, resistente a pelos y desgaste diario' },
     ],
-    boxTitle: 'Confort inmediato para tu salón',
-    boxSubtitle: 'Lista para extender sobre el sofá y protegerlo desde el primer minuto.',
+    boxTitle: 'Contenido de la caja',
+    boxSubtitle: 'Lista para extender sobre el sofá y proteger la tapicería desde el primer uso.',
     boxItems: [
       'Funda protectora acolchada CoverSoft con reverso antideslizante',
       'Etiqueta de lavado y recomendaciones de cuidado en español',
@@ -1189,7 +1189,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
         date: 'Hace 2 semanas',
         title: 'Lavada ya tres veces y sigue igual de esponjosa',
         comment:
-          'Con dos niños pequeños era imprescindible poder meterla en la lavadora. Sale seca enseguida y no hace bolitas.',
+          'Con dos niños pequeños necesitaba poder meterla en la lavadora. Sale seca enseguida y no hace bolitas.',
         packBought: '1 × Funda CoverSoft',
       },
       {
@@ -1246,7 +1246,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
 
 export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
   id: 'blackberry',
-  seoTitle: 'BlackBerry — Semillas de frambuesa negra gourmet (Cosecha 2026) | Domus-ES',
+  seoTitle: 'BlackBerry — Semillas de frambuesa negra (Cosecha 2026) | Domus-ES',
   productLabel: 'BlackBerry',
   visualKey: 'blackberry',
   cartImage: '/images/original/blackberry/blackberry-1.webp',
@@ -1266,7 +1266,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bb-orig-1',
       src: '/images/original/blackberry/blackberry-1.webp',
       label: 'Fruto maduro',
-      alt: 'Semillas de frambuesa negra gourmet BlackBerry con frutos jugosos',
+      alt: 'Semillas de frambuesa negra BlackBerry con frutos jugosos',
     },
     {
       id: 'bb-orig-2',
@@ -1302,7 +1302,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
     { stars: 2, pct: 1 },
     { stars: 1, pct: 0 },
   ],
-  headline: 'Cultiva frambuesa negra gourmet en tu balcón, terraza o huerto',
+  headline: 'Cultiva frambuesa negra en tu balcón, terraza o huerto',
   subtitleSegments: [
     { text: 'Semillas frescas de ' },
     { text: 'cosecha 2026 con alta tasa de germinación', bold: true },
@@ -1318,7 +1318,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
     },
     {
       icon: 'heart',
-      lead: 'Pulpa dulce gourmet:',
+      lead: 'Pulpa dulce:',
       text: 'frutos oscuros intensos, jugosos y ricos en antioxidantes naturales.',
     },
     {
@@ -1357,7 +1357,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bb-story-1',
       eyebrow: 'Sabor difícil de encontrar',
       title: 'Frambuesa negra dulce de pulpa jugosa en tu propia casa',
-      body: 'En supermercados rara vez se encuentran frescas y suelen tener precios elevados. Cultivar tu propia variedad gourmet te permite recolectar en su **punto exacto de dulzor** y sin químicos.',
+      body: 'En supermercados rara vez se encuentran frescas y suelen tener precios elevados. Cultivar tu propia variedad en casa te permite recolectar en su punto exacto de dulzor y sin químicos.',
       highlights: [
         'Aroma intenso y equilibrio perfecto dulce-ácido',
         'Rica en antocianinas y vitamina C',
@@ -1370,7 +1370,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bb-story-2',
       eyebrow: 'Fácil incluso sin jardín',
       title: 'Adaptada a macetas amplias en balcón o terraza',
-      body: 'No necesitas una finca: una jardinera o maceta de **25–30 cm de profundidad** con buen drenaje y luz solar parcial es suficiente para desarrollar matas vigorosas.',
+      body: 'No necesitas una finca: una jardinera o maceta de 25–30 cm de profundidad con buen drenaje y luz solar parcial es suficiente para desarrollar matas vigorosas.',
       highlights: [
         'Crece bien en clima mediterráneo y templado',
         'Soporta podas sencillas para mantener porte compacto',
@@ -1383,7 +1383,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bb-story-3',
       eyebrow: 'Selección cosecha 2026',
       title: 'Semillas frescas listas para semillero con guía clara',
-      body: 'Cada sobre llega sellado frente a humedad y luz con nuestra **guía rápida en español** (sustrato recomendado, estratificación y riego) para principiantes y aficionados.',
+      body: 'Cada sobre llega sellado frente a humedad y luz con nuestra guía rápida en español (sustrato recomendado, estratificación y riego) para principiantes y aficionados.',
       highlights: [
         'Sobre hermético protector contra humedad',
         'Instrucciones paso a paso para germinación exitosa',
@@ -1420,24 +1420,24 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
         time: '0:35',
         title: 'Recolección de frutos dulces',
         subtitle: 'Cosecha los racimos cuando tornen a negro brillante y estén tiernos al tacto.',
-        caption: 'Etapa 3 · Frutos gourmet sin pesticidas directo a tu mesa.',
+        caption: 'Etapa 3 · Frutos frescos sin pesticidas directo a tu mesa.',
         image: '/images/original/blackberry/blackberry-5.webp',
         progressPct: 100,
       },
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
+    eyebrow: 'Ficha técnica',
     heading: 'Ficha botánica de Semillas BlackBerry',
     specs: [
-      { label: 'Variedad', value: 'Frambuesa negra gourmet (cosecha 2026)' },
+      { label: 'Variedad', value: 'Frambuesa negra de pulpa dulce (cosecha 2026)' },
       { label: 'Sabor del fruto', value: 'Pulpa dulce aromática, textura jugosa' },
       { label: 'Ubicación óptima', value: 'Balcón, terraza soleada, patio o huerto' },
       { label: 'Sustrato recomendado', value: 'Universal ligero con perlita y pH ligeramente ácido' },
       { label: 'Riego', value: 'Regular y moderado, evitando encharcamientos' },
       { label: 'Conservación del sobre', value: 'Lugar fresco, seco y protegido de luz directa' },
     ],
-    boxTitle: 'Empieza tu cultivo en casa sin experiencia previa',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Enviado en sobre sellado desde almacén en España con instrucciones detalladas.',
     boxItems: [
       'Sobre hermético de semillas BlackBerry (cosecha 2026)',
@@ -1650,7 +1650,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ba-story-1',
       eyebrow: 'Seguridad perimetral',
       title: 'Carril láser virtual que avisa a los coches de tu distancia lateral',
-      body: 'No es solo un piloto rojo: sus dos haces láser proyectan **líneas visibles en el suelo** creando un carril bici personal que alerta a conductores desde lejos al adelantar.',
+      body: 'No es solo un piloto rojo: sus dos haces láser proyectan líneas visibles en el suelo creando un carril bici personal que alerta a conductores desde lejos al adelantar.',
       highlights: [
         'Visible a larga distancia incluso en calles mal iluminadas',
         'Potencia LED de 50 lúmenes de alto contraste',
@@ -1663,7 +1663,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ba-story-2',
       eyebrow: 'Carga USB y 6 modos',
       title: 'Sin pilas y con 6 combinaciones adaptadas a ciudad o ruta',
-      body: 'Conecta el cable USB incluido y ten batería lista para toda la semana. Sus **6 modos de iluminación** permiten elegir entre luz continua o destellos de máxima atención.',
+      body: 'Conecta el cable USB incluido y ten batería lista para toda la semana. Sus 6 modos de iluminación permiten elegir entre luz continua o destellos de máxima atención.',
       highlights: [
         'Batería interna recargable por USB',
         '6 modos entre LEDs de alta visibilidad y láser',
@@ -1676,7 +1676,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ba-story-3',
       eyebrow: 'Resistencia IPX5',
       title: 'Sellada contra lluvia y salpicaduras de rueda trasera',
-      body: 'La tija trasera recibe agua directa cuando llueve. BikeAura cuenta con **protección IPX5** y junta sellada en el puerto USB para rodar seguro cualquier día del año.',
+      body: 'La tija trasera recibe agua directa cuando llueve. BikeAura cuenta con protección IPX5 y junta sellada en el puerto USB para rodar seguro cualquier día del año.',
       highlights: [
         'Resiste lluvia intensa y salpicaduras de asfalto',
         'Instalación sin herramientas con abrazadera firme',
@@ -1687,8 +1687,8 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
     },
   ],
   demoSection: {
-    eyebrow: 'En ruta en 10 segundos',
-    heading: 'Instalación sin herramientas y visibilidad inmediata',
+    eyebrow: 'Montaje sin herramientas',
+    heading: 'Instalación rápida en la tija y máxima visibilidad',
     chapters: [
       {
         id: 'ba-ch-1',
@@ -1720,8 +1720,8 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de BikeAura',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de BikeAura',
     specs: [
       { label: 'Potencia lumínica', value: '50 lúmenes LED de alta intensidad' },
       { label: 'Proyección láser', value: 'Doble haz láser rojo paralelo (carril virtual)' },
@@ -1730,7 +1730,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Alimentación', value: 'Batería recargable por cable USB incluido' },
       { label: 'Compatibilidad', value: 'Bicicletas urbanas, carretera, MTB y patinetes' },
     ],
-    boxTitle: 'Equipada para salir a rodar esta misma tarde',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Incluye abrazadera adaptable y cable USB para carga directa.',
     boxItems: [
       'Piloto trasero LED + láser BikeAura 6 en 1',
@@ -1888,9 +1888,9 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     { stars: 2, pct: 1 },
     { stars: 1, pct: 0 },
   ],
-  headline: 'Desempaña el parabrisas al instante sin esperar a que caliente el motor',
+  headline: 'Desempaña el parabrisas rápido sin esperar a que caliente el motor',
   subtitleSegments: [
-    { text: 'Conduce con visibilidad total desde el primer minuto. CarHeat se enchufa a la ' },
+    { text: 'Conduce con visibilidad clara en mañanas frías. CarHeat se enchufa a la ' },
     { text: 'toma de 12V del coche', bold: true },
     { text: ', gira ' },
     { text: '360° hacia el cristal o hacia ti', bold: true },
@@ -1899,7 +1899,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
   bullets: [
     {
       icon: 'flame',
-      lead: 'Calor cerámico inmediato:',
+      lead: 'Calor cerámico directo:',
       text: 'deshace vaho y escarcha antes de que el motor alcance temperatura.',
     },
     {
@@ -1942,8 +1942,8 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ch-story-1',
       eyebrow: 'Mañanas frías sin espera',
-      title: 'Desempaña y descongela el parabrisas en segundos',
-      body: 'Con el coche helado, la calefacción del motor tarda minutos en responder. CarHeat genera **calor directo desde el primer instante**, despejando el vaho interior para arrancar con seguridad.',
+      title: 'Desempaña y descongela el parabrisas en pocos minutos',
+      body: 'Con el coche helado, la calefacción del motor tarda minutos en responder. CarHeat genera calor directo desde que lo enchufas, despejando el vaho interior para arrancar con visibilidad.',
       highlights: [
         'Elemento térmico cerámico de respuesta rápida',
         'Ahorra combustible al no tener el coche al ralentí',
@@ -1956,7 +1956,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ch-story-2',
       eyebrow: 'Diseño 360° y 4 estaciones',
       title: 'Calienta en enero y ventila en agosto con un solo interruptor',
-      body: 'Su interruptor superior conmuta entre **Heat (calor)** y **Fan (aire fresco)**, mientras la base adhesiva giratoria **360°** te permite apuntar exactamente donde lo necesitas.',
+      body: 'Su interruptor superior conmuta entre Heat (calor) y Fan (aire fresco), mientras la base adhesiva giratoria 360° te permite apuntar exactamente donde lo necesitas.',
       highlights: [
         'Doble función calor/ventilación todo el año',
         'Giro completo 360° e inclinación vertical',
@@ -1969,7 +1969,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ch-story-3',
       eyebrow: 'Plug & Play 12V',
       title: 'Solo conectar al mechero del coche, sin instalaciones',
-      body: 'Compatible con cualquier vehículo con toma estándar de **12V** (turismos, furgonetas, campers). Incluye cable de largo alcance para colocarlo incluso en la luna trasera con el pack de 2.',
+      body: 'Compatible con cualquier vehículo con toma estándar de 12V (turismos, furgonetas, campers). Incluye cable de largo alcance para colocarlo incluso en la luna trasera con el pack de 2.',
       highlights: [
         'Toma estándar 12V lista para usar',
         'Carcasa ABS ignífuga resistente al calor',
@@ -1980,7 +1980,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     },
   ],
   demoSection: {
-    eyebrow: 'Listo en 10 segundos',
+    eyebrow: 'Conexión directa 12V',
     heading: 'Cómo despejar el cristal antes de poner primera',
     chapters: [
       {
@@ -1997,7 +1997,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
         time: '0:15',
         title: 'Enchufa al mechero 12V',
         subtitle: 'Conecta la clavija universal 12V y selecciona modo calor o ventilador.',
-        caption: 'Paso 2 · Calor inmediato sin esperar al circuito de agua del motor.',
+        caption: 'Paso 2 · Aire caliente directo sin esperar al circuito de agua del motor.',
         image: '/images/original/carheat/carheat-4.webp',
         progressPct: 68,
       },
@@ -2013,8 +2013,8 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de CarHeat 12V',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de CarHeat 12V',
     specs: [
       { label: 'Alimentación', value: 'Toma de mechero estándar 12V DC' },
       { label: 'Modos de trabajo', value: '2 en 1: Aire caliente (invierno) / Ventilador (verano)' },
@@ -2023,7 +2023,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Fijación', value: 'Almohadilla adhesiva incluida para salpicadero' },
       { label: 'Compatibilidad', value: 'Coches, todoterrenos, furgonetas y campers 12V' },
     ],
-    boxTitle: 'Imprescindible en tu guantera todo el año',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Sácalo de la caja, enchúfalo a la toma de 12V y listo.',
     boxItems: [
       'Calentador ventilador portátil 12V CarHeat',
@@ -2235,8 +2235,8 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'co-story-1',
       eyebrow: 'Descompresión en U',
-      title: 'Alivio inmediato en coxis, caderas y zona lumbar',
-      body: 'Las sillas planas comprimen la base de la columna durante toda la jornada. El recorte trasero de Core™ deja el **coxis libre en suspensión**, repartiendo el peso de forma uniforme sobre los muslos.',
+      title: 'Alivio de presión en coxis, caderas y zona lumbar',
+      body: 'Las sillas planas comprimen la base de la columna durante toda la jornada. El recorte trasero de Core™ deja el coxis libre en suspensión, repartiendo el peso de forma uniforme sobre los muslos.',
       highlights: [
         'Reduce la tensión lumbar tras jornadas de 8 horas',
         'Favorece una curvatura natural de la pelvis',
@@ -2249,7 +2249,7 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
       id: 'co-story-2',
       eyebrow: 'Núcleo indeformable',
       title: 'Espuma viscoelástica de alta densidad que aguanta todo el día',
-      body: 'Nada de cojines blandos que se aplastan a la media hora. Su núcleo responde al **calor y peso corporal** ofreciendo soporte firme pero acogedor día tras día.',
+      body: 'Nada de cojines blandos que se aplastan a la media hora. Su núcleo responde al calor y peso corporal ofreciendo soporte firme pero acogedor día tras día.',
       highlights: [
         'No se hunde con el peso continuado',
         'Contorno anatómico que recoge glúteos y muslos',
@@ -2262,7 +2262,7 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
       id: 'co-story-3',
       eyebrow: 'Oficina y carretera',
       title: 'Funda transpirable lavable con agarre antideslizante',
-      body: 'Llévatelo de la silla de escritorio al asiento del coche en segundos. Su **base punteada antideslizante** evita que resbale al entrar o salir del vehículo y su funda se lava en lavadora.',
+      body: 'Llévatelo de la silla de escritorio al asiento del coche con su asa lateral. Su base punteada antideslizante evita que resbale al entrar o salir del vehículo y su funda se lava en lavadora.',
       highlights: [
         'Malla 3D fresca que evita sudoración en verano',
         'Cremallera oculta para lavar la funda a 30 °C',
@@ -2306,8 +2306,8 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de Core™',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de Core™',
     specs: [
       { label: 'Núcleo interno', value: 'Espuma viscoelástica ortopédica de alta densidad' },
       { label: 'Diseño ergonómico', value: 'Canal trasero en «U» para descompresión de coxis' },
@@ -2316,7 +2316,7 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Limpieza', value: 'Funda extraíble lavable a máquina a 30 °C' },
       { label: 'Uso recomendado', value: 'Teletrabajo, oficina, conducción y descanso postural' },
     ],
-    boxTitle: 'Comodidad postural desde el primer minuto sentado',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Listo para colocar en tu silla de trabajo o asiento de coche nada más abrirlo.',
     boxItems: [
       'Cojín ortopédico Core™ con núcleo de alta densidad',
@@ -2476,7 +2476,7 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
   ],
   headline: 'Zapatillas ortopédicas de mujer en ante suave sin presión en los dedos',
   subtitleSegments: [
-    { text: 'Camina ligera desde el primer paso. Amparo™ une ' },
+    { text: 'Pisada cómoda y ligera en cada paseo. Amparo™ une ' },
     { text: 'puntera ancha para pies sensibles o juanetes', bold: true },
     { text: ', cierre de ' },
     { text: 'velcro regulable sin cordones', bold: true },
@@ -2537,7 +2537,7 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
       id: 'am-story-1',
       eyebrow: 'Horma respetuosa',
       title: 'Puntera ancha y ante flexible que no oprime',
-      body: 'El calzado estrecho aprieta los metatarsos y provoca dolor a la media hora. Amparo™ ofrece una **caja delantera amplia** y exterior en ante suave que se amolda sin roces desde el estreno.',
+      body: 'El calzado estrecho aprieta los metatarsos y provoca dolor a la media hora. Amparo™ ofrece una caja delantera amplia y exterior en ante suave que se amolda sin roces al caminar.',
       highlights: [
         'Alivia la presión en juanetes y dedos en garra',
         'Interior suave sin costuras agresivas',
@@ -2548,22 +2548,22 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
     },
     {
       id: 'am-story-2',
-      eyebrow: 'Ajuste en segundos',
+      eyebrow: 'Ajuste con velcro',
       title: 'Velcro de apertura total pensado para pies que cambian',
-      body: 'Con una sola mano ajustas la sujeción exacta que necesitas en cada momento, algo clave si los pies **se hinchan al final de la jornada** o cuesta atar cordones.',
+      body: 'Con una sola mano ajustas la sujeción exacta que necesitas en cada momento, algo clave si los pies se hinchan al final de la jornada o cuesta atar cordones.',
       highlights: [
         'Cierre de velcro firme de gran superficie',
         'Apertura amplia para introducir el pie sin forzar',
         'Se adapta a empeines altos con total comodidad',
       ],
       image: '/images/original/amparo/amparo-3.avif',
-      imageAlt: 'Sistema de cierre velcro regulable de Amparo™ para calzar sin esfuerzo',
+      imageAlt: 'Sistema de cierre velcro regulable de Amparo™ para calzar cómodamente',
     },
     {
       id: 'am-story-3',
       eyebrow: 'Pisada estable',
       title: 'Amortiguación ortopédica y suela segura en mojado',
-      body: 'Su plantilla ergonómica sostiene el arco del pie y absorbe golpes en el talón, mientras la **suela flexible con dibujo antideslizante** da confianza en cada paso.',
+      body: 'Su plantilla ergonómica sostiene el arco del pie y absorbe golpes en el talón, mientras la suela flexible con dibujo antideslizante da confianza en cada paso.',
       highlights: [
         'Soporte de arco para fascitis o talón cansado',
         'Suela de goma flexible con tracción antideslizante',
@@ -2607,8 +2607,8 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de Amparo™',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de Amparo™',
     specs: [
       { label: 'Corte exterior', value: 'Ante sintético suave y flexible transpirable' },
       { label: 'Horma', value: 'Puntera ancha anatómica libre de presión' },
@@ -2617,7 +2617,7 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Suela', value: 'Goma ligera flexible y antideslizante' },
       { label: 'Peso', value: 'Ultraligero para uso prolongado y paseos diarios' },
     ],
-    boxTitle: 'Tu calzado cómodo diario listo para estrenar',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Enviado desde España con cambio de talla sencillo y 30 días de prueba.',
     boxItems: [
       '1 par de zapatillas ortopédicas Amparo™ con plantilla instalada',
@@ -2638,7 +2638,7 @@ export const AMPARO_LANDING_CONFIG: ProductLandingConfig = {
         date: 'Hace 3 días',
         title: 'Por fin no me rozan ni me aprietan al final del día',
         comment:
-          'Tengo juanetes y el empeine ancho y casi todo me hacía daño a la hora de andar. Estas son como un guante desde el primer día y el velcro es comodísimo.',
+          'Tengo juanetes y el empeine ancho y casi todo me hacía daño a la hora de andar. Estas me resultan muy cómodas y el velcro es práctico.',
         packBought: '1 × Par Zapatillas Amparo™',
       },
       {
@@ -2837,7 +2837,7 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cb-story-1',
       eyebrow: 'Barrera contra el frío',
       title: 'Cuero tratado impermeable por fuera, calor polar por dentro',
-      body: 'Di adiós a los pies helados al salir de madrugada. El corte exterior bloquea el viento y el agua mientras su **felpa polar térmica** envuelve tobillo y empeine desde el primer segundo.',
+      body: 'Di adiós a los pies helados al salir de madrugada. El corte exterior bloquea el viento y el agua mientras su felpa polar térmica envuelve tobillo y empeine al calzarlas.',
       highlights: [
         'Mantiene pies calientes incluso bajo cero',
         'Repelencia al agua en lluvia y charcos',
@@ -2850,7 +2850,7 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cb-story-2',
       eyebrow: 'Soporte ortopédico',
       title: 'Comodidad de zapatilla deportiva dentro de una bota de invierno',
-      body: 'Las botas rígidas de invierno suelen destrozar los talones. ComfyBots incorpora una **plantilla ortopédica ergonómica** y puntera amplia para caminar kilómetros sin rozaduras.',
+      body: 'Las botas rígidas de invierno suelen destrozar los talones. ComfyBots incorpora una plantilla ortopédica ergonómica y puntera amplia para caminar kilómetros sin rozaduras.',
       highlights: [
         'Soporte del arco plantar y absorción de impacto',
         'Horma cómoda que no aprieta los dedos',
@@ -2863,7 +2863,7 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cb-story-3',
       eyebrow: 'Tracción segura',
       title: 'Suela de goma con dibujo profundo para caminar firme en mojado',
-      body: 'Afronta aceras con lluvia, baldosas resbaladizas o escapadas rurales con confianza gracias a su **suela flexible de alto agarre** resistente al desgaste.',
+      body: 'Afronta aceras con lluvia, baldosas resbaladizas o escapadas rurales con confianza gracias a su suela antideslizante flexible y resistente al desgaste.',
       highlights: [
         'Tacos antideslizantes de agarre multidireccional',
         'Goma flexible que acompaña el movimiento natural',
@@ -2907,8 +2907,8 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de ComfyBots',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de ComfyBots',
     specs: [
       { label: 'Material exterior', value: 'Cuero sintético tratado impermeable y cortaviento' },
       { label: 'Forro interior', value: 'Peluche polar térmico de alta suavidad' },
@@ -2917,7 +2917,7 @@ export const COMFYBOTS_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Horma', value: 'Cómoda y ligera para uso diario prolongado' },
       { label: 'Temporada', value: 'Otoño e invierno (frío, lluvia y humedad)' },
     ],
-    boxTitle: 'Preparadas para plantar cara al frío y la lluvia',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Enviadas desde almacén en España con envío gratis y 30 días de prueba.',
     boxItems: [
       '1 par de botas polares impermeables ComfyBots',
@@ -3079,7 +3079,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
   subtitleSegments: [
     { text: 'Recupera paseos tranquilos y silencio en casa sin hacer daño a tu perro. BarkStop emite un ' },
     { text: 'tono ultrasónico inaudible para personas', bold: true },
-    { text: ' que capta su atención al instante, pesa solo ' },
+    { text: ' que capta su atención al momento, pesa solo ' },
     { text: '90 g y dura 12 días por carga USB', bold: true },
     { text: '.' },
   ],
@@ -3130,7 +3130,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bs-story-1',
       eyebrow: 'Adiestramiento positivo',
       title: 'Interrumpe el ladrido sin causar estrés ni dolor',
-      body: 'Los collares de castigo generan miedo. BarkStop utiliza un **ultrasonido focalizado** que las personas no oyen pero que resulta novedoso para el perro, cortando el foco de excitación para que puedas premiar la calma.',
+      body: 'Los collares de castigo generan miedo. BarkStop utiliza un ultrasonido focalizado que las personas no oyen pero que resulta novedoso para el perro, cortando el foco de excitación para que puedas premiar la calma.',
       highlights: [
         'Inofensivo para el oído humano y animal',
         'Funciona en casa cuando suena el timbre o en la calle',
@@ -3143,7 +3143,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bs-story-2',
       eyebrow: 'Siempre a mano',
       title: 'Solo 90 gramos para acompañarte en cada paseo',
-      body: 'Cuando se cruza otro perro o una bici y empieza a ladrar, basta pulsar un segundo el botón frontal. Su cuerpo ergonómico de **90 g** cabe en la palma o en el bolsillo de la chaqueta.',
+      body: 'Cuando se cruza otro perro o una bici y empieza a ladrar, basta pulsar un segundo el botón frontal. Su cuerpo ergonómico de 90 g cabe en la palma o en el bolsillo de la chaqueta.',
       highlights: [
         'Activación instantánea con un solo botón',
         'Alcance efectivo para paseos, jardín o salón',
@@ -3156,7 +3156,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bs-story-3',
       eyebrow: 'Batería de larga duración',
       title: 'Hasta 12 días de autonomía con recarga USB sencilla',
-      body: 'Olvídate de comprar pilas cuadradas de 9V. Conéctalo a cualquier cargador USB y disfruta de **hasta 12 días de uso** continuado (o ten uno en casa y otro en la correa con el pack de 2).',
+      body: 'Olvídate de comprar pilas cuadradas de 9V. Conéctalo a cualquier cargador USB y disfruta de hasta 12 días de uso continuado (o ten uno en casa y otro en la correa con el pack de 2).',
       highlights: [
         'Cable USB incluido sin pilas desechables',
         'Indicador LED de estado y batería',
@@ -3200,8 +3200,8 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de BarkStop',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de BarkStop',
     specs: [
       { label: 'Tecnología', value: 'Emisión ultrasónica segura + modo linterna LED' },
       { label: 'Peso neto', value: '90 gramos (ultraligero de bolsillo)' },
@@ -3210,7 +3210,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Audición humana', value: 'Silencioso para personas, sin molestias a vecinos' },
       { label: 'Compatibilidad', value: 'Perros pequeños, medianos y grandes' },
     ],
-    boxTitle: 'Paseos más serenos desde esta semana',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Listo para usar nada más sacarlo de la caja con su cordón de muñeca.',
     boxItems: [
       'Dispositivo tranquilizador ultrasónico BarkStop (90 g)',
@@ -3380,7 +3380,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     {
       icon: 'sparkles',
       lead: 'Sistema Free-Ink directo:',
-      text: 'colorea al instante sin tener que agitar ni bombear la punta.',
+      text: 'colorea directamente sin tener que agitar ni bombear la punta.',
     },
     {
       icon: 'feather',
@@ -3441,8 +3441,8 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ab-story-1',
       eyebrow: 'Tecnología Free-Ink',
-      title: 'Flujo automático perfecto sin agitar ni atascos',
-      body: 'Con los rotuladores acrílicos clásicos hay que apretar la punta hasta que sale un charco de tinta. El depósito **Free-Ink** regula el caudal de manera uniforme desde el primer trazo hasta la última gota.',
+      title: 'Flujo automático uniforme sin agitar ni atascos',
+      body: 'Con los rotuladores acrílicos clásicos hay que apretar la punta hasta que sale un charco de tinta. El depósito Free-Ink regula el caudal de manera uniforme del primer trazo al último.',
       highlights: [
         'Tinta opaca vibrante de secado rápido',
         'No traspasa hojas de gramaje estándar',
@@ -3455,7 +3455,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ab-story-2',
       eyebrow: 'Punta pincel de nylon',
       title: 'De detalle milimétrico a pincelada artística en un giro',
-      body: 'Su **punta pincel elástica** responde a la presión de tu mano como un pincel real: ideal para lettering, acuarelado acrílico, sombreado y manualidades sin ensuciar vasos de agua.',
+      body: 'Su punta pincel elástica responde a la presión de tu mano como un pincel real: ideal para lettering, acuarelado acrílico, sombreado y manualidades sin ensuciar vasos de agua.',
       highlights: [
         'Punta resistente que recupera siempre su forma',
         'Control sencillo tanto para niños como adultos',
@@ -3468,7 +3468,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ab-story-3',
       eyebrow: 'Tiempo creativo sin pantallas',
       title: 'Pinta piedras, madera, lienzo o tazas en familia',
-      body: 'Al ser pintura acrílica **al agua y sin olor fuerte**, transforma tardes en casa en proyectos de pintura sobre piedras de río, cajas de madera, álbumes negros o tarjetas.',
+      body: 'Al ser pintura acrílica al agua y sin olor fuerte, transforma tardes en casa en proyectos de pintura sobre piedras de río, cajas de madera, álbumes negros o tarjetas.',
       highlights: [
         'Fórmula no tóxica segura para uso infantil supervisado',
         'Adhesión excelente en piedra, madera, cerámica y papel',
@@ -3479,15 +3479,15 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     },
   ],
   demoSection: {
-    eyebrow: 'De la caja al papel en segundos',
+    eyebrow: 'Del estuche al papel',
     heading: 'Crea sin ensuciar botes, pinceles ni mesas',
     chapters: [
       {
         id: 'ab-ch-1',
         time: '0:00',
-        title: 'Destapa y pinta al instante',
+        title: 'Destapa y pinta directamente',
         subtitle: 'El sistema Free-Ink mantiene la punta siempre hidratada sin bombear.',
-        caption: 'Paso 1 · Flujo homogéneo desde el primer segundo.',
+        caption: 'Paso 1 · Flujo homogéneo desde el primer trazo.',
         image: '/images/original/artbundle/artbundle-5.jpg',
         progressPct: 33,
       },
@@ -3512,8 +3512,8 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de ArtBundle',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de ArtBundle',
     specs: [
       { label: 'Tipo de tinta', value: 'Pintura acrílica al agua Free-Ink de alta opacidad' },
       { label: 'Tipo de punta', value: 'Punta pincel flexible (1–5 mm según presión)' },
@@ -3522,7 +3522,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Opciones de pack', value: 'Pack 12 colores esenciales o Pack 36 colores completos' },
       { label: 'Secado', value: 'Rápido y resistente al roce una vez seco' },
     ],
-    boxTitle: 'Un estudio de pintura compacto sin manchas',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Recibe el set organizado listo para regalar o estrenar en casa.',
     boxItems: [
       'Estuche organizador con 12 o 36 rotuladores pincel ArtBundle',
@@ -3604,7 +3604,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
         id: 'ab-faq-3',
         question: '¿Hay que agitarlos y presionar la punta antes de pintar?',
         answer:
-          'No. Gracias al sistema Free-Ink vienen listos para destapar y pintar al instante con flujo continuo.',
+          'No. Gracias al sistema Free-Ink vienen listos para destapar y pintar directamente con flujo continuo.',
       },
       {
         id: 'ab-faq-4',
@@ -3680,7 +3680,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     { stars: 2, pct: 1 },
     { stars: 1, pct: 0 },
   ],
-  headline: 'Corta chapa metálica sin esfuerzo ni chispas usando tu taladro',
+  headline: 'Corta chapa metálica sin chispas usando tu taladro',
   subtitleSegments: [
     { text: 'Convierte cualquier taladro eléctrico en una cizalla de taller. CutterPro monta una ' },
     { text: 'doble rueda en acero endurecido', bold: true },
@@ -3707,7 +3707,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     {
       icon: 'wind',
       lead: 'Kit completo de montaje incluido:',
-      text: 'varilla de sujeción, resorte estabilizador y llaves para trabajar al instante.',
+      text: 'varilla de sujeción, resorte estabilizador y llaves para empezar a cortar.',
     },
   ],
   packs: [
@@ -3735,7 +3735,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cp-story-1',
       eyebrow: 'Corte limpio de taller',
       title: 'Sustituye tijeras de chapa duras y radiales peligrosas',
-      body: 'Cortar chapa a mano cansa las muñecas y usar amoladora llena el garaje de chispas. CutterPro aprovecha el par de tu taladro para realizar **cortes limpios sin deformar la plancha** y sin chispas.',
+      body: 'Cortar chapa a mano cansa las muñecas y usar amoladora llena el garaje de chispas. CutterPro aprovecha el par de tu taladro para realizar cortes limpios sin deformar la plancha y sin chispas.',
       highlights: [
         'Trazado preciso tanto en línea recta como en curvas cerradas',
         'Reduce la fatiga en chapistería, canalones y cerramientos',
@@ -3748,7 +3748,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
       id: 'cp-story-2',
       eyebrow: 'Acero endurecido de alto rendimiento',
       title: 'Doble rueda sincronizada para chapa, aluminio y cobre',
-      body: 'El cabezal incorpora **engranajes y doble rueda de corte en acero tratado térmicamente** que mantienen la alineación bajo carga, alargando la vida útil incluso en reparaciones frecuentes.',
+      body: 'El cabezal incorpora engranajes y doble rueda de corte en acero tratado térmicamente que mantienen la alineación bajo carga, alargando la vida útil incluso en reparaciones frecuentes.',
       highlights: [
         'Apto para acero, chapa galvanizada, aluminio y cobre',
         'Ranura guía que facilita seguir líneas marcadas con rotulador',
@@ -3759,9 +3759,9 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     },
     {
       id: 'cp-story-3',
-      eyebrow: 'Instalación en 60 segundos',
+      eyebrow: 'Instalación rápida',
       title: 'Compatible con tu taladro habitual y kit completo',
-      body: 'Solo tienes que fijar el eje hexagonal en el portabrocas y asegurar el brazo antivibración al cuerpo del taladro. Incluye **todos los accesorios de montaje** para empezar nada más abrir la caja.',
+      body: 'Solo tienes que fijar el eje hexagonal en el portabrocas y asegurar el brazo antivibración al cuerpo del taladro. Incluye todos los accesorios de montaje necesarios en la caja.',
       highlights: [
         'Funciona con taladros de cable o batería de 12V–24V',
         'Varilla y muelle de anclaje incluidos para máxima estabilidad',
@@ -3805,8 +3805,8 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de CutterPro',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de CutterPro',
     specs: [
       { label: 'Mecanismo de corte', value: 'Cabezal de doble rueda en acero endurecido' },
       { label: 'Compatibilidad', value: 'Taladros eléctricos y atornilladores de batería estándar' },
@@ -3815,7 +3815,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Tipo de corte', value: 'Recto, curvo y recortes circulares sin chispas' },
       { label: 'Seguridad', value: 'Brazo estabilizador antivibración y corte frío sin chispas' },
     ],
-    boxTitle: 'Tu taller listo para cualquier reparación metálica',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Incluye el cabezal y herrajes completos para adaptarlo a tu taladro.',
     boxItems: [
       'Cabezal cortador de precisión CutterPro con doble rueda de acero',
@@ -4028,7 +4028,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bo-story-1',
       eyebrow: 'Barrera ultrasónica continua',
       title: 'Ahuyenta insectos y roedores sin acostumbramiento',
-      body: 'Los insecticidas solo actúan un rato y dejan residuos en el aire. BuzzOff™ emite **frecuencias ultrasónicas moduladas** que alteran el sistema nervioso de mosquitos, cucarachas, hormigas y ratones para que abandonen la estancia.',
+      body: 'Los insecticidas solo actúan un rato y dejan residuos en el aire. BuzzOff™ emite frecuencias ultrasónicas moduladas que alteran el sistema nervioso de mosquitos, cucarachas, hormigas y ratones para que abandonen la estancia.',
       highlights: [
         'Frecuencia variable para que las plagas no se acostumbren',
         'Cobertura efectiva de hasta 120 m² en espacios diáfanos',
@@ -4041,7 +4041,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bo-story-2',
       eyebrow: 'Tranquilidad en familia',
       title: 'Aire limpio junto a cunas, alimentos y mascotas',
-      body: 'Al ser **100% libre de químicos, humo y pesticidas**, puedes instalarlo en habitaciones infantiles, cocinas donde manipulas comida o junto al comedero de perros y gatos sin riesgo alguno.',
+      body: 'Al ser 100% libre de químicos, humo y pesticidas, puedes instalarlo en habitaciones infantiles, cocinas donde manipulas comida o junto al comedero de perros y gatos sin riesgo alguno.',
       highlights: [
         'Cero vapores irritantes ni manchas en la pared',
         'Inofensivo para perros, gatos y personas',
@@ -4054,7 +4054,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
       id: 'bo-story-3',
       eyebrow: 'Instalación cero y ahorro',
       title: 'Enchufa una vez y olvídate de comprar recambios',
-      body: 'Sin pilas ni cartuchos mensuales que caducan. Solo enchúfalo a **20–80 cm del suelo** lejos de cortinas gruesas (y aprovecha el Pack 2 para cubrir varias plantas o pasillos por solo 7 € más).',
+      body: 'Sin pilas ni cartuchos mensuales que caducan. Solo enchúfalo a 20–80 cm del suelo lejos de cortinas gruesas (y aprovecha el Pack 2 para cubrir varias plantas o pasillos por solo 7 € más).',
       highlights: [
         'Enchufe estándar europeo compatible en toda España',
         'Consumo eléctrico ultrabajo (< 5 W)',
@@ -4098,8 +4098,8 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de BuzzOff™',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de BuzzOff™',
     specs: [
       { label: 'Área de cobertura', value: 'Hasta 120 m² por unidad en espacios abiertos' },
       { label: 'Tecnología', value: 'Ultrasonido de frecuencia variable anti-adaptación' },
@@ -4108,7 +4108,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Plagas objetivo', value: 'Mosquitos, moscas, hormigas, cucarachas, arañas y roedores' },
       { label: 'Mantenimiento', value: 'Cero recambios ni líquidos' },
     ],
-    boxTitle: 'Adiós a los aerosoles y recambios mensuales',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Conecta el dispositivo y mantén protegida tu casa todo el año.',
     boxItems: [
       '1 o 2 unidades de repelente eléctrico ultrasónico BuzzOff™',
@@ -4122,7 +4122,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
     reviews: [
       {
         id: 'bo-r-1',
-        author: 'Sonia R.',
+        author: 'Carmen T.',
         city: 'Murcia',
         category: 'Pack 2',
         rating: 5,
@@ -4146,7 +4146,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
       },
       {
         id: 'bo-r-3',
-        author: 'Isabel M.',
+        author: 'Helena Q.',
         city: 'Valencia',
         category: 'Cocina y salón',
         rating: 5,
@@ -4266,7 +4266,7 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
     { stars: 2, pct: 1 },
     { stars: 1, pct: 0 },
   ],
-  headline: 'Luce una sonrisa uniforme y natural al instante sin visitas al dentista',
+  headline: 'Carillas dentales adaptables de acabado blanco natural para eventos y fotos',
   subtitleSegments: [
     { text: 'Disimula dientes separados, manchas o pequeñas fracturas en minutos. Las ' },
     { text: 'carillas termomoldeables EasySmile', bold: true },
@@ -4319,22 +4319,22 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
   storyBlocks: [
     {
       id: 'es-story-1',
-      eyebrow: 'Confianza inmediata',
-      title: 'Cubre espacios, desgaste o decoloración en segundos',
-      body: 'Evita tratamientos estéticos costosos cuando buscas mejorar tu sonrisa para eventos, fotos o el día a día. EasySmile crea un **frente dental alineado y armónico** en el momento en que te lo colocas.',
+      eyebrow: 'Uso discreto',
+      title: 'Cubre espacios, desgaste o manchas de forma removible',
+      body: 'Evita tratamientos estéticos costosos cuando buscas mejorar tu sonrisa para eventos, fotos o el día a día. EasySmile crea un frente dental alineado y armónico cuando te lo colocas.',
       highlights: [
         'Oculta huecos, dientes ligeramente torcidos y manchas',
         'Color marfil blanco natural pensado para resultar real',
         'Sin limados, pinchazos ni procedimientos invasivos',
       ],
       image: '/images/original/easysmile/easysmile-2.jpg',
-      imageAlt: 'Sonrisa uniforme conseguida al instante con carillas adaptables EasySmile',
+      imageAlt: 'Sonrisa uniforme con carillas adaptables EasySmile',
     },
     {
       id: 'es-story-2',
       eyebrow: 'Ajuste a medida en casa',
       title: 'Sistema termomoldeable sin pastas ni pegamentos',
-      body: 'Sumerge la tira de silicona en agua caliente unos segundos hasta que se vuelva maleable, colócala dentro de la carilla y **presiona suavemente contra tus dientes** para obtener una huella fija a tu medida.',
+      body: 'Sumerge la tira de silicona en agua caliente hasta que se vuelva maleable, colócala dentro de la carilla y presiona suavemente contra tus dientes para obtener una huella fija a tu medida.',
       highlights: [
         'Talla adaptable a distintas formas de arco dental',
         'Remoldeable si deseas repetir el ajuste',
@@ -4346,8 +4346,8 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'es-story-3',
       eyebrow: 'Higiene y portabilidad',
-      title: 'Lávalas en segundos y llévalas en su estuche protector',
-      body: 'Fabricadas en material polimérico suave libre de BPA. Incluye un **estuche compacto de cierre seguro** para guardarlas limpias en el bolso o neceser de viaje (o ten dos sets con el Pack 2 por 10 € más).',
+      title: 'Fácil de limpiar y guardar en su estuche protector',
+      body: 'Fabricadas en material polimérico suave libre de BPA. Incluye un estuche compacto de cierre seguro para guardarlas limpias en el bolso o neceser de viaje (o ten dos sets con el Pack 2 por 10 € más).',
       highlights: [
         'Estuche rígido higiénico incluido en cada set',
         'Limpieza rápida tras cada uso con cepillo suave y agua',
@@ -4391,8 +4391,8 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de EasySmile',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de EasySmile',
     specs: [
       { label: 'Tipo de producto', value: 'Carilla estética dental superior adaptable (quita y pon)' },
       { label: 'Ajuste', value: 'Banda termomoldeable reutilizable en agua caliente' },
@@ -4401,7 +4401,7 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Mantenimiento', value: 'Lavable con agua fría/tibia y cepillo suave' },
       { label: 'Uso recomendado', value: 'Eventos, fotos, reuniones y confianza diaria (retirar al dormir)' },
     ],
-    boxTitle: 'Tu mejor sonrisa guardada en un estuche de bolsillo',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Recibe todo lo necesario para moldear y conservar tus carillas en casa.',
     boxItems: [
       'Carilla dental estética adaptable EasySmile',
@@ -4503,7 +4503,7 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
 
 export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
   id: 'eyeprint',
-  seoTitle: 'EyePrint™ — Eyeliner dual con sello perfecto en 3 segundos | Domus-ES',
+  seoTitle: 'EyePrint™ — Delineador dual con sello y punta fina | Domus-ES',
   productLabel: 'EyePrint™',
   visualKey: 'eyeprint',
   cartImage: '/images/original/eyeprint/eyeprint-1.webp',
@@ -4570,8 +4570,8 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
   bullets: [
     {
       icon: 'sparkles',
-      lead: 'Sello perfecto en 3 segundos:',
-      text: 'apoya el sello en la esquina exterior del ojo y consigue alas idénticas.',
+      lead: 'Sello angular de precisión:',
+      text: 'apoya el sello en la esquina exterior del ojo y consigue alas simétricas.',
     },
     {
       icon: 'check',
@@ -4614,20 +4614,20 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ep-story-1',
       eyebrow: 'Simetría sin pulso',
       title: 'Adiós a un ojo distinto al otro cada mañana',
-      body: 'Conseguir la misma inclinación y grosor en ambos ojos es lo más difícil del maquillaje. El **sello anatómico de EyePrint™** estampa la esquina exacta en 3 segundos para que los dos lados queden iguales a la primera.',
+      body: 'Conseguir la misma inclinación y grosor en ambos ojos es lo más difícil del maquillaje. El sello anatómico de EyePrint™ estampa la esquina exacta para que los dos lados queden iguales a la primera.',
       highlights: [
-        'Ángulo estudiado para realzar la mirada sin esfuerzo',
+        'Ángulo estudiado para realzar la mirada con precisión',
         'Ideal tanto para principiantes como para mañanas con prisa',
         'Tinta negra mate opaca desde la primera pasada',
       ],
       image: '/images/original/eyeprint/eyeprint-4.webp',
-      imageAlt: 'Delineado simétrico en ambos ojos realizado en segundos con EyePrint',
+      imageAlt: 'Delineado simétrico en ambos ojos realizado con EyePrint',
     },
     {
       id: 'ep-story-2',
       eyebrow: 'Diseño dual 2 en 1',
       title: 'Estampa el rabillo y completa el trazo con precisión',
-      body: 'En un extremo tienes el sello angular y en el opuesto un **rotulador de punta fina flexible** para unir el ala hacia el lagrimal con el grosor que prefieras, desde fino diario hasta intenso de noche.',
+      body: 'En un extremo tienes el sello angular y en el opuesto un rotulador de punta fina flexible para unir el ala hacia el lagrimal con el grosor que prefieras, desde fino diario hasta intenso de noche.',
       highlights: [
         'Dos aplicadores integrados en un solo lápiz ergonómico',
         'Trazo continuo sin saltos ni grumos sobre sombra',
@@ -4640,7 +4640,7 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
       id: 'ep-story-3',
       eyebrow: 'Fijación waterproof 24 h',
       title: 'A prueba de agua, humedad, sudor y roces',
-      body: 'Su fórmula de secado rápido se fija sobre el párpado evitando el temido efecto oso panda. Aguanta **lluvia, gimnasio y jornadas largas**, retirándose fácil por la noche con tu desmaquillante habitual.',
+      body: 'Su fórmula de secado rápido se fija sobre el párpado evitando el temido efecto oso panda. Aguanta lluvia, gimnasio y jornadas largas, retirándose fácil por la noche con tu desmaquillante habitual.',
       highlights: [
         'Resistente al agua, lágrimas y sudor sin trasferencia',
         'Apto para párpados encapotados o grasos',
@@ -4651,15 +4651,15 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
     },
   ],
   demoSection: {
-    eyebrow: 'Rutina en 3 segundos',
-    heading: 'Cómo lograr un delineado perfecto sin borrones',
+    eyebrow: 'Rutina en 3 pasos',
+    heading: 'Cómo lograr un delineado simétrico sin borrones',
     chapters: [
       {
         id: 'ep-ch-1',
         time: '0:00',
         title: 'Estampa el sello exterior',
         subtitle: 'Alinea el sello en el ángulo externo del ojo y presiona suave un instante.',
-        caption: 'Paso 1 · Rabillo definido y simétrico en segundos.',
+        caption: 'Paso 1 · Rabillo definido y simétrico en ambos ojos.',
         image: '/images/original/eyeprint/eyeprint-1.webp',
         progressPct: 33,
       },
@@ -4676,7 +4676,7 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
         id: 'ep-ch-3',
         time: '0:35',
         title: 'Fijación intacta todo el día',
-        subtitle: 'Seca en segundos para resistir agua, sudor y roces sin manchar.',
+        subtitle: 'Secado rápido para resistir agua, sudor y roces sin manchar.',
         caption: 'Paso 3 · Mirada definida de la mañana a la noche.',
         image: '/images/original/eyeprint/eyeprint-5.webp',
         progressPct: 100,
@@ -4684,8 +4684,8 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de EyePrint™',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de EyePrint™',
     specs: [
       { label: 'Formato', value: 'Eyeliner dual 2 en 1 (sello de ala + punta fina)' },
       { label: 'Color', value: 'Negro intenso de alta pigmentación' },
@@ -4694,16 +4694,16 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Desmaquillado', value: 'Se retira con agua micelar bifásica o bálsamo limpiador' },
       { label: 'Opciones', value: 'Individual o Pack 2 unidades con descuento' },
     ],
-    boxTitle: 'Tu delineado impecable en el bolso cada día',
-    boxSubtitle: 'Estuche sellado listo para estrenar en 3 segundos.',
+    boxTitle: 'Contenido de la caja',
+    boxSubtitle: 'Estuche sellado listo para usar desde el primer trazo.',
     boxItems: [
-      '1 o 2 lápices eyeliner dual con sello perfecto EyePrint™',
+      '1 o 2 delineadores duales con sello angular EyePrint™',
       'Doble tapón hermético protector para máxima duración de la tinta',
       'Guía rápida de ángulo de aplicación para párpado normal y encapotado',
     ],
   },
   reviewsSection: {
-    heading: 'Mujeres en España que ya hacen su eyeliner en 3 segundos',
+    heading: 'Mujeres en España que ya hacen su delineado simétrico',
     categories: ['Todas', 'Principiantes', 'Larga duración', 'Pack 2'],
     reviews: [
       {
@@ -4720,7 +4720,7 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
       },
       {
         id: 'ep-r-2',
-        author: 'Cristina L.',
+        author: 'Valeria C.',
         city: 'Valencia',
         category: 'Pack 2',
         rating: 5,

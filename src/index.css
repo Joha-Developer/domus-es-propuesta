@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Syne Variable', sans-serif;
-  --font-sans: 'Archivo Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
 
-  /* Catálogo Suizo & Galería Monolítica — Tokens */
-  --dm-bg: #FAFAFA;
-  --dm-surface: #F2F2F0;
-  --dm-border: #D4D4CE;
-  --dm-border-strong: #0C0C0C;
-  --dm-ink: #0C0C0C;
-  --dm-ink-muted: #52524E;
-  --dm-ink-on-dark: #FAFAFA;
-  --dm-muted-on-dark: #A3A39E;
-  --dm-accent-discount: #9E2A2B;
+  /* Mediterráneo Editorial Premium — Tokens */
+  --dm-bg: #FAF8F4;
+  --dm-surface: #FFFFFF;
+  --dm-sand: #F1ECE4;
+  --dm-border: #E5DDD2;
+  --dm-border-strong: #CFC4B4;
+  --dm-ink: #1C1917;
+  --dm-ink-muted: #57534E;
+  --dm-brand: #1B3B5A;
+  --dm-brand-hover: #132B42;
+  --dm-brand-soft: #EBF1F6;
+  --dm-accent: #C2572A;
+  --dm-accent-soft: #FDF1EC;
 
-  --font-display: 'Syne Variable', sans-serif;
-  --font-sans: 'Archivo Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
 }
 
 html,
@@ -34,51 +35,83 @@ body {
 }
 
 ::selection {
-  background-color: #0C0C0C;
-  color: #FAFAFA;
+  background-color: #1B3B5A;
+  color: #FAF8F4;
 }
 
 :focus-visible {
-  outline: 2px solid #0C0C0C;
+  outline: 2px solid #1B3B5A;
   outline-offset: 2px;
 }
 
 /* Tipografía y ritmo editorial */
 .dm-display {
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
-  line-height: 0.96;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
-.dm-mono {
-  font-family: var(--font-mono);
+.dm-price {
   font-variant-numeric: tabular-nums;
 }
 
 .dm-body {
   max-inline-size: 66ch;
-  line-height: 1.58;
+  line-height: 1.62;
 }
 
-/* Tarjeta Suiza con container queries y swap de 2.ª foto en :hover */
+/* Tarjeta editorial con swap suave de 2.ª foto en :hover y elevación sutil sin saltos */
 .dm-card {
-  container-type: inline-size;
+  transition:
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dm-card .dm-card-secondary,
-.dm-card [data-dm-secondary],
-.dm-card .dm-card-media > img:nth-of-type(2) {
+.dm-card:hover {
+  box-shadow: 0 12px 30px -12px rgba(28, 25, 23, 0.12);
+}
+
+.dm-card .dm-card-primary,
+.dm-card .dm-card-media img {
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm-card:hover .dm-card-primary,
+.dm-card:hover .dm-card-media img {
+  transform: scale(1.04);
+}
+
+.dm-card .dm-card-secondary {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1) 0ms;
+  transform: scale(1);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dm-card:hover .dm-card-secondary,
-.dm-card:hover [data-dm-secondary],
-.dm-card:hover .dm-card-media > img:nth-of-type(2) {
+.dm-card:hover .dm-card-secondary {
   opacity: 1;
-  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  transform: scale(1.04);
+}
+
+/* Entrada inicial fluida y suave en el Hero */
+@keyframes dm-hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dm-hero-fade {
+  animation: dm-hero-fade-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Native <dialog> top-layer scroll containment & backdrop */
@@ -87,13 +120,13 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(12, 12, 12, 0.56);
+  background: rgba(28, 25, 23, 0.42);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Native <details> accordion — Catálogo Suizo (.dm-accordion) */
+/* Native <details> accordion — Mediterráneo Editorial (.dm-accordion) */
 details.dm-accordion > summary {
   list-style: none;
   cursor: pointer;
@@ -112,11 +145,12 @@ details.dm-accordion > summary:not(:has(.dm-accordion-icon))::after {
   flex-shrink: 0;
   inline-size: 1.25rem;
   block-size: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 400;
   line-height: 1;
   transform: rotate(0deg);
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 details.dm-accordion[open] > summary:not(:has(.dm-accordion-icon))::after {
@@ -129,7 +163,7 @@ details.dm-accordion > summary .dm-accordion-icon {
   justify-content: center;
   flex-shrink: 0;
   transform: rotate(0deg);
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 details.dm-accordion[open] > summary .dm-accordion-icon {
@@ -149,9 +183,9 @@ details.dm-accordion:not([open])::details-content {
 @media (prefers-reduced-motion: no-preference) {
   details.dm-accordion::details-content {
     transition:
-      block-size 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      content-visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      display 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     transition-behavior: allow-discrete;
   }
 }
@@ -166,11 +200,22 @@ details.dm-accordion:not([open])::details-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dm-card,
+  .dm-card .dm-card-primary,
+  .dm-card .dm-card-media img,
   .dm-card .dm-card-secondary,
-  .dm-card [data-dm-secondary],
-  .dm-card .dm-card-media > img:nth-of-type(2),
   details.dm-accordion > summary::after,
   details.dm-accordion > summary .dm-accordion-icon {
     transition: none;
+  }
+
+  .dm-card:hover .dm-card-primary,
+  .dm-card:hover .dm-card-media img,
+  .dm-card:hover .dm-card-secondary {
+    transform: none;
+  }
+
+  .dm-hero-fade {
+    animation: none;
   }
 }

@@ -66,11 +66,9 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
   ],
   headline: 'Cojín nido ergonómico para el descanso tranquilo de tu bebé',
   subtitleSegments: [
-    { text: 'Diseñado desde el primer día: ' },
-    { text: '100% algodón hipoalergénico', bold: true },
-    { text: ' con ' },
-    { text: 'efecto abrazo antirreflujo', bold: true },
-    { text: ' que calma tras cada toma y se lava en lavadora.' },
+    {
+      text: 'Confeccionado en 100% algodón hipoalergénico con diseño envolvente antirreflujo (0 a 12 meses) y funda extraíble lavable a máquina.',
+    },
   ],
   bullets: [
     {
@@ -119,9 +117,9 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'babynap-story-1',
       eyebrow: 'Efecto abrazo',
       title: 'El descanso que tu bebé (y tú) necesitáis',
-      body: 'Su contorno acogedor simula el abrazo contenedor de mamá y papá, aportando **calma inmediata** y reduciendo los sobresaltos para disfrutar de siestas más serenas.',
+      body: 'Su contorno acogedor recoge al bebé de forma suave tras las tomas, ayudando a mantener una postura estable y serena durante las siestas supervisadas.',
       highlights: [
-        'Efecto abrazo que calma al instante',
+        'Contorno envolvente de acogida suave',
         'Reduce sobresaltos durante la siesta',
         'Ideal desde los primeros días en casa',
       ],
@@ -132,7 +130,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'babynap-story-2',
       eyebrow: 'Bienestar postural',
       title: 'Postura cómoda y algodón 100% hipoalergénico',
-      body: 'Diseño ergonómico **antirreflujo** de **0 a 12 meses**, confeccionado en **algodón puro transpirable** muy suave y respetuoso con la piel del recién nacido.',
+      body: 'Diseño ergonómico antirreflujo de 0 a 12 meses, confeccionado en algodón puro transpirable suave y respetuoso con la piel del recién nacido.',
       highlights: [
         'Diseño postural ergonómico antirreflujo',
         'Algodón 100% hipoalergénico y transpirable',
@@ -145,7 +143,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
       id: 'babynap-story-3',
       eyebrow: 'Portátil y lavable',
       title: 'Descanso cómodo en cualquier estancia o viaje',
-      body: 'Con menos de **1 kg** de peso, puedes moverlo entre el salón, la habitación o llevarlo de viaje, y lavar su funda en lavadora en ciclo suave cuando lo necesites.',
+      body: 'Con menos de 1 kg de peso, puedes moverlo entre el salón, la habitación o llevarlo de viaje, y lavar su funda en lavadora en ciclo suave cuando lo necesites.',
       highlights: [
         'Ultraligero para llevar de viaje',
         'Funda suave lavable en agua fría',
@@ -192,8 +190,8 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales de BabyNap',
-    heading: 'Ficha técnica y cuidados del cojín BabyNap',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones y cuidados del cojín BabyNap',
     specs: [
       { label: 'Edad recomendada', value: '0 a 12 meses (diseño evolutivo)' },
       { label: 'Tejido exterior', value: '100% algodón hipoalergénico transpirable' },
@@ -203,7 +201,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Peso y transporte', value: 'Ultraligero (< 1 kg), fácil de mover o llevar de viaje' },
       { label: 'Seguridad de uso', value: 'Uso recomendado siempre bajo supervisión adulta' },
     ],
-    boxTitle: 'Listo para usar desde que abres la caja',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Enviado en embalaje higiénico sellado desde nuestro almacén en España.',
     boxItems: [
       'Cojín nido ergonómico BabyNap con relleno transpirable integrado',
@@ -223,7 +221,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
         category: 'Recién nacido (0–3 m)',
         rating: 5,
         date: 'Hace 3 días',
-        title: 'Nuestro mejor aliado desde la primera semana',
+        title: 'Muy práctico desde la primera semana',
         comment:
           'Nuestra hija se despertaba enseguida al pasarla de brazos al sofá. Con BabyNap se queda recogida y tranquila mientras comemos. El algodón es súper suave.',
         packBought: '1 × Cojín BabyNap',
@@ -280,7 +278,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
         id: 'bn-faq-2',
         question: '¿Cómo se lava la funda?',
         answer:
-          'La funda exterior de algodón 100% tiene una cremallera oculta para extraerla en segundos y lavarla a máquina en agua fría o ciclo suave a 30 °C.',
+          'La funda exterior de algodón 100% tiene una cremallera oculta para extraerla con facilidad y lavarla a máquina en agua fría o ciclo suave a 30 °C.',
       },
       {
         id: 'bn-faq-3',
@@ -298,7 +296,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
         id: 'bn-faq-5',
         question: '¿Puedo pagarlo contra reembolso o devolverlo?',
         answer:
-          'Sí. Ofrecemos pago contra reembolso, Bizum y tarjeta, con envío gratis en 48–72 h en España y 30 días de prueba para devolverlo sin complicaciones.',
+          'Sí. Ofrecemos pago contra reembolso, Bizum y tarjeta, con envío gratis en 48–72 h en España y 30 días de prueba para solicitar la devolución por correo.',
       },
     ],
   },

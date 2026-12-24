@@ -41,7 +41,7 @@ function renderFormattedText(text: string): React.ReactNode {
   return parts.map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={index} className="font-semibold text-[#0C0C0C]">
+        <strong key={index} className="font-semibold text-[#1C1917]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -183,10 +183,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
   };
 
   return (
-    <main className="bg-[#FAFAFA] text-[#0C0C0C]">
-      {/* Cabecera suiza */}
-      <section className="border-b border-[#0C0C0C] bg-[#F2F2F0] pt-8 pb-10 sm:pt-10 sm:pb-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <main className="bg-[#FAF8F4] text-[#1C1917]">
+      {/* Cabecera editorial cálida */}
+      <section className="border-b border-[#E5DDD2] bg-[#F1ECE4] pt-8 pb-10 sm:pt-10 sm:pb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
               href={assetUrl('/')}
@@ -194,40 +194,42 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E5DDD2] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Volver a Domus-ES</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Volver a la tienda</span>
             </a>
 
-            <span className="dm-mono inline-flex min-h-11 items-center border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-[11px] uppercase tracking-[0.1em] text-[#0C0C0C]">
+            <span className="inline-flex min-h-9 items-center rounded-full border border-[#E5DDD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#57534E]">
               {config.category}
             </span>
           </div>
 
-          <div className="mt-8 max-w-3xl">
-            <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+          <div className="mt-7 max-w-3xl">
+            <p className="text-xs font-medium text-[#57534E]">
               {config.updatedLabel}
             </p>
-            <h1 className="dm-display mt-2 text-4xl font-bold text-[#0C0C0C] sm:text-5xl">
+            <h1 className="dm-display mt-2 text-4xl font-medium text-[#1C1917] sm:text-5xl">
               {config.title}
             </h1>
-            <p className="dm-body mt-4 text-base text-[#52524E] sm:text-lg">
+            <p className="dm-body mt-4 text-base text-[#57534E] sm:text-lg">
               {config.lead}
             </p>
           </div>
 
-          {/* 3 celdas de resumen en retícula 1px */}
-          <div className="mt-8 grid grid-cols-1 border-t border-l border-[#0C0C0C] sm:grid-cols-3">
+          {/* 3 tarjetas resumen */}
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {config.highlights.map((item) => (
               <div
                 key={item.label}
-                className="border-r border-b border-[#0C0C0C] bg-[#FAFAFA] px-4 py-4"
+                className="rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] px-5 py-4"
               >
-                <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+                <p className="text-xs font-medium text-[#57534E]">
                   {item.label}
                 </p>
-                <p className="mt-1.5 text-sm font-bold text-[#0C0C0C]">{item.value}</p>
+                <p className="mt-1.5 text-sm font-semibold text-[#1C1917]">
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
@@ -235,28 +237,28 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
       </section>
 
       {/* Contenido + Sidebar índice */}
-      <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-24">
               {/* Índice rápido */}
               <nav
                 aria-label="Índice de secciones"
-                className="border border-[#0C0C0C] bg-[#FAFAFA]"
+                className="overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]"
               >
-                <p className="dm-mono border-b border-[#0C0C0C] bg-[#F2F2F0] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0C0C0C]">
+                <p className="border-b border-[#E5DDD2] bg-[#F1ECE4]/70 px-4 py-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                   Índice rápido
                 </p>
-                <ul className="divide-y divide-[#D4D4CE]">
+                <ul className="divide-y divide-[#E5DDD2]">
                   {config.sections.map((section) => (
                     <li key={section.id}>
                       <button
                         type="button"
                         onClick={() => scrollToId(section.id)}
-                        className="flex min-h-11 w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                        className="flex min-h-11 w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[#1C1917] transition-colors hover:bg-[#F1ECE4] hover:text-[#1B3B5A]"
                       >
                         <span className="truncate">{section.title}</span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#57534E]" aria-hidden="true" />
                       </button>
                     </li>
                   ))}
@@ -265,10 +267,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                       <button
                         type="button"
                         onClick={() => scrollToId('formulario-contacto')}
-                        className="flex min-h-11 w-full items-center justify-between gap-2 bg-[#0C0C0C] px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
+                        className="flex min-h-11 w-full items-center justify-between gap-2 bg-[#1B3B5A] px-4 py-2.5 text-left text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
                       >
                         <span>Enviar consulta ahora</span>
-                        <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </button>
                     </li>
                   )}
@@ -276,11 +278,11 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
               </nav>
 
               {/* Páginas relacionadas */}
-              <div className="border border-[#D4D4CE] bg-[#FAFAFA] p-5">
-                <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+              <div className="rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                   Más en {config.category}
                 </p>
-                <ul className="mt-3 divide-y divide-[#D4D4CE] border-t border-[#D4D4CE]">
+                <ul className="mt-3 divide-y divide-[#E5DDD2] border-t border-[#E5DDD2]">
                   {relatedPages.map((page) => (
                     <li key={page.slug}>
                       <a
@@ -289,20 +291,20 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                           e.preventDefault();
                           navigate(page.route);
                         }}
-                        className="flex min-h-11 items-center justify-between py-2 text-sm font-medium text-[#0C0C0C] hover:underline"
+                        className="flex min-h-11 items-center justify-between py-2 text-sm font-medium text-[#1C1917] transition-colors hover:text-[#1B3B5A]"
                       >
                         <span>{page.title}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#52524E]" aria-hidden="true" />
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#57534E]" aria-hidden="true" />
                       </a>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 border-t border-[#0C0C0C] pt-4">
-                  <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+                <div className="mt-4 border-t border-[#E5DDD2] pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                     Otros enlaces útiles
                   </p>
-                  <ul className="mt-2 space-y-1.5">
+                  <ul className="mt-2 space-y-1">
                     {otherCategoryPages.map((page) => (
                       <li key={page.slug}>
                         <a
@@ -311,7 +313,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                             e.preventDefault();
                             navigate(page.route);
                           }}
-                          className="inline-flex min-h-9 items-center text-xs font-semibold text-[#52524E] underline decoration-[#D4D4CE] underline-offset-4 hover:text-[#0C0C0C]"
+                          className="inline-flex min-h-11 items-center text-xs font-semibold text-[#57534E] underline decoration-[#CFC4B4] underline-offset-4 transition-colors hover:text-[#1B3B5A]"
                         >
                           {page.title}
                         </a>
@@ -322,18 +324,18 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
               </div>
 
               {/* Tarjeta soporte */}
-              <div className="border border-[#0C0C0C] bg-[#0C0C0C] p-5 text-[#FAFAFA]">
-                <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#A3A39E]">
+              <div className="rounded-xl bg-[#1B3B5A] p-5 text-[#FAF8F4]">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#FAF8F4]/75">
                   Soporte Domus-ES
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#FAFAFA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#FAF8F4]/90">
                   Atención en castellano de lunes a viernes en menos de 24 h laborables.
                 </p>
                 <a
                   href="mailto:soporte@domus-es.com"
-                  className="dm-mono mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-none bg-[#FAFAFA] px-4 text-xs font-semibold text-[#0C0C0C] hover:bg-[#F2F2F0]"
+                  className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#FAF8F4] px-4 text-xs font-semibold text-[#1B3B5A] transition-colors hover:bg-[#F1ECE4]"
                 >
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>soporte@domus-es.com</span>
                 </a>
               </div>
@@ -346,27 +348,27 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
               <article
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 border border-[#0C0C0C] bg-[#FAFAFA] p-6 sm:p-8"
+                className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-6 sm:p-8"
               >
-                <h2 className="dm-display text-2xl font-bold text-[#0C0C0C] sm:text-3xl">
+                <h2 className="dm-display text-2xl font-medium text-[#1C1917] sm:text-3xl">
                   {section.title}
                 </h2>
 
-                <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#52524E] sm:text-base">
+                <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#57534E] sm:text-base">
                   {section.paragraphs.map((paragraph, pIdx) => (
                     <p key={pIdx}>{renderFormattedText(paragraph)}</p>
                   ))}
                 </div>
 
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-5 space-y-2.5 border-t border-[#D4D4CE] pt-5">
+                  <ul className="mt-5 space-y-2.5 border-t border-[#E5DDD2] pt-5">
                     {section.bullets.map((bullet, bIdx) => (
                       <li
                         key={bIdx}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#52524E]"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#57534E]"
                       >
                         <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#0C0C0C]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B3B5A]"
                           aria-hidden="true"
                         />
                         <span>{renderFormattedText(bullet)}</span>
@@ -376,33 +378,29 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                 )}
 
                 {section.callout && (
-                  <div className="mt-5 border border-[#0C0C0C] border-l-4 bg-[#F2F2F0] px-4 py-3.5 text-sm leading-relaxed text-[#0C0C0C]">
+                  <div className="mt-5 rounded-xl border border-[#E5DDD2] border-l-4 border-l-[#1B3B5A] bg-[#F1ECE4]/70 px-4 py-3.5 text-sm leading-relaxed text-[#1C1917]">
                     {section.callout}
                   </div>
                 )}
               </article>
             ))}
 
-            {/* Formulario de contacto interactivo */}
+            {/* Formulario de contacto en /atencion-al-cliente */}
             {config.hasContactForm && (
               <section
                 id="formulario-contacto"
                 aria-labelledby="contact-form-heading"
-                className="scroll-mt-24 border border-[#0C0C0C] bg-[#F2F2F0] p-6 sm:p-8"
+                className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#F1ECE4] p-6 sm:p-8"
               >
                 <div>
-                  <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-                    Soporte directo
-                  </p>
                   <h2
                     id="contact-form-heading"
-                    className="dm-display mt-1 text-2xl font-bold text-[#0C0C0C] sm:text-3xl"
+                    className="dm-display text-2xl font-medium text-[#1C1917] sm:text-3xl"
                   >
                     Formulario de consulta directa
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#52524E]">
-                    Envíanos tu consulta (simulación interactiva con confirmación inmediata de
-                    registro).
+                  <p className="mt-1.5 text-sm text-[#57534E]">
+                    Atención en castellano en menos de 24 horas laborables.
                   </p>
                 </div>
 
@@ -410,31 +408,31 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                   <div
                     role="status"
                     aria-live="polite"
-                    className="mt-6 border border-[#0C0C0C] bg-[#FAFAFA] p-6 text-[#0C0C0C]"
+                    className="mt-6 rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-6 text-[#1C1917]"
                   >
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#0C0C0C]">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#1B3B5A]">
                       <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Consulta registrada correctamente</span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#52524E]">
-                      Gracias, <strong className="text-[#0C0C0C]">{submittedTicket.name}</strong>.
+                    <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                      Gracias, <strong className="text-[#1C1917]">{submittedTicket.name}</strong>.
                       Hemos registrado tu mensaje sobre{' '}
-                      <strong className="text-[#0C0C0C]">{submittedTicket.topic}</strong> con la
+                      <strong className="text-[#1C1917]">{submittedTicket.topic}</strong> con la
                       referencia{' '}
-                      <span className="dm-mono border border-[#0C0C0C] bg-[#F2F2F0] px-2 py-0.5 text-xs font-bold text-[#0C0C0C]">
+                      <span className="inline-block rounded-md border border-[#E5DDD2] bg-[#F1ECE4] px-2 py-0.5 text-xs font-semibold text-[#1C1917]">
                         {submittedTicket.ticketId}
                       </span>
                       .
                     </p>
-                    <p className="mt-1.5 text-xs text-[#52524E]">
-                      En entorno real recibirías respuesta en{' '}
-                      <strong className="text-[#0C0C0C]">{submittedTicket.email}</strong> en menos
+                    <p className="mt-1.5 text-xs text-[#57534E]">
+                      Recibirás respuesta en{' '}
+                      <strong className="text-[#1C1917]">{submittedTicket.email}</strong> en menos
                       de 24 horas laborables.
                     </p>
                     <button
                       type="button"
                       onClick={() => setSubmittedTicket(null)}
-                      className="mt-5 inline-flex min-h-11 items-center justify-center rounded-none bg-[#0C0C0C] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
+                      className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1B3B5A] px-5 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
                     >
                       Enviar otra consulta
                     </button>
@@ -450,7 +448,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                       <div>
                         <label
                           htmlFor="contact-full-name"
-                          className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                          className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
                         >
                           Nombre completo <span aria-hidden="true">*</span>
                         </label>
@@ -470,13 +468,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                             touched.fullName && errors.fullName ? 'contact-name-error' : undefined
                           }
                           placeholder="Ej. Laura García"
-                          className="min-h-12 w-full rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-base text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none sm:text-sm"
+                          className="min-h-12 w-full rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-3.5 text-base text-[#1C1917] placeholder:text-[#57534E]/75 focus:border-[#1B3B5A] focus:outline-none sm:text-sm"
                         />
                         {touched.fullName && errors.fullName && (
                           <p
                             id="contact-name-error"
                             role="alert"
-                            className="mt-1.5 text-xs font-semibold text-[#9E2A2B]"
+                            className="mt-1.5 text-xs font-semibold text-[#A63F18]"
                           >
                             {errors.fullName}
                           </p>
@@ -486,7 +484,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                          className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
                         >
                           Correo electrónico <span aria-hidden="true">*</span>
                         </label>
@@ -509,13 +507,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                             touched.email && errors.email ? 'contact-email-error' : undefined
                           }
                           placeholder="tu@correo.es"
-                          className="min-h-12 w-full rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-base text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none sm:text-sm"
+                          className="min-h-12 w-full rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-3.5 text-base text-[#1C1917] placeholder:text-[#57534E]/75 focus:border-[#1B3B5A] focus:outline-none sm:text-sm"
                         />
                         {touched.email && errors.email && (
                           <p
                             id="contact-email-error"
                             role="alert"
-                            className="mt-1.5 text-xs font-semibold text-[#9E2A2B]"
+                            className="mt-1.5 text-xs font-semibold text-[#A63F18]"
                           >
                             {errors.email}
                           </p>
@@ -527,7 +525,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                       <div>
                         <label
                           htmlFor="contact-order"
-                          className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                          className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
                         >
                           Nº de pedido (opcional)
                         </label>
@@ -542,14 +540,14 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                           value={formValues.orderNumber}
                           onChange={(e) => handleFieldChange('orderNumber', e.target.value)}
                           placeholder="Ej. DOM-10482"
-                          className="min-h-12 w-full rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-base text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none sm:text-sm"
+                          className="min-h-12 w-full rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-3.5 text-base text-[#1C1917] placeholder:text-[#57534E]/75 focus:border-[#1B3B5A] focus:outline-none sm:text-sm"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="contact-topic"
-                          className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                          className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
                         >
                           Motivo de la consulta
                         </label>
@@ -558,7 +556,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                           name="topic"
                           value={formValues.topic}
                           onChange={(e) => handleFieldChange('topic', e.target.value)}
-                          className="min-h-12 w-full rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-base text-[#0C0C0C] focus:outline-none sm:text-sm"
+                          className="min-h-12 w-full rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-3.5 text-base text-[#1C1917] focus:border-[#1B3B5A] focus:outline-none sm:text-sm"
                         >
                           <option value="Consulta sobre un pedido o envío">
                             Consulta sobre un pedido o envío
@@ -585,7 +583,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                     <div>
                       <label
                         htmlFor="contact-message"
-                        className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                        className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
                       >
                         Mensaje <span aria-hidden="true">*</span>
                       </label>
@@ -604,19 +602,16 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                         aria-describedby={
                           touched.message && errors.message
                             ? 'contact-message-error'
-                            : 'contact-message-help'
+                            : undefined
                         }
                         placeholder="Cuéntanos en qué podemos ayudarte..."
-                        className="w-full rounded-none border border-[#0C0C0C] bg-[#FAFAFA] p-3.5 text-base text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none sm:text-sm"
+                        className="w-full rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] p-3.5 text-base text-[#1C1917] placeholder:text-[#57534E]/75 focus:border-[#1B3B5A] focus:outline-none sm:text-sm"
                       />
-                      <p id="contact-message-help" className="mt-1 text-[11px] text-[#52524E]">
-                        Mínimo 10 caracteres. No incluyas datos bancarios ni contraseñas.
-                      </p>
                       {touched.message && errors.message && (
                         <p
                           id="contact-message-error"
                           role="alert"
-                          className="mt-1 text-xs font-semibold text-[#9E2A2B]"
+                          className="mt-1 text-xs font-semibold text-[#A63F18]"
                         >
                           {errors.message}
                         </p>
@@ -624,7 +619,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                     </div>
 
                     <div>
-                      <div className="flex items-start gap-2.5">
+                      <div className="flex min-h-11 items-center gap-3">
                         <input
                           ref={privacyRef}
                           id="contact-privacy"
@@ -640,14 +635,14 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                               ? 'contact-privacy-error'
                               : undefined
                           }
-                          className="mt-0.5 h-5 w-5 shrink-0 rounded-none border-[#0C0C0C] accent-[#0C0C0C]"
+                          className="h-5 w-5 shrink-0 rounded border-[#CFC4B4] accent-[#1B3B5A]"
                         />
-                        <label htmlFor="contact-privacy" className="text-xs leading-relaxed text-[#52524E]">
+                        <label htmlFor="contact-privacy" className="text-xs leading-relaxed text-[#57534E]">
                           He leído y acepto la{' '}
                           <button
                             type="button"
                             onClick={() => navigate('/politica-de-privacidad')}
-                            className="font-semibold text-[#0C0C0C] underline underline-offset-2"
+                            className="inline-flex min-h-11 items-center font-semibold text-[#1B3B5A] underline underline-offset-2 hover:text-[#132B42]"
                           >
                             Política de privacidad
                           </button>{' '}
@@ -658,20 +653,17 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                         <p
                           id="contact-privacy-error"
                           role="alert"
-                          className="mt-1.5 text-xs font-semibold text-[#9E2A2B]"
+                          className="mt-1 text-xs font-semibold text-[#A63F18]"
                         >
                           {errors.acceptedPrivacy}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <p className="dm-mono text-xs text-[#52524E]">
-                        Respuesta en menos de 24 h laborables.
-                      </p>
+                    <div className="flex justify-end pt-1">
                       <button
                         type="submit"
-                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#0C0C0C] px-7 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
+                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#1B3B5A] px-7 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
                       >
                         <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>Enviar consulta</span>

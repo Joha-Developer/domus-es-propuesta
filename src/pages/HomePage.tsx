@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, SearchX } from 'lucide-react';
+import { ArrowRight, SearchX, Star } from 'lucide-react';
 import {
   DEPARTMENTS,
   DepartmentId,
@@ -7,13 +7,13 @@ import {
   HOME_FAQS,
   HOME_REVIEWS,
   PRODUCTS,
+  ProductVisualKey,
 } from '../data/catalog';
-import { PRODUCT_LANDINGS_MAP } from '../data/landings';
 import { useRouter } from '../context/RouterContext';
 import { useLenis } from '../context/LenisContext';
-import { useCart } from '../context/CartContext';
-import { assetUrl, formatEUR } from '../utils/format';
+import { assetUrl } from '../utils/format';
 import { ProductCard } from '../components/ProductCard';
+import { Reveal } from '../components/Reveal';
 
 interface HomePageProps {
   searchQuery: string;
@@ -22,15 +22,22 @@ interface HomePageProps {
 
 type SortOrder = 'relevancia' | 'menor-precio' | 'mayor-precio';
 
+const SEASON_KEYS: ProductVisualKey[] = ['brasa', 'amparo', 'coversoft', 'mandaled'];
+
+const TRUST_PROMISES = [
+  'Envío gratis 48–72 h en España',
+  'Paga contra reembolso, Bizum o tarjeta',
+  '30 días para probarlo en casa',
+  'Garantía legal de 3 años',
+];
+
 export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters }) => {
   const { navigate } = useRouter();
   const { scrollToId } = useLenis();
-  const { addItem } = useCart();
 
   const [selectedTab, setSelectedTab] = useState<DepartmentId | 'Todos'>('Todos');
   const [sortOrder, setSortOrder] = useState<SortOrder>('relevancia');
   const [showAllCatalog, setShowAllCatalog] = useState(false);
-  const [hoveredDept, setHoveredDept] = useState<DepartmentId>(DEPARTMENTS[0].id);
 
   const productCountByDept = useMemo(() => {
     const counts: Partial<Record<DepartmentId, number>> = {};
@@ -50,10 +57,10 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters 
     return map;
   }, []);
 
-  const diptychProducts = useMemo(() => {
-    const brasa = PRODUCTS.find((p) => p.visualKey === 'brasa');
-    const amparo = PRODUCTS.find((p) => p.visualKey === 'amparo');
-    return [brasa, amparo].filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
+  const seasonProducts = useMemo(() => {
+    return SEASON_KEYS.map((key) => PRODUCTS.find((p) => p.visualKey === key)).filter(
+      (p): p is (typeof PRODUCTS)[number] => Boolean(p)
+    );
   }, []);
 
   useEffect(() => {
@@ -83,7 +90,7 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters 
   }, [selectedTab, searchQuery, sortOrder]);
 
   const isFiltered = selectedTab !== 'Todos' || searchQuery.trim() !== '';
-  const initialCount = 4;
+  const initialCount = 8;
   const visibleProducts =
     showAllCatalog || isFiltered ? filteredProducts : filteredProducts.slice(0, initialCount);
   const hasMoreProducts = !isFiltered && filteredProducts.length > initialCount;
@@ -95,319 +102,235 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters 
     onClearFilters();
   };
 
-  const activePreviewDept =
-    DEPARTMENTS.find((d) => d.id === hoveredDept) ?? DEPARTMENTS[0];
-  const activePreviewProduct =
-    previewProductByDept[activePreviewDept.id] ?? PRODUCTS[0];
-
   return (
-    <main className="bg-[#FAFAFA] text-[#0C0C0C]">
-      {/* 1. Hero de Retícula Suiza Expuesta */}
-      <section className="border-b border-[#0C0C0C] bg-[#FAFAFA]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
-          {/* Izquierda: 5 cols */}
-          <div className="flex flex-col justify-between border-b border-[#0C0C0C] lg:col-span-5 lg:border-r lg:border-b-0">
-            <div className="px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-              <h1 className="dm-display text-[clamp(2.5rem,4.8vw,4.5rem)] font-bold text-[#0C0C0C]">
-                Objetos útiles para el hogar y el día a día.
-              </h1>
+    <main className="bg-[#FAF8F4] text-[#1C1917]">
+      {/* 1. Hero Editorial Cálido */}
+      <section className="bg-[#FAF8F4]">
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-12 lg:pb-14">
+          <div className="dm-hero-fade max-w-4xl">
+            <h1 className="dm-display text-[clamp(2.5rem,5.2vw,4.4rem)] font-medium text-[#1C1917]">
+              Cosas bien pensadas para{' '}
+              <em className="italic text-[#1B3B5A]">disfrutar tu casa</em> cada día.
+            </h1>
 
-              <p className="dm-body mt-6 text-base text-[#52524E] sm:text-lg">
-                Artículos funcionales para casa, descanso y uso cotidiano en España. Envío
-                directo desde almacén nacional con 30 días de prueba.
-              </p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#57534E] sm:text-lg">
+              Objetos útiles para el hogar, el bienestar y tu día a día con envío gratis desde España.
+            </p>
 
-              <div className="mt-8">
-                <button
-                  type="button"
-                  onClick={() => scrollToId('catalogo')}
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-none bg-[#0C0C0C] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
-                >
-                  <span>Explorar catálogo</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
+              <button
+                type="button"
+                onClick={() => scrollToId('catalogo')}
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
+              >
+                <span>Explorar catálogo</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
 
-            <div className="border-t border-[#0C0C0C] px-4 py-4 sm:px-6 lg:px-8">
-              <p className="dm-mono text-xs leading-relaxed text-[#0C0C0C]">
-                Pago contra reembolso · Envío 48–72 h en España · Garantía 3 años
-              </p>
+              <button
+                type="button"
+                onClick={() => scrollToId('departamentos')}
+                className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-[#1B3B5A] underline-offset-4 transition-colors hover:text-[#132B42] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
+              >
+                Ver categorías
+              </button>
             </div>
           </div>
 
-          {/* Derecha: 7 cols fotografía a filo vivo sin overlays */}
-          <div className="bg-[#F2F2F0] lg:col-span-7">
+          <div className="mt-8 sm:mt-10">
             <img
-              src={assetUrl('/images/hero-swiss-3x4.jpg')}
-              alt="Selección editorial de objetos Domus-ES para el hogar"
+              src={assetUrl('/images/hero-mediterraneo.jpg')}
+              alt="Ambiente mediterráneo cálido con selección Domus-ES para el hogar"
               loading="eager"
+              fetchPriority="high"
               decoding="async"
-              className="aspect-[3/4] max-h-[680px] w-full rounded-none object-cover"
+              className="aspect-[4/3] w-full rounded-2xl bg-[#F1ECE4] object-cover sm:aspect-[16/9]"
             />
           </div>
         </div>
       </section>
 
-      {/* 2. Díptico Editorial "Dos piezas insignia" */}
-      <section aria-labelledby="diptych-heading" className="border-b border-[#0C0C0C] bg-[#FAFAFA]">
-        <div className="border-b border-[#D4D4CE]">
-          <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-            <h2
-              id="diptych-heading"
-              className="dm-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0C0C0C]"
-            >
-              Dos piezas insignia
-            </h2>
-            <span className="dm-mono text-xs text-[#52524E]">01 — 02</span>
-          </div>
-        </div>
-
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-2">
-          {diptychProducts.map((product, index) => {
-            const landing = PRODUCT_LANDINGS_MAP[product.visualKey];
-            const secondSrc = landing?.gallerySlides?.[1]?.src;
-            const hoverImage =
-              secondSrc && secondSrc !== product.image ? secondSrc : undefined;
-            const hasDiscount = product.compareAt > product.price && product.discountPct > 0;
-
-            return (
-              <article
-                key={product.id}
-                className={`dm-card flex flex-col justify-between p-5 sm:p-8 lg:p-10 ${
-                  index === 0 ? 'border-b border-[#0C0C0C] md:border-r md:border-b-0' : ''
-                }`}
-              >
-                <div>
-                  <a
-                    href={assetUrl(product.route)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate(product.route);
-                    }}
-                    className="dm-card-media relative block aspect-square w-full overflow-hidden border border-[#D4D4CE] bg-[#F2F2F0]"
-                  >
-                    <img
-                      src={assetUrl(product.image)}
-                      alt={product.name}
-                      loading="eager"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                    {hoverImage && (
-                      <img
-                        src={assetUrl(hoverImage)}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        className="dm-card-secondary absolute inset-0 h-full w-full object-cover"
-                      />
-                    )}
-                  </a>
-
-                  <div className="mt-5">
-                    <div className="dm-mono flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
-                      <span>{product.department}</span>
-                      <span>[{String(index + 1).padStart(2, '0')}]</span>
-                    </div>
-                    <h3 className="dm-display mt-2 text-2xl font-bold text-[#0C0C0C] sm:text-3xl">
-                      <a
-                        href={assetUrl(product.route)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigate(product.route);
-                        }}
-                        className="hover:underline underline-offset-4"
-                      >
-                        {product.name}
-                      </a>
-                    </h3>
-                    <p className="dm-body mt-2.5 text-sm leading-relaxed text-[#52524E] sm:text-base">
-                      {product.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 border-t border-[#D4D4CE] pt-4">
-                  <div className="dm-mono flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <span className="text-lg font-bold text-[#0C0C0C]">
-                      {formatEUR(product.price)}
-                    </span>
-                    {hasDiscount && (
-                      <>
-                        <span className="text-sm text-[#52524E] line-through">
-                          {formatEUR(product.compareAt)}
-                        </span>
-                        <span className="text-sm font-semibold text-[#9E2A2B]">
-                          −{product.discountPct}%
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        addItem({
-                          id: product.id,
-                          name: product.name,
-                          subtitle: product.subtitle,
-                          price: product.price,
-                          compareAt: product.compareAt,
-                          image: product.image,
-                          visualKey: product.visualKey,
-                        })
-                      }
-                      className="inline-flex min-h-11 items-center justify-center rounded-none bg-[#0C0C0C] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
-                    >
-                      Añadir a la cesta
-                    </button>
-                    <a
-                      href={assetUrl(product.route)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate(product.route);
-                      }}
-                      className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#F2F2F0]"
-                    >
-                      Ver ficha
-                    </a>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+      {/* 2. Tira serena de confianza */}
+      <section
+        aria-label="Garantías de compra en Domus-ES"
+        className="border-y border-[#E5DDD2] bg-[#F1ECE4]/70 py-4"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-[#1C1917] sm:text-[13px] lg:flex lg:items-center lg:justify-between lg:gap-8">
+            {TRUST_PROMISES.map((promise) => (
+              <li key={promise} className="leading-snug">
+                {promise}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 3. Catálogo Modular con Barra de Control Superior sticky (#catalogo) */}
-      <section id="catalogo" className="scroll-mt-16 bg-[#FAFAFA]">
-        <div className="sticky top-16 z-20 border-b border-[#0C0C0C] bg-[#FAFAFA]">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-            {/* Pills rectangulares de filtro */}
-            <div
-              role="tablist"
-              aria-label="Filtrar catálogo por categoría"
-              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedTab === 'Todos'}
-                onClick={() => setSelectedTab('Todos')}
-                className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-none border px-3.5 text-xs font-semibold transition-colors ${
-                  selectedTab === 'Todos'
-                    ? 'border-[#0C0C0C] bg-[#0C0C0C] text-[#FAFAFA]'
-                    : 'border-[#D4D4CE] bg-[#FAFAFA] text-[#0C0C0C] hover:border-[#0C0C0C]'
-                }`}
-              >
-                <span>Todos</span>
-                <span className="dm-mono text-[11px]">[{PRODUCTS.length}]</span>
-              </button>
+      {/* 3. Selección de temporada */}
+      <section
+        aria-labelledby="season-heading"
+        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2
+            id="season-heading"
+            className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
+          >
+            Selección de temporada
+          </h2>
+          <button
+            type="button"
+            onClick={() => scrollToId('catalogo')}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#1B3B5A] underline-offset-4 hover:underline"
+          >
+            <span>Ver todo el catálogo</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
 
-              {DEPARTMENTS.map((dept) => {
-                const selected = selectedTab === dept.id;
-                return (
-                  <button
-                    key={dept.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setSelectedTab(dept.id)}
-                    className={`inline-flex min-h-11 shrink-0 items-center rounded-none border px-3.5 text-xs font-medium transition-colors ${
-                      selected
-                        ? 'border-[#0C0C0C] bg-[#0C0C0C] font-semibold text-[#FAFAFA]'
-                        : 'border-[#D4D4CE] bg-[#FAFAFA] text-[#0C0C0C] hover:border-[#0C0C0C]'
-                    }`}
-                  >
-                    {dept.label}
-                  </button>
-                );
-              })}
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {seasonProducts.map((product, i) => (
+            <Reveal key={product.id} delay={i * 75} className="h-full">
+              <ProductCard product={product} eager />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Catálogo Completo Filtrable (#catalogo) */}
+      <section
+        id="catalogo"
+        aria-labelledby="catalog-heading"
+        className="scroll-mt-20 border-t border-[#E5DDD2] bg-[#FAF8F4] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2
+                id="catalog-heading"
+                className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
+              >
+                Catálogo
+              </h2>
+              <p className="text-sm font-medium text-[#57534E]">
+                {filteredProducts.length}{' '}
+                {filteredProducts.length === 1 ? 'artículo' : 'artículos'}
+              </p>
             </div>
 
-            {/* Select de orden + limpiar búsqueda */}
-            <div className="flex shrink-0 items-center justify-between gap-2 lg:justify-end">
-              {searchQuery.trim() !== '' && (
+            {/* Barra de filtros en pills suaves + selector de orden */}
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div
+                role="tablist"
+                aria-label="Filtrar catálogo por categoría"
+                className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
+              >
                 <button
                   type="button"
-                  onClick={handleClearAll}
-                  className="dm-mono inline-flex min-h-11 items-center border border-[#0C0C0C] bg-[#F2F2F0] px-3 text-xs text-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                  role="tab"
+                  aria-selected={selectedTab === 'Todos'}
+                  onClick={() => setSelectedTab('Todos')}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${
+                    selectedTab === 'Todos'
+                      ? 'bg-[#1B3B5A] text-[#FAF8F4]'
+                      : 'bg-[#F1ECE4] text-[#1C1917] hover:bg-[#E5DDD2]'
+                  }`}
                 >
-                  «{searchQuery}» ×
+                  <span>Todos</span>
+                  <span className="text-xs opacity-80">({PRODUCTS.length})</span>
                 </button>
-              )}
 
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="catalog-sort"
-                  className="dm-mono text-[11px] uppercase tracking-[0.08em] text-[#52524E]"
-                >
-                  Orden
-                </label>
-                <select
-                  id="catalog-sort"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-                  className="min-h-11 rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3 text-xs font-semibold text-[#0C0C0C] focus:outline-none"
-                >
-                  <option value="relevancia">Relevancia</option>
-                  <option value="menor-precio">Menor precio</option>
-                  <option value="mayor-precio">Mayor precio</option>
-                </select>
+                {DEPARTMENTS.map((dept) => {
+                  const selected = selectedTab === dept.id;
+                  return (
+                    <button
+                      key={dept.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setSelectedTab(dept.id)}
+                      className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium transition-colors ${
+                        selected
+                          ? 'bg-[#1B3B5A] text-[#FAF8F4]'
+                          : 'bg-[#F1ECE4] text-[#1C1917] hover:bg-[#E5DDD2]'
+                      }`}
+                    >
+                      {dept.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 lg:justify-end">
+                {searchQuery.trim() !== '' && (
+                  <button
+                    type="button"
+                    onClick={handleClearAll}
+                    aria-label={`Limpiar búsqueda ${searchQuery}`}
+                    className="inline-flex min-h-11 items-center rounded-full bg-[#EBF1F6] px-4 text-sm font-medium text-[#1B3B5A] transition-colors hover:bg-[#DCE6F0]"
+                  >
+                    «{searchQuery}» ×
+                  </button>
+                )}
+
+                <div className="flex items-center gap-2">
+                  <label
+                    htmlFor="catalog-sort"
+                    className="text-sm font-medium text-[#57534E]"
+                  >
+                    Ordenar
+                  </label>
+                  <select
+                    id="catalog-sort"
+                    value={sortOrder}
+                    onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+                    className="min-h-11 rounded-lg border border-[#CFC4B4] bg-white px-3.5 text-sm font-medium text-[#1C1917] transition-colors focus:border-[#1B3B5A] focus:outline-none"
+                  >
+                    <option value="relevancia">Destacados</option>
+                    <option value="menor-precio">Menor precio</option>
+                    <option value="mayor-precio">Mayor precio</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#0C0C0C] pb-3">
-            <h2 className="dm-display text-2xl font-bold text-[#0C0C0C] sm:text-3xl">
-              {selectedTab === 'Todos' ? 'Archivo de catálogo' : selectedTab}
-            </h2>
-            <span className="dm-mono text-xs text-[#52524E]">
-              [{String(filteredProducts.length).padStart(2, '0')} piezas]
-            </span>
-          </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="border border-[#0C0C0C] bg-[#F2F2F0] px-6 py-14 text-center">
-              <SearchX className="mx-auto h-6 w-6 text-[#52524E]" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-bold text-[#0C0C0C]">
+            <div className="mt-8 rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4] px-6 py-14 text-center">
+              <SearchX className="mx-auto h-7 w-7 text-[#57534E]" aria-hidden="true" />
+              <h3 className="dm-display mt-4 text-2xl font-medium text-[#1C1917]">
                 No encontramos productos con ese filtro
               </h3>
-              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#52524E]">
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#57534E]">
                 Prueba con otro término o consulta los {PRODUCTS.length} artículos disponibles en
                 stock en España.
               </p>
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-none bg-[#0C0C0C] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
               >
                 Ver todo el catálogo
               </button>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 border-t border-l border-[#D4D4CE] lg:grid-cols-4">
+              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
                 {visibleProducts.map((product, idx) => (
                   <ProductCard key={product.id} product={product} eager={idx < 4} />
                 ))}
               </div>
 
               {hasMoreProducts && (
-                <div className="mt-8 flex justify-center">
+                <div className="mt-10 flex justify-center">
                   <button
                     type="button"
                     onClick={() => setShowAllCatalog((prev) => !prev)}
-                    className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-7 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
                   >
                     {showAllCatalog
                       ? 'Mostrar menos'
-                      : `Mostrar más [${remainingCount}]`}
+                      : `Mostrar más (${remainingCount} más)`}
                   </button>
                 </div>
               )}
@@ -416,187 +339,159 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters 
         </div>
       </section>
 
-      {/* 4. Índice de Archivo de 10 Categorías (#departamentos, Tabla Invertida B/N) */}
+      {/* 5. Explora por estancia (#departamentos, banda cálida #F1ECE4) */}
       <section
         id="departamentos"
-        className="scroll-mt-20 border-t border-[#0C0C0C] bg-[#FAFAFA] py-12 lg:py-16"
+        aria-labelledby="departments-heading"
+        className="scroll-mt-20 border-t border-[#E5DDD2] bg-[#F1ECE4] py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-                Archivo por departamentos
-              </p>
-              <h2 className="dm-display mt-1 text-3xl font-bold text-[#0C0C0C] sm:text-4xl">
-                Índice de 10 categorías
-              </h2>
-            </div>
-            <p className="dm-mono text-xs text-[#52524E]">01 — 10</p>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2
+            id="departments-heading"
+            className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
+          >
+            Explora por departamento
+          </h2>
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Tabla B/N invertida */}
-            <div className="border-t border-[#0C0C0C] lg:col-span-8">
-              {DEPARTMENTS.map((dept, idx) => {
-                const count = productCountByDept[dept.id] ?? 0;
-                const deptIndex = String(idx + 1).padStart(2, '0');
-                const deptRoute = getDepartmentRoute(dept.id);
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-5">
+            {DEPARTMENTS.map((dept, idx) => {
+              const count = productCountByDept[dept.id] ?? 0;
+              const deptRoute = getDepartmentRoute(dept.id);
+              const previewProduct = previewProductByDept[dept.id] ?? PRODUCTS[0];
 
-                return (
+              return (
+                <Reveal key={dept.id} delay={(idx % 5) * 60}>
                   <a
-                    key={dept.id}
                     href={assetUrl(deptRoute)}
                     onClick={(e) => {
                       e.preventDefault();
                       navigate(deptRoute);
                     }}
-                    onMouseEnter={() => setHoveredDept(dept.id)}
-                    onFocus={() => setHoveredDept(dept.id)}
-                    className="group flex min-h-16 w-full items-center justify-between gap-4 border-b border-[#0C0C0C] px-3 py-4 text-left transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA] focus-visible:bg-[#0C0C0C] focus-visible:text-[#FAFAFA] sm:px-4"
+                    className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B5A]"
                   >
-                    <div className="flex min-w-0 items-baseline gap-4 sm:gap-6">
-                      <span className="dm-mono shrink-0 text-xs text-[#52524E] group-hover:text-[#A3A39E] group-focus-visible:text-[#A3A39E]">
-                        {deptIndex}
-                      </span>
-                      <span className="dm-display truncate text-2xl font-bold sm:text-3xl">
-                        {dept.label}
-                      </span>
+                    <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#FAF8F4]">
+                      <img
+                        src={assetUrl(previewProduct.image)}
+                        alt={dept.label}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                     </div>
-
-                    <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-                      <span className="dm-mono text-xs text-[#52524E] group-hover:text-[#A3A39E] group-focus-visible:text-[#A3A39E]">
-                        {String(count).padStart(2, '0')} {count === 1 ? 'pieza' : 'piezas'}
-                      </span>
-                      <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    </div>
+                    <h3 className="dm-display mt-3 text-lg font-medium text-[#1C1917] transition-colors group-hover:text-[#1B3B5A]">
+                      {dept.label}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#57534E]">
+                      {count} {count === 1 ? 'artículo' : 'artículos'}
+                    </p>
                   </a>
-                );
-              })}
-            </div>
-
-            {/* Miniatura 1:1 fija lateral de vista previa en desktop */}
-            <aside className="hidden lg:sticky lg:top-36 lg:col-span-4 lg:block">
-              <div className="border border-[#0C0C0C] bg-[#FAFAFA]">
-                <div className="aspect-square w-full overflow-hidden border-b border-[#0C0C0C] bg-[#F2F2F0]">
-                  <img
-                    src={assetUrl(activePreviewProduct.image)}
-                    alt={`${activePreviewDept.label}: ${activePreviewProduct.name}`}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
-                    Vista previa · {activePreviewDept.label}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0C0C0C]">
-                    {activePreviewDept.tagline}
-                  </p>
-                  <p className="dm-mono mt-2 text-xs text-[#52524E]">
-                    {activePreviewProduct.name} · {formatEUR(activePreviewProduct.price)}
-                  </p>
-                </div>
-              </div>
-            </aside>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. Bloque de Confianza Arquitectónico (#0C0C0C) + Reseñas en Columnas de Periódico */}
-      <section className="border-t border-[#0C0C0C] bg-[#0C0C0C] text-[#FAFAFA]">
-        {/* 3 Bloques Operativos */}
-        <div className="border-b border-[#2E2E2A]">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-3">
-            <article className="border-b border-[#2E2E2A] px-4 py-8 sm:px-6 md:border-r md:border-b-0 lg:px-8 lg:py-10">
-              <p className="dm-mono text-xs text-[#A3A39E]">01</p>
-              <h2 className="dm-display mt-3 text-xl font-bold text-[#FAFAFA]">
-                Contra reembolso al mensajero
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#A3A39E]">
-                Confirma tu pedido sin tarjeta previa y abona el importe exacto en efectivo al
-                recibirlo en tu domicilio. También disponible Bizum y tarjeta.
+      {/* 6. Banda Editorial Azul Mediterráneo */}
+      <section className="bg-[#1B3B5A] py-14 text-[#FAF8F4] sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <h2 className="dm-display max-w-2xl text-3xl font-medium text-[#FAF8F4] sm:text-4xl">
+              Compra con calma. Elige cómo y cuándo pagar.
+            </h2>
+          </Reveal>
+
+          <div className="mt-10 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <article className="py-7 md:py-8 md:pr-8">
+              <h3 className="dm-display text-xl font-medium text-[#FAF8F4]">
+                Pago al recibir en casa
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#FAF8F4]/80">
+                Paga en efectivo al mensajero al recibir tu paquete, o abona al instante con
+                Bizum o tarjeta sin comisiones.
               </p>
             </article>
 
-            <article className="border-b border-[#2E2E2A] px-4 py-8 sm:px-6 md:border-r md:border-b-0 lg:px-8 lg:py-10">
-              <p className="dm-mono text-xs text-[#A3A39E]">02</p>
-              <h2 className="dm-display mt-3 text-xl font-bold text-[#FAFAFA]">
-                Entrega peninsular 48–72 h
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#A3A39E]">
-                Salida directa desde almacén en España en 24 horas laborables, envío estándar
-                gratuito y código de seguimiento por SMS y correo.
+            <article className="py-7 md:px-8 md:py-8">
+              <h3 className="dm-display text-xl font-medium text-[#FAF8F4]">
+                Entrega gratuita en 48–72 h
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#FAF8F4]/80">
+                Envío gratuito en Península y Baleares desde nuestro almacén en España, con
+                seguimiento por SMS y correo.
               </p>
             </article>
 
-            <article className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-              <p className="dm-mono text-xs text-[#A3A39E]">03</p>
-              <h2 className="dm-display mt-3 text-xl font-bold text-[#FAFAFA]">
-                Cambios y devoluciones 30 días
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#A3A39E]">
-                Prueba tu pedido durante 30 días naturales. Si no encaja contigo, gestionamos la
-                recogida en España y el reembolso junto a 3 años de garantía legal.
+            <article className="py-7 md:py-8 md:pl-8">
+              <h3 className="dm-display text-xl font-medium text-[#FAF8F4]">
+                Devoluciones en 30 días y garantía 3 años
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#FAF8F4]/80">
+                Prueba tu compra en casa durante 30 días. Si no encaja contigo, gestionamos
+                la recogida y cobertura legal de 3 años.
               </p>
             </article>
           </div>
-        </div>
 
-        {/* Reseñas en 3 columnas de periódico */}
-        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-          <div className="flex flex-col justify-between gap-2 pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#A3A39E]">
-                Archivo de opiniones en España
-              </p>
-              <h2 className="dm-display mt-1 text-2xl font-bold text-[#FAFAFA] sm:text-3xl">
-                Valoraciones verificadas
-              </h2>
-            </div>
-            <p className="dm-mono text-xs text-[#A3A39E]">
-              4,8 / 5 de media · +3.100 entregas
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 border-y border-[#2E2E2A] md:grid-cols-3">
+          {/* 3 reseñas reales de clientes en España */}
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {HOME_REVIEWS.slice(0, 3).map((review, idx) => (
-              <article
-                key={review.id}
-                className={`flex flex-col justify-between py-6 ${
-                  idx < 2 ? 'border-b border-[#2E2E2A] md:border-r md:border-b-0' : ''
-                } ${idx === 0 ? 'md:pr-6' : idx === 1 ? 'md:px-6' : 'md:pl-6'}`}
-              >
-                <div>
-                  <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#A3A39E]">
-                    {review.city} · {review.paymentTag}
-                  </p>
-                  <p className="mt-3 text-base leading-relaxed text-[#FAFAFA]">
-                    «{review.comment}»
-                  </p>
-                </div>
-                <p className="dm-mono mt-5 text-xs text-[#A3A39E]">
-                  {review.author} — {review.product}
-                </p>
-              </article>
+              <Reveal key={review.id} delay={idx * 75} className="h-full">
+                <article className="flex h-full flex-col justify-between rounded-xl bg-[#FAF8F4] p-6 text-[#1C1917]">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div
+                        className="flex items-center gap-0.5 text-[#C2572A]"
+                        aria-label={`${review.rating} de 5 estrellas`}
+                      >
+                        {Array.from({ length: review.rating }).map((_, starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className="h-4 w-4 fill-[#C2572A] text-[#C2572A]"
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-xs font-medium text-[#57534E]">
+                        {review.paymentTag}
+                      </span>
+                    </div>
+
+                    <p className="dm-display mt-4 text-lg italic leading-relaxed text-[#1C1917]">
+                      «{review.comment}»
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-[#E5DDD2] pt-3.5 text-xs text-[#57534E]">
+                    <p className="font-semibold text-[#1C1917]">
+                      {review.author} · {review.city}
+                    </p>
+                    <p className="mt-0.5 truncate">{review.product}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. FAQs (details.dm-accordion) */}
+      {/* 7. Preguntas frecuentes (#faqs) */}
       <section
         id="faqs"
-        className="scroll-mt-20 border-t border-[#0C0C0C] bg-[#FAFAFA] py-12 lg:py-16"
+        aria-labelledby="faqs-heading"
+        className="scroll-mt-20 bg-[#FAF8F4] py-14 sm:py-20"
       >
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
-            <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-              Dudas frecuentes
-            </p>
-            <h2 className="dm-display mt-1 text-3xl font-bold text-[#0C0C0C] sm:text-4xl">
+            <h2
+              id="faqs-heading"
+              className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
+            >
               Preguntas frecuentes
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#52524E]">
-              Envíos, pagos contra reembolso, devoluciones en 30 días y garantía legal de 3 años.
+            <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
+              Resolvemos las dudas más habituales sobre envíos, pago contra reembolso y
+              devoluciones.
             </p>
             <a
               href={assetUrl('/atencion-al-cliente')}
@@ -604,22 +499,23 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearFilters 
                 e.preventDefault();
                 navigate('/atencion-al-cliente');
               }}
-              className="mt-5 inline-flex min-h-11 items-center border border-[#0C0C0C] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
             >
-              Atención al cliente ↗
+              <span>Atención al cliente</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="border-t border-[#0C0C0C] lg:col-span-8">
+          <div className="border-t border-[#E5DDD2] lg:col-span-8">
             {HOME_FAQS.map((faq) => (
               <details
                 key={faq.id}
-                className="dm-accordion border-b border-[#0C0C0C]"
+                className="dm-accordion border-b border-[#E5DDD2]"
               >
-                <summary className="flex min-h-14 items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-[#0C0C0C] sm:text-base">
+                <summary className="flex min-h-14 items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#1C1917] transition-colors hover:text-[#1B3B5A]">
                   <span>{faq.question}</span>
                 </summary>
-                <div className="pb-5 pr-8 text-sm leading-relaxed text-[#52524E]">
+                <div className="pb-5 pr-8 text-sm leading-relaxed text-[#57534E]">
                   {faq.answer}
                 </div>
               </details>

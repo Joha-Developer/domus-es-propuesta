@@ -30,41 +30,37 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
   };
 
   return (
-    <main className="bg-[#FAFAFA] text-[#0C0C0C]">
-      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-3xl border border-[#0C0C0C] bg-[#F2F2F0] px-6 py-10 text-left sm:px-12 sm:py-14">
-          <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-            Error 404 · Ruta no disponible
-          </p>
-
+    <main className="bg-[#FAF8F4] text-[#1C1917]">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-3xl rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4] px-6 py-10 text-left sm:px-12 sm:py-14">
           <p
             aria-hidden="true"
-            className="dm-display mt-4 select-none text-[64px] font-bold leading-none text-[#0C0C0C]"
+            className="dm-display select-none text-[4rem] font-medium leading-none text-[#1B3B5A]"
           >
             404
           </p>
 
-          <h1 className="dm-display mt-3 text-3xl font-bold text-[#0C0C0C] sm:text-4xl">
-            Esta página se ha movido o ya no está disponible.
+          <h1 className="dm-display mt-3 text-3xl font-medium text-[#1C1917] sm:text-4xl">
+            Esta página no está disponible.
           </h1>
 
-          <p className="dm-body mt-4 text-sm text-[#52524E] sm:text-base">
-            Puede que el enlace haya caducado o contenga una errata. Usa el buscador o vuelve al
-            catálogo principal para encontrar lo que necesitas.
+          <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-base">
+            Puede que el enlace haya cambiado. Busca lo que necesitas en el catálogo o vuelve a
+            la tienda.
           </p>
 
           <form
             onSubmit={handleSearchSubmit}
             role="search"
             aria-label="Buscar productos en el catálogo de Domus-ES"
-            className="mt-8 flex items-stretch border border-[#0C0C0C] bg-[#FAFAFA]"
+            className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-stretch"
           >
             <label htmlFor="not-found-search" className="sr-only">
               Buscar productos en Domus-ES
             </label>
-            <div className="relative flex flex-1 items-center">
+            <div className="relative flex flex-1 items-center rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] focus-within:border-[#1B3B5A]">
               <Search
-                className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#52524E]"
+                className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#57534E]"
                 aria-hidden="true"
               />
               <input
@@ -73,15 +69,15 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                 value={localQuery}
                 onChange={(e) => setLocalQuery(e.target.value)}
                 placeholder="Buscar productos"
-                className="min-h-12 w-full rounded-none bg-transparent pr-3 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none"
+                className="min-h-11 w-full rounded-lg bg-transparent pr-3.5 pl-10 text-sm text-[#1C1917] placeholder:text-[#57534E]/80 focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 border-l border-[#0C0C0C] bg-[#0C0C0C] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1B3B5A] px-5 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
             >
               <span>Buscar</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
           </form>
 
@@ -92,7 +88,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                 setSearchQuery('');
                 navigate('/');
               }}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-[#0C0C0C] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Volver a la tienda</span>
@@ -104,14 +100,14 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                 e.preventDefault();
                 navigate('/atencion-al-cliente');
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-6 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
             >
               Atención al cliente
             </a>
           </div>
 
-          <div className="mt-8 border-t border-[#0C0C0C] pt-6">
-            <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+          <div className="mt-8 border-t border-[#E5DDD2] pt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Accesos directos
             </p>
 
@@ -127,7 +123,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                     e.preventDefault();
                     navigate(item.route);
                   }}
-                  className="inline-flex min-h-11 items-center rounded-none border border-[#D4D4CE] bg-[#FAFAFA] px-4 text-xs font-semibold text-[#0C0C0C] transition-colors hover:border-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                  className="inline-flex min-h-11 items-center rounded-full border border-[#E5DDD2] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:bg-[#EBF1F6] hover:text-[#1B3B5A]"
                 >
                   {item.label}
                 </a>
@@ -141,10 +137,10 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
                     e.preventDefault();
                     navigate(item.route);
                   }}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E5DDD2] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:bg-[#EBF1F6] hover:text-[#1B3B5A]"
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               ))}
             </nav>

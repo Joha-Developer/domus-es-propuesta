@@ -66,13 +66,9 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
   ],
   headline: 'Brasa · Barbacoa portátil de carbón',
   subtitleSegments: [
-    { text: 'Diseñada ' },
-    { text: 'exclusivamente para uso al aire libre', bold: true },
-    { text: ' (terraza, jardín, balcón ventilado o camping). Brasa ' },
-    { text: 'separa la grasa del carbón ardiente', bold: true },
-    { text: ' y enciende con aire forzado: ' },
-    { text: 'lista en 4 minutos', bold: true },
-    { text: ' y apta para lavavajillas.' },
+    {
+      text: 'Para uso exclusivo al aire libre en terraza, jardín, balcón ventilado o camping. Separa la grasa del carbón ardiente, enciende con aire forzado en unos 4 minutos y su parrilla va al lavavajillas.',
+    },
   ],
   bullets: [
     {
@@ -121,7 +117,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'brasa-story-1',
       eyebrow: 'Tecnología antihumo',
       title: 'Menos humo, todo el sabor de la brasa',
-      body: 'Su depósito central cerrado evita que la grasa caiga sobre el carbón ardiente (hasta **95% menos humo**). Asa únicamente al aire libre en **terraza, jardín, balcón ventilado o camping** sin molestias.',
+      body: 'Su depósito central cerrado evita que la grasa caiga sobre el carbón ardiente (hasta 95% menos humo). Asa únicamente al aire libre en terraza, jardín, balcón ventilado o camping.',
       highlights: [
         'Hasta un 95% menos humo visible',
         'Sabor real a carbón vegetal',
@@ -134,7 +130,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'brasa-story-2',
       eyebrow: 'Encendido y seguridad',
       title: 'Brasas listas en 4 minutos y carcasa toque frío',
-      body: 'El ventilador regulable funciona con **4 pilas AA o USB** para avivar el carbón al instante, mientras su **doble pared térmica** mantiene el exterior templado.',
+      body: 'El ventilador regulable funciona con 4 pilas AA o cable USB para avivar el carbón en pocos minutos, mientras su doble pared térmica mantiene el exterior templado.',
       highlights: [
         'Alimentación con USB o 4 pilas AA',
         'Doble pared exterior toque frío',
@@ -147,7 +143,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
       id: 'brasa-story-3',
       eyebrow: 'Diseño portátil y limpieza',
       title: 'Compacta para llevar y fácil de limpiar',
-      body: 'Pesa **3,4 kg** e incluye bolsa de transporte para llevarla a cualquier escapada. Al terminar, su cubeta y parrilla de **acero inoxidable** se desmontan en segundos.',
+      body: 'Pesa 3,4 kg e incluye bolsa de transporte para llevarla a cualquier escapada. Al terminar, su cubeta y parrilla de acero inoxidable se desmontan sin herramientas.',
       highlights: [
         'Parrilla y cubeta inox aptas para lavavajillas',
         'Incluye elevador de parrilla y bolsa de transporte',
@@ -186,7 +182,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
         time: '0:35',
         title: 'Desmontaje y lavado rápido',
         subtitle:
-          'Al enfriar, retira la parrilla y el cuenco de acero inoxidable y lávalos sin esfuerzo.',
+          'Al enfriar, retira la parrilla y el cuenco de acero inoxidable para lavarlos en el lavavajillas.',
         caption: 'Paso 3 · Acero inoxidable desmontable apto para lavavajillas.',
         image: '/images/original/brasa/brasa-4.webp',
         progressPct: 100,
@@ -194,8 +190,8 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     ],
   },
   specsSection: {
-    eyebrow: 'Especificaciones reales',
-    heading: 'Ficha técnica de Barbacoa Brasa',
+    eyebrow: 'Ficha técnica',
+    heading: 'Especificaciones de la barbacoa Brasa',
     specs: [
       { label: 'Dimensiones totales', value: '31 cm diámetro × 9,5 cm alto compacto portátil' },
       { label: 'Uso recomendado', value: 'Únicamente al aire libre (terraza, jardín, balcón ventilado o camping)' },
@@ -206,7 +202,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
       { label: 'Ventilador integrado', value: '4 pilas AA o cable USB (compatible powerbank)' },
       { label: 'Combustible compatible', value: 'Carbón vegetal estándar (gel o pastilla)' },
     ],
-    boxTitle: 'Todo listo para estrenar en tu caja',
+    boxTitle: 'Contenido de la caja',
     boxSubtitle: 'Solo necesitas carbón vegetal convencional y 4 pilas AA o una powerbank USB.',
     boxItems: [
       'Parrilla superior de acero inoxidable + elevador metálico',
@@ -239,9 +235,9 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
         category: 'Terraza',
         rating: 5,
         date: 'Hace 1 semana',
-        title: 'Compramos el pack de 2 y lo amortizamos cada domingo',
+        title: 'Compramos el pack de 2 para la mesa familiar',
         comment:
-          'Pones una en cada punta de la mesa cuando viene familia y todo el mundo come recién hecho. Llegó en 48 h y lo pagamos al mensajero contra reembolso.',
+          'Pones una en cada punta de la mesa cuando viene familia y todo el mundo come recién hecho. Con el regulador mantienes la brasa uniforme durante toda la comida.',
         packBought: 'Pack 2 × Barbacoa Brasa',
       },
       {
@@ -296,13 +292,13 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
         id: 'b-faq-4',
         question: '¿Cómo se limpia después de cenar?',
         answer:
-          'Cuando se enfría (unos 20 minutos tras apagar el ventilador), la parrilla y el cuenco interior de acero inoxidable salen en segundos y van directos al lavavajillas.',
+          'Cuando se enfría (unos 20 minutos tras apagar el ventilador), la parrilla y el cuenco interior de acero inoxidable se desmontan sin herramientas y van directos al lavavajillas.',
       },
       {
         id: 'b-faq-5',
         question: '¿Puedo pagarla contra reembolso al recibirla?',
         answer:
-          'Sí. Pulsa «Pedir ahora contra reembolso», indica tu dirección en España en 20 segundos y paga al repartidor al recibir el paquete en 48–72 h laborables.',
+          'Sí. Selecciona el pago contra reembolso al confirmar tu pedido y abona el importe al mensajero al recibir el paquete en 48–72 h laborables.',
       },
       {
         id: 'b-faq-6',

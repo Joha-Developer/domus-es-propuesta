@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import {
   DEPARTMENTS,
   DepartmentMeta,
@@ -9,6 +9,7 @@ import {
 import { useRouter } from '../context/RouterContext';
 import { assetUrl } from '../utils/format';
 import { ProductCard } from '../components/ProductCard';
+import { Reveal } from '../components/Reveal';
 
 interface CategoryPageProps {
   category: DepartmentMeta;
@@ -23,15 +24,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
   );
 
   const productCount = categoryProducts.length;
-  const countLabel = `[${String(productCount).padStart(2, '0')} ${
-    productCount === 1 ? 'pieza disponible' : 'piezas disponibles'
-  }]`;
+  const countLabel = `${productCount} ${
+    productCount === 1 ? 'artículo disponible' : 'artículos disponibles'
+  }`;
 
   return (
-    <main className="bg-[#FAFAFA] text-[#0C0C0C]">
-      {/* Cabecera suiza y navegación de categorías */}
-      <section className="border-b border-[#0C0C0C] bg-[#FAFAFA] pt-8 pb-8 sm:pt-10 sm:pb-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <main className="bg-[#FAF8F4] text-[#1C1917]">
+      {/* Cabecera cálida y navegación por categorías */}
+      <section className="border-b border-[#E5DDD2] bg-[#F1ECE4] pt-8 pb-8 sm:pt-10 sm:pb-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
               href={assetUrl('/')}
@@ -39,40 +40,34 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E5DDD2] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Volver a Domus-ES</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Volver a la tienda</span>
             </a>
 
-            <span className="dm-mono inline-flex min-h-11 items-center border border-[#D4D4CE] bg-[#F2F2F0] px-3.5 text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+            <span className="inline-flex min-h-9 items-center rounded-full border border-[#E5DDD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#57534E]">
               {category.group}
             </span>
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-5 border-t border-[#0C0C0C] pt-6 lg:flex-row lg:items-end">
+          <div className="mt-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-                Categoría Domus-ES · Stock en España
-              </p>
-              <h1 className="dm-display mt-2 text-4xl font-bold text-[#0C0C0C] sm:text-5xl">
+              <h1 className="dm-display text-4xl font-medium text-[#1C1917] sm:text-5xl">
                 {category.label}
               </h1>
-              <p className="dm-body mt-3 text-base text-[#52524E] sm:text-lg">
-                {category.tagline}. Envío estándar gratuito en 48–72 h laborables y pago flexible
-                contra reembolso, con Bizum o tarjeta.
+              <p className="dm-body mt-3 text-base text-[#57534E] sm:text-lg">
+                {category.tagline}.
               </p>
             </div>
 
-            <div className="dm-mono inline-flex min-h-11 shrink-0 items-center self-start border border-[#0C0C0C] bg-[#F2F2F0] px-4 text-xs font-semibold text-[#0C0C0C] lg:self-auto">
-              {countLabel}
-            </div>
+            <p className="text-sm font-medium text-[#57534E]">{countLabel}</p>
           </div>
 
-          {/* Navegación rápida por las 10 categorías */}
+          {/* Pills suaves para cambiar entre las 10 categorías */}
           <nav
             aria-label="Cambiar de categoría"
-            className="no-scrollbar mt-8 flex items-center gap-1.5 overflow-x-auto pb-1"
+            className="no-scrollbar mt-7 flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
           >
             {DEPARTMENTS.map((dept) => {
               const isCurrent = dept.id === category.id;
@@ -86,10 +81,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
                     navigate(deptRoute);
                   }}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-none border px-3.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
                     isCurrent
-                      ? 'border-[#0C0C0C] bg-[#0C0C0C] text-[#FAFAFA]'
-                      : 'border-[#D4D4CE] bg-[#FAFAFA] text-[#0C0C0C] hover:border-[#0C0C0C]'
+                      ? 'bg-[#1B3B5A] text-[#FAF8F4]'
+                      : 'border border-[#E5DDD2] bg-[#FFFFFF] text-[#1C1917] hover:border-[#CFC4B4] hover:bg-[#FAF8F4]'
                   }`}
                 >
                   {dept.label}
@@ -101,58 +96,32 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
       </section>
 
       {/* Grid de productos */}
-      <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {categoryProducts.length === 0 ? (
-          <div className="border border-[#0C0C0C] bg-[#F2F2F0] px-6 py-14 text-center">
-            <h2 className="dm-display text-xl font-bold text-[#0C0C0C]">
-              Selección en preparación — consulta el resto de artículos disponibles
+          <div className="rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4] px-6 py-14 text-center">
+            <h2 className="dm-display text-2xl font-medium text-[#1C1917]">
+              Selección en preparación
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#52524E]">
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#57534E]">
               Estamos preparando esta selección con envío directo desde España.
             </p>
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-none bg-[#0C0C0C] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
             >
               Ir al catálogo completo
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 border-t border-l border-[#D4D4CE] lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
             {categoryProducts.map((product, idx) => (
-              <ProductCard key={product.id} product={product} eager={idx < 4} />
+              <Reveal key={product.id} delay={(idx % 4) * 60} className="h-full">
+                <ProductCard product={product} eager={idx < 4} />
+              </Reveal>
             ))}
           </div>
         )}
-      </section>
-
-      {/* Franja inferior de garantías */}
-      <section className="border-t border-[#0C0C0C] bg-[#F2F2F0] py-10 lg:py-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border border-[#0C0C0C] bg-[#FAFAFA] p-6 sm:p-8 lg:flex-row lg:items-center">
-            <div className="space-y-3">
-              <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
-                Garantía operativa Domus-ES
-              </p>
-              <h2 className="dm-display text-2xl font-bold text-[#0C0C0C] sm:text-3xl">
-                Envío gratis en 48–72 h y pago al recibir
-              </h2>
-              <p className="dm-mono text-xs text-[#52524E]">
-                Contra reembolso · Bizum / Tarjeta SSL · 30 días de prueba · Garantía legal 3 años
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-none bg-[#0C0C0C] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
-            >
-              <span>Ver catálogo completo</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
       </section>
     </main>
   );

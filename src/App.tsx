@@ -20,7 +20,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#0C0C0C]">
+    <div className="flex min-h-dvh flex-col bg-[#FAF8F4] text-[#1C1917] antialiased">
       <Header
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
