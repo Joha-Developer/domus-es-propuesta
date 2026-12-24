@@ -88,12 +88,12 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
       text: 'batería recargable de alta capacidad con panel solar monocristalino.',
     },
   ],
-  packsSectionTitle: 'Elige tu oferta',
+  packsSectionTitle: 'Cantidad',
   packs: [
     {
       id: 'ml-pack-1',
       cartProductId: 'mandaled-single',
-      title: '1 Unidad',
+      title: '1 unidad',
       price: 29.99,
       compareAt: 39.99,
       savingsText: '-25% · Ahorra 10,00 €',
@@ -102,7 +102,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ml-pack-2',
       cartProductId: 'mandaled-pack-2',
-      title: '2 Unidades',
+      title: '2 unidades',
       price: 36.99,
       compareAt: 56.99,
       savingsText: '-35% · Ahorra 20,00 €',
@@ -111,7 +111,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ml-pack-4',
       cartProductId: 'mandaled-pack-4',
-      title: '4 Unidades',
+      title: '4 unidades',
       price: 44.99,
       compareAt: 74.99,
       savingsText: '-40% · Ahorra 30,00 €',
@@ -120,7 +120,7 @@ export const MANDALED_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ml-pack-8',
       cartProductId: 'mandaled-pack-8',
-      title: '8 Unidades',
+      title: '8 unidades',
       price: 59.99,
       compareAt: 99.99,
       savingsText: '-40% · Ahorra 40,00 €',
@@ -413,12 +413,12 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
       ],
     },
   ],
-  packsSectionTitle: 'Elige tu pack',
+  packsSectionTitle: 'Cantidad',
   packs: [
     {
       id: 'joy-pack-1',
       cartProductId: 'joy-single',
-      title: '1 Unidad',
+      title: '1 unidad',
       price: 29.99,
       compareAt: 39.99,
       savingsText: '-25% · Ahorra 10,00 €',
@@ -427,7 +427,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'joy-pack-2',
       cartProductId: 'joy-pack-2',
-      title: '2 Unidades',
+      title: '2 unidades',
       price: 39.99,
       compareAt: 59.99,
       savingsText: '-33% · Ahorra 20,00 €',
@@ -436,7 +436,7 @@ export const JOY_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'joy-pack-3',
       cartProductId: 'joy-pack-3',
-      title: '3 Unidades',
+      title: '3 unidades',
       price: 49.99,
       compareAt: 79.99,
       savingsText: '-38% · Ahorra 30,00 €',
@@ -720,7 +720,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'fe-pack-1',
       cartProductId: 'feura-single',
-      title: '1 × Sartén Feura',
+      title: '1 unidad',
       price: 39.99,
       compareAt: 49.99,
       savingsText: '-20% · Ahorra 10,00 €',
@@ -729,7 +729,7 @@ export const FEURA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'fe-pack-2',
       cartProductId: 'feura-pack-2',
-      title: '2 × Sartén Feura + 2 Paños BrilloMax',
+      title: '2 unidades + 2 paños BrilloMax',
       price: 59.99,
       compareAt: 99.99,
       savingsText: '-40% · Ahorra 40,00 €',
@@ -1020,7 +1020,7 @@ export const COVERSOFT_LANDING_CONFIG: ProductLandingConfig = {
       ],
     },
   ],
-  packsSectionTitle: 'Elige tu medida',
+  packsSectionTitle: 'Medida',
   packs: [
     {
       id: 'cs-1-plaza',
@@ -1336,7 +1336,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bb-pack-1',
       cartProductId: 'blackberry-single',
-      title: '1 × Sobre Semillas BlackBerry',
+      title: '1 unidad',
       price: 24.99,
       compareAt: 34.99,
       savingsText: '-29% · Ahorra 10,00 €',
@@ -1345,7 +1345,7 @@ export const BLACKBERRY_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bb-pack-2',
       cartProductId: 'blackberry-pack-2',
-      title: 'Pack 2 × Sobres BlackBerry',
+      title: '2 unidades',
       price: 34.99,
       compareAt: 69.98,
       savingsText: '-50% · Ahorra 34,99 €',
@@ -1629,7 +1629,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ba-pack-1',
       cartProductId: 'bikeaura-single',
-      title: '1 × Luz BikeAura',
+      title: '1 unidad',
       price: 39.99,
       compareAt: 59.99,
       savingsText: '-33% · Ahorra 20,00 €',
@@ -1638,7 +1638,7 @@ export const BIKEAURA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ba-pack-2',
       cartProductId: 'bikeaura-pack-2',
-      title: 'Pack 2 × Luces BikeAura',
+      title: '2 unidades',
       price: 59.99,
       compareAt: 119.98,
       savingsText: '-50% · Ahorra 59,99 €',
@@ -1922,7 +1922,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ch-pack-1',
       cartProductId: 'carheat-single',
-      title: '1 × Calentador CarHeat',
+      title: '1 unidad',
       price: 34.99,
       compareAt: 54.99,
       savingsText: '-36% · Ahorra 20,00 €',
@@ -1931,7 +1931,7 @@ export const CARHEAT_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ch-pack-2',
       cartProductId: 'carheat-pack-2',
-      title: 'Pack 2 × Calentadores CarHeat',
+      title: '2 unidades',
       price: 54.99,
       compareAt: 109.98,
       savingsText: '-50% · Ahorra 54,99 €',
@@ -2215,7 +2215,7 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'co-pack-1',
       cartProductId: 'core-single',
-      title: '1 × Cojín Core™',
+      title: '1 unidad',
       price: 39.99,
       compareAt: 59.99,
       savingsText: '-33% · Ahorra 20,00 €',
@@ -2224,7 +2224,7 @@ export const CORE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'co-pack-2',
       cartProductId: 'core-pack-2',
-      title: 'Pack 2 × Cojines Core™',
+      title: '2 unidades',
       price: 54.99,
       compareAt: 119.98,
       savingsText: '-54% · Ahorra 64,99 €',
@@ -3109,7 +3109,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bs-pack-1',
       cartProductId: 'barkstop-single',
-      title: '1 × Dispositivo BarkStop',
+      title: '1 unidad',
       price: 34.99,
       compareAt: 54.99,
       savingsText: '-36% · Ahorra 20,00 €',
@@ -3118,7 +3118,7 @@ export const BARKSTOP_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bs-pack-2',
       cartProductId: 'barkstop-pack-2',
-      title: 'Pack 2 × Dispositivos BarkStop',
+      title: '2 unidades',
       price: 44.99,
       compareAt: 109.98,
       savingsText: '-59% · Ahorra 64,99 €',
@@ -3398,12 +3398,12 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
       text: 'pintura acrílica base agua no tóxica apta para peques y artistas.',
     },
   ],
-  packsSectionTitle: 'Elige tu estuche',
+  packsSectionTitle: 'Estuche',
   packs: [
     {
       id: 'ab-pack-12',
       cartProductId: 'artbundle-12',
-      title: 'Pack 12 Rotuladores',
+      title: '12 rotuladores',
       price: 32.99,
       compareAt: 42.99,
       savingsText: '-23% · Ahorra 10,00 €',
@@ -3412,7 +3412,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ab-pack-36',
       cartProductId: 'artbundle-36',
-      title: 'Pack 36 Rotuladores',
+      title: '36 rotuladores',
       price: 39.99,
       compareAt: 54.99,
       savingsText: '-27% · Ahorra 15,00 €',
@@ -3421,7 +3421,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ab-pack-48',
       cartProductId: 'artbundle-48',
-      title: 'Pack 48 Rotuladores',
+      title: '48 rotuladores',
       price: 44.99,
       compareAt: 64.99,
       savingsText: '-31% · Ahorra 20,00 €',
@@ -3430,7 +3430,7 @@ export const ARTBUNDLE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ab-pack-72',
       cartProductId: 'artbundle-72',
-      title: 'Pack 72 Rotuladores',
+      title: '72 rotuladores',
       price: 49.99,
       compareAt: 79.99,
       savingsText: '-38% · Ahorra 30,00 €',
@@ -3714,7 +3714,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'cp-pack-1',
       cartProductId: 'cutterpro-single',
-      title: '1 × Cortador CutterPro',
+      title: '1 unidad',
       price: 34.99,
       compareAt: 54.99,
       savingsText: '-36% · Ahorra 20,00 €',
@@ -3723,7 +3723,7 @@ export const CUTTERPRO_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'cp-pack-2',
       cartProductId: 'cutterpro-pack-2',
-      title: 'Pack 2 × Cortadores CutterPro',
+      title: '2 unidades',
       price: 44.99,
       compareAt: 109.98,
       savingsText: '-59% · Ahorra 64,99 €',
@@ -4007,7 +4007,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bo-pack-1',
       cartProductId: 'buzzoff-single',
-      title: '1 × Repelente BuzzOff™',
+      title: '1 unidad',
       price: 27.99,
       compareAt: 39.99,
       savingsText: '-30% · Ahorra 12,00 €',
@@ -4016,7 +4016,7 @@ export const BUZZOFF_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bo-pack-2',
       cartProductId: 'buzzoff-pack-2',
-      title: 'Pack 2 × Repelentes BuzzOff™',
+      title: '2 unidades',
       price: 34.99,
       compareAt: 79.98,
       savingsText: '-56% · Ahorra 44,99 €',
@@ -4300,7 +4300,7 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'es-pack-1',
       cartProductId: 'easysmile-single',
-      title: '1 × Set EasySmile',
+      title: '1 unidad',
       price: 29.99,
       compareAt: 49.99,
       savingsText: '-40% · Ahorra 20,00 €',
@@ -4309,7 +4309,7 @@ export const EASYSMILE_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'es-pack-2',
       cartProductId: 'easysmile-pack-2',
-      title: 'Pack 2 × Sets EasySmile',
+      title: '2 unidades',
       price: 39.99,
       compareAt: 99.98,
       savingsText: '-60% · Ahorra 59,99 €',
@@ -4593,7 +4593,7 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ep-pack-1',
       cartProductId: 'eyeprint-single',
-      title: '1 × Eyeliner EyePrint™',
+      title: '1 unidad',
       price: 29.99,
       compareAt: 39.99,
       savingsText: '-25% · Ahorra 10,00 €',
@@ -4602,7 +4602,7 @@ export const EYEPRINT_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'ep-pack-2',
       cartProductId: 'eyeprint-pack-2',
-      title: 'Pack 2 × Eyeliners EyePrint™',
+      title: '2 unidades',
       price: 36.99,
       compareAt: 79.98,
       savingsText: '-54% · Ahorra 42,99 €',

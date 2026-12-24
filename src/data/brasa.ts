@@ -96,7 +96,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'pack-1',
       cartProductId: 'brasa-single',
-      title: '1 × Barbacoa Brasa',
+      title: '1 unidad',
       price: 39.99,
       compareAt: 59.99,
       savingsText: '-33% · Ahorra 20,00 €',
@@ -105,7 +105,7 @@ export const BRASA_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'pack-2',
       cartProductId: 'brasa-pack-2',
-      title: 'Pack 2 × Barbacoa Brasa',
+      title: '2 unidades',
       price: 64.99,
       compareAt: 119.98,
       savingsText: '-46% · Ahorra 54,99 €',

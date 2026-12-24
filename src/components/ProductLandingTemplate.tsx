@@ -139,8 +139,8 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
     );
     if (hasPacks && selectedPack) {
       return parts.length > 0
-        ? `${parts.join(' · ')} · ${selectedPack.title}`
-        : selectedPack.title;
+        ? `${config.productLabel} · ${parts.join(' · ')} · ${selectedPack.title}`
+        : `${config.productLabel} · ${selectedPack.title}`;
     }
     return parts.length > 0
       ? `${parts.join(' · ')} · ${config.productLabel}`
@@ -471,7 +471,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               {hasPacks && (
                 <div className="mt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-                    {config.packsSectionTitle ?? 'Formato'}
+                    {config.packsSectionTitle ?? 'Cantidad'}
                   </p>
                   <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {packs.map((pack) => {

@@ -96,7 +96,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bn-pack-1',
       cartProductId: 'babynap-single',
-      title: '1 × Cojín BabyNap',
+      title: '1 unidad',
       price: 36.99,
       compareAt: 56.99,
       savingsText: '-35% · Ahorra 20,00 €',
@@ -105,7 +105,7 @@ export const BABYNAP_LANDING_CONFIG: ProductLandingConfig = {
     {
       id: 'bn-pack-2',
       cartProductId: 'babynap-pack-2',
-      title: 'Pack 2 × Cojín BabyNap',
+      title: '2 unidades',
       price: 49.99,
       compareAt: 113.98,
       savingsText: '-56% · Ahorra 63,99 €',
