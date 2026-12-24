@@ -1,5 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/syne';
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/jetbrains-mono';
 import 'lenis/dist/lenis.css';
 import App from './App';
 import './index.css';

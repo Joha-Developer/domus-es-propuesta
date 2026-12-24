@@ -1,79 +1,157 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-
-  --color-canvas: #FFFFFF;
-  --color-subtle: #F6F6F7;
-  --color-surface: #FFFFFF;
-  --color-dark: #0E0E10;
-  --color-dark-elevated: #18181B;
-  --color-text-primary: #0E0E10;
-  --color-text-secondary: #52525B;
-  --color-text-muted: #71717A;
-  --color-on-dark: #FFFFFF;
-  --color-trust: #15803D;
-  --color-trust-soft: #ECFDF5;
-  --color-rating: #D97706;
-  --color-border-subtle: #E4E4E7;
-  --color-border-strong: #D4D4D8;
+  --font-display: 'Syne Variable', sans-serif;
+  --font-sans: 'Archivo Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 :root {
   color-scheme: light;
+
+  /* Catálogo Suizo & Galería Monolítica — Tokens */
+  --dm-bg: #FAFAFA;
+  --dm-surface: #F2F2F0;
+  --dm-border: #D4D4CE;
+  --dm-border-strong: #0C0C0C;
+  --dm-ink: #0C0C0C;
+  --dm-ink-muted: #52524E;
+  --dm-ink-on-dark: #FAFAFA;
+  --dm-muted-on-dark: #A3A39E;
+  --dm-accent-discount: #9E2A2B;
+
+  --font-display: 'Syne Variable', sans-serif;
+  --font-sans: 'Archivo Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 html,
 body {
-  background-color: #FFFFFF;
-  color: #0E0E10;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--dm-bg);
+  color: var(--dm-ink);
+  font-family: var(--font-sans);
   overflow-x: clip;
 }
 
-.font-editorial {
-  font-family: "Instrument Serif", Georgia, serif;
+::selection {
+  background-color: #0C0C0C;
+  color: #FAFAFA;
 }
 
-.tabular-nums {
+:focus-visible {
+  outline: 2px solid #0C0C0C;
+  outline-offset: 2px;
+}
+
+/* Tipografía y ritmo editorial */
+.dm-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.dm-mono {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Native <dialog> modal scroll containment & backdrop */
+.dm-body {
+  max-inline-size: 66ch;
+  line-height: 1.58;
+}
+
+/* Tarjeta Suiza con container queries y swap de 2.ª foto en :hover */
+.dm-card {
+  container-type: inline-size;
+}
+
+.dm-card .dm-card-secondary,
+.dm-card [data-dm-secondary],
+.dm-card .dm-card-media > img:nth-of-type(2) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1) 0ms;
+}
+
+.dm-card:hover .dm-card-secondary,
+.dm-card:hover [data-dm-secondary],
+.dm-card:hover .dm-card-media > img:nth-of-type(2) {
+  opacity: 1;
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+
+/* Native <dialog> top-layer scroll containment & backdrop */
 dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog::backdrop {
-  background: rgba(14, 14, 16, 0.52);
-  backdrop-filter: blur(6px);
+  background: rgba(12, 12, 12, 0.56);
+  backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Native <details> accessible accordion animation */
-details.faq-item > summary {
+/* Native <details> accordion — Catálogo Suizo (.dm-accordion) */
+details.dm-accordion > summary {
   list-style: none;
+  cursor: pointer;
 }
 
-details.faq-item > summary::-webkit-details-marker {
+details.dm-accordion > summary::-webkit-details-marker {
   display: none;
 }
 
-details.faq-item::details-content {
+details.dm-accordion > summary:not(:has(.dm-accordion-icon))::after {
+  content: "+";
+  content: "+" / "";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+details.dm-accordion[open] > summary:not(:has(.dm-accordion-icon))::after {
+  transform: rotate(45deg);
+}
+
+details.dm-accordion > summary .dm-accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+details.dm-accordion[open] > summary .dm-accordion-icon {
+  transform: rotate(45deg);
+}
+
+details.dm-accordion::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
   contain: layout;
 }
 
-details.faq-item:not([open])::details-content {
+details.dm-accordion:not([open])::details-content {
   block-size: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  details.faq-item::details-content {
-    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+  details.dm-accordion::details-content {
+    transition:
+      block-size 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      display 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     transition-behavior: allow-discrete;
   }
 }
@@ -87,64 +165,12 @@ details.faq-item:not([open])::details-content {
   scrollbar-width: none;
 }
 
-/* Smooth GPU-accelerated media cross-reveal for gallery & demo steps */
-@keyframes mediaFadeIn {
-  from {
-    opacity: 0.45;
-    transform: scale(1.015);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-media-in {
-  animation: mediaFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-media-in {
-    animation: none;
-  }
-}
-
-/* Continuous horizontal marquee for black benefits bar */
-@keyframes marqueeScroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marqueeScroll 38s linear infinite;
-  }
-}
-
-.marquee-viewport:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 1.75rem;
-    padding-inline: 1rem;
-  }
-
-  .marquee-duplicate {
-    display: none;
+  .dm-card .dm-card-secondary,
+  .dm-card [data-dm-secondary],
+  .dm-card .dm-card-media > img:nth-of-type(2),
+  details.dm-accordion > summary::after,
+  details.dm-accordion > summary .dm-accordion-icon {
+    transition: none;
   }
 }

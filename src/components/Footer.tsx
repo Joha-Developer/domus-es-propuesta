@@ -1,7 +1,7 @@
 import React from 'react';
-import { Mail, MapPin, ShieldCheck, Truck } from 'lucide-react';
 import { DEPARTMENTS, getDepartmentRoute } from '../data/catalog';
 import { RoutePath, useRouter } from '../context/RouterContext';
+import { assetUrl } from '../utils/format';
 
 const CUSTOMER_HELP_LINKS: { label: string; route: RoutePath }[] = [
   { label: 'Atención al cliente', route: '/atencion-al-cliente' },
@@ -21,129 +21,133 @@ const LEGAL_LINKS: { label: string; route: RoutePath }[] = [
 export const Footer: React.FC = () => {
   const { navigate } = useRouter();
 
+  const handleLinkClick = (e: React.MouseEvent, route: RoutePath, anchor?: string) => {
+    e.preventDefault();
+    navigate(route, anchor ? { anchor } : undefined);
+  };
+
   return (
-    <footer className="border-t border-[#27272A] bg-[#0E0E10] pt-14 pb-10 text-[#FFFFFF]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1: Brand + Payment Badges */}
+    <footer className="border-t border-[#0C0C0C] bg-[#0C0C0C] pt-14 pb-10 text-[#FAFAFA]">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 border-b border-[#2E2E2A] pb-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Columna 1: DOMUS + Contacto */}
           <div>
-            <p className="text-xl font-extrabold tracking-tight text-[#FFFFFF]">
-              DOMUS<span className="font-semibold text-[#A1A1AA]">-ES</span>
+            <p className="dm-display text-xl font-bold uppercase tracking-[0.06em] text-[#FAFAFA]">
+              DOMUS
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-              Catálogo práctico para hogar, salud, tecnología y uso diario en España. Envíos directos desde almacén nacional en 48–72 horas.
+            <p className="mt-3 text-sm leading-relaxed text-[#A3A39E]">
+              Objetos útiles para el hogar, salud y uso diario en España. Envíos directos desde
+              almacén nacional en 48–72 horas.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+
+            <div className="mt-5 flex flex-wrap gap-1.5">
               {['Contra reembolso', 'Bizum', 'Visa', 'Mastercard'].map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center rounded-md border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-[11px] font-semibold text-[#FFFFFF]"
+                  className="dm-mono inline-flex items-center border border-[#2E2E2A] px-2.5 py-1 text-[11px] text-[#FAFAFA]"
                 >
                   {badge}
                 </span>
               ))}
             </div>
-            <div className="mt-5 space-y-2 text-xs text-[#A1A1AA]">
-              <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
-                <a href="mailto:soporte@domus-es.com" className="transition-colors hover:text-[#FFFFFF]">
+
+            <div className="dm-mono mt-5 space-y-1.5 text-xs text-[#A3A39E]">
+              <p>
+                <a
+                  href="mailto:soporte@domus-es.com"
+                  className="text-[#FAFAFA] underline underline-offset-4 hover:text-[#A3A39E]"
+                >
                   soporte@domus-es.com
                 </a>
               </p>
-              <p className="flex items-center gap-2">
-                <Truck className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
-                <span>Envío gratuito 48–72 h laborables</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
-                <span>30 días de prueba · Garantía legal 3 años</span>
-              </p>
+              <p>Envío gratuito 48–72 h laborables</p>
+              <p>30 días de prueba · Garantía legal 3 años</p>
             </div>
           </div>
 
-          {/* Column 2: 10 Categorías originales */}
+          {/* Columna 2: Las 10 categorías en grid-cols-2 */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
-              Categorías
+            <h2 className="dm-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FAFAFA]">
+              Categorías [10]
             </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#A1A1AA]">
-              {DEPARTMENTS.map((dept) => (
-                <li key={dept.id}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(getDepartmentRoute(dept.id))}
-                    className="text-left transition-colors hover:text-[#FFFFFF]"
-                  >
-                    {dept.label}
-                  </button>
-                </li>
-              ))}
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#A3A39E]">
+              {DEPARTMENTS.map((dept) => {
+                const deptRoute = getDepartmentRoute(dept.id);
+                return (
+                  <li key={dept.id}>
+                    <a
+                      href={assetUrl(deptRoute)}
+                      onClick={(e) => handleLinkClick(e, deptRoute)}
+                      className="inline-flex min-h-9 items-center text-left transition-colors hover:text-[#FAFAFA]"
+                    >
+                      {dept.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          {/* Column 3: Ayuda al Cliente */}
+          {/* Columna 3: Ayuda al cliente */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <h2 className="dm-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FAFAFA]">
               Ayuda al cliente
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
+            <ul className="mt-4 space-y-2 text-sm text-[#A3A39E]">
               {CUSTOMER_HELP_LINKS.map((link) => (
                 <li key={link.route}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(link.route)}
-                    className="text-left transition-colors hover:text-[#FFFFFF]"
+                  <a
+                    href={assetUrl(link.route)}
+                    onClick={(e) => handleLinkClick(e, link.route)}
+                    className="inline-flex min-h-9 items-center text-left transition-colors hover:text-[#FAFAFA]"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
-              <li className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate('/', { anchor: 'faqs' })}
-                  className="text-left underline decoration-[#52525B] underline-offset-4 transition-colors hover:text-[#FFFFFF]"
+              <li>
+                <a
+                  href="#faqs"
+                  onClick={(e) => handleLinkClick(e, '/', 'faqs')}
+                  className="inline-flex min-h-9 items-center text-left underline decoration-[#52524E] underline-offset-4 transition-colors hover:text-[#FAFAFA]"
                 >
                   Preguntas frecuentes (FAQs)
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Información Legal */}
+          {/* Columna 4: 5 páginas legales + datos demo */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <h2 className="dm-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FAFAFA]">
               Información legal
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
+            <ul className="mt-4 space-y-2 text-sm text-[#A3A39E]">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.route}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(link.route)}
-                    className="text-left transition-colors hover:text-[#FFFFFF]"
+                  <a
+                    href={assetUrl(link.route)}
+                    onClick={(e) => handleLinkClick(e, link.route)}
+                    className="inline-flex min-h-9 items-center text-left transition-colors hover:text-[#FAFAFA]"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 rounded-xl border border-[#27272A] bg-[#18181B] p-3.5 text-xs leading-relaxed text-[#A1A1AA]">
-              <p className="font-semibold text-[#FFFFFF]">
+            <div className="mt-5 border border-[#2E2E2A] p-3.5 text-xs leading-relaxed text-[#A3A39E]">
+              <p className="font-semibold text-[#FAFAFA]">
                 Domus-ES Comercio Digital S.L. (Datos Demo)
               </p>
-              <p className="mt-0.5">[Razón Social / NIF Demo]</p>
-              <p className="mt-1 flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" aria-hidden="true" />
-                <span>Madrid, España</span>
-              </p>
+              <p className="dm-mono mt-0.5">[Razón Social / NIF Demo]</p>
+              <p className="mt-1">Madrid, España</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#27272A] pt-6 text-xs text-[#71717A] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Domus-ES · Propuesta conceptual interactiva.</p>
+        <div className="dm-mono mt-8 flex flex-col items-start justify-between gap-3 text-xs text-[#A3A39E] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} DOMUS-ES · Catálogo Suizo.</p>
           <p>Precios en EUR con IVA incluido · Envíos peninsulares y Baleares.</p>
         </div>
       </div>

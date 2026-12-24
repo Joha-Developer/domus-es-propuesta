@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
-  CheckCircle2,
+  Check,
   CreditCard,
   Minus,
   Plus,
-  ShieldCheck,
   ShoppingBag,
   Smartphone,
   Trash2,
@@ -82,19 +81,19 @@ const PAYMENT_OPTIONS: {
   {
     id: 'Contra reembolso',
     label: 'Contra reembolso',
-    helper: 'Pagas en efectivo al mensajero al recibir tu pedido',
+    helper: 'Pagas en efectivo al mensajero al recibir tu pedido.',
     icon: Truck,
   },
   {
     id: 'Bizum',
     label: 'Bizum',
-    helper: 'Confirmación instantánea desde tu móvil sin comisiones',
+    helper: 'Confirmación instantánea desde tu móvil sin comisiones.',
     icon: Smartphone,
   },
   {
     id: 'Tarjeta',
     label: 'Tarjeta',
-    helper: 'Visa / Mastercard · Pago cifrado SSL 100% seguro',
+    helper: 'Visa / Mastercard · Pago cifrado SSL sin comisiones.',
     icon: CreditCard,
   },
 ];
@@ -151,67 +150,74 @@ export const CartDrawer: React.FC = () => {
       data-lenis-prevent
       aria-labelledby="cart-drawer-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="my-0 mr-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] overflow-hidden border-l border-[#E4E4E7] bg-white p-0 text-[#0E0E10] shadow-2xl sm:max-w-[440px]"
+      className="my-0 mr-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] overflow-hidden rounded-none border-l border-[#0C0C0C] bg-[#FAFAFA] p-0 text-[#0C0C0C] sm:max-w-[440px]"
     >
-      <div className="flex h-full max-h-[100dvh] min-h-0 w-full min-w-0 flex-col bg-white">
+      <div className="flex h-full max-h-[100dvh] min-h-0 w-full min-w-0 flex-col bg-[#FAFAFA]">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FFFFFF] px-4 py-3 sm:px-5 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#0C0C0C] bg-[#FAFAFA] px-4 py-3 sm:px-5 sm:py-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 shrink-0 text-[#0E0E10]" aria-hidden="true" />
-            <h2 id="cart-drawer-title" className="truncate text-base font-bold text-[#0E0E10]">
-              Tu carrito <span className="tabular-nums text-[#71717A]">({totalItems})</span>
+            <ShoppingBag className="h-4 w-4 shrink-0 text-[#0C0C0C]" aria-hidden="true" />
+            <h2
+              id="cart-drawer-title"
+              className="dm-display truncate text-base font-bold uppercase tracking-[0.04em] text-[#0C0C0C]"
+            >
+              Tu cesta <span className="dm-mono text-sm font-normal text-[#52524E]">[{totalItems}]</span>
             </h2>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Cerrar carrito"
+            aria-label="Cerrar cesta"
             autoFocus
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#52525B] transition-colors hover:bg-[#F6F6F7] hover:text-[#0E0E10]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-transparent text-[#0C0C0C] transition-colors hover:border-[#0C0C0C] hover:bg-[#F2F2F0]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Body */}
+        {/* Body con scroll nativo aislado */}
         <div
           data-lenis-prevent
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y bg-[#F6F6F7] px-3.5 py-3.5 sm:px-5 sm:py-5"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y bg-[#F2F2F0] px-4 py-4 sm:px-5 sm:py-5"
         >
           {confirmedOrder ? (
-            <div className="rounded-2xl border border-[#15803D]/25 bg-[#ECFDF5] p-5 text-center sm:p-6">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#15803D] text-[#FFFFFF]">
-                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            <div className="rounded-none border border-[#0C0C0C] bg-[#FAFAFA] p-5 text-left sm:p-6">
+              <div className="inline-flex h-10 w-10 items-center justify-center bg-[#0C0C0C] text-[#FAFAFA]">
+                <Check className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[#15803D]">
-                Solicitud de pedido registrada
+              <p className="dm-mono mt-4 text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+                Pedido registrado
               </p>
-              <p className="tabular-nums mt-1 text-2xl font-extrabold text-[#0E0E10]">
+              <p className="dm-mono mt-1 text-2xl font-bold text-[#0C0C0C]">
                 {confirmedOrder.orderNumber}
               </p>
-              <p className="mt-2 text-sm text-[#52525B]">
-                Hemos confirmado tus{' '}
-                <span className="font-semibold text-[#0E0E10]">
+              <p className="mt-3 text-sm leading-relaxed text-[#52524E]">
+                Confirmados{' '}
+                <strong className="font-semibold text-[#0C0C0C]">
                   {confirmedOrder.itemCount}{' '}
                   {confirmedOrder.itemCount === 1 ? 'artículo' : 'artículos'}
-                </span>{' '}
+                </strong>{' '}
                 por{' '}
-                <span className="tabular-nums font-semibold text-[#0E0E10]">
+                <strong className="dm-mono font-semibold text-[#0C0C0C]">
                   {formatEUR(confirmedOrder.total)}
-                </span>{' '}
-                mediante <span className="font-semibold text-[#0E0E10]">{confirmedOrder.method}</span>.
+                </strong>{' '}
+                mediante{' '}
+                <strong className="font-semibold text-[#0C0C0C]">
+                  {confirmedOrder.method}
+                </strong>
+                .
               </p>
-              <div className="mt-4 rounded-xl bg-[#FFFFFF] p-3.5 text-left text-xs text-[#52525B]">
-                <p className="font-semibold text-[#0E0E10]">Próximo paso de envío en España:</p>
+              <div className="mt-4 border-t border-[#D4D4CE] pt-3.5 text-xs leading-relaxed text-[#52524E]">
+                <p className="font-semibold text-[#0C0C0C]">Próximo paso en España:</p>
                 <p className="mt-1">
-                  Preparación en almacén en 24 h laborables y entrega estimada en 48–72 h laborables
-                  con envío gratuito.
+                  Preparación en almacén en 24 h laborables y entrega estimada en 48–72 h
+                  laborables con envío gratuito.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#18181B]"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
               >
                 Seguir explorando
               </button>
@@ -219,13 +225,14 @@ export const CartDrawer: React.FC = () => {
           ) : (
             <div className="flex min-w-0 flex-col gap-5">
               {items.length === 0 ? (
-                <div className="flex min-w-0 flex-col items-center rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] px-4 py-7 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6F6F7] text-[#71717A]">
-                    <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <p className="mt-3 text-base font-bold text-[#0E0E10]">Tu carrito está vacío</p>
-                  <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#52525B]">
-                    Añade cualquier artículo con un clic o explora todo el catálogo con envío gratis en España.
+                <div className="flex min-w-0 flex-col items-start border border-[#0C0C0C] bg-[#FAFAFA] p-6 text-left">
+                  <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+                    Estado [00]
+                  </p>
+                  <p className="mt-2 text-base font-bold text-[#0C0C0C]">Tu cesta está vacía</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#52524E]">
+                    Añade cualquier artículo con un clic o explora los 18 productos del catálogo
+                    con envío gratuito en España.
                   </p>
                   <button
                     type="button"
@@ -233,20 +240,20 @@ export const CartDrawer: React.FC = () => {
                       handleClose();
                       navigate('/', { anchor: 'catalogo' });
                     }}
-                    className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] px-4 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7]"
+                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
                   >
                     Explorar catálogo
                   </button>
                 </div>
               ) : (
                 <div className="min-w-0 space-y-4">
-                  <ul className="space-y-3">
+                  <ul className="border-t border-l border-[#0C0C0C]">
                     {items.map((item) => (
                       <li
                         key={item.id}
-                        className="flex min-w-0 gap-3 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 sm:gap-3.5 sm:p-3.5"
+                        className="flex min-w-0 gap-3 border-r border-b border-[#0C0C0C] bg-[#FAFAFA] p-3 sm:gap-3.5 sm:p-3.5"
                       >
-                        <div className="aspect-square h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] sm:h-20 sm:w-20">
+                        <div className="aspect-square h-16 w-16 shrink-0 overflow-hidden border border-[#D4D4CE] bg-[#F2F2F0] sm:h-20 sm:w-20">
                           <ProductVisual
                             visualKey={item.visualKey}
                             image={item.image}
@@ -256,52 +263,52 @@ export const CartDrawer: React.FC = () => {
                         <div className="flex min-w-0 flex-1 flex-col justify-between">
                           <div className="flex min-w-0 items-start justify-between gap-2">
                             <div className="min-w-0 flex-1">
-                              <p className="line-clamp-2 text-sm font-bold leading-snug text-[#0E0E10]">
+                              <p className="line-clamp-2 text-sm font-semibold leading-snug text-[#0C0C0C]">
                                 {item.name}
                               </p>
-                              <p className="mt-0.5 line-clamp-1 text-xs text-[#71717A]">
+                              <p className="mt-0.5 line-clamp-1 text-xs text-[#52524E]">
                                 {item.subtitle}
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => removeItem(item.id)}
-                              aria-label={`Eliminar ${item.name} del carrito`}
-                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-[#F6F6F7] hover:text-[#0E0E10]"
+                              aria-label={`Eliminar ${item.name} de la cesta`}
+                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none text-[#52524E] transition-colors hover:bg-[#F2F2F0] hover:text-[#0C0C0C]"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
                           </div>
 
                           <div className="mt-2.5 flex min-w-0 flex-wrap items-center justify-between gap-2">
-                            <div className="inline-flex shrink-0 items-center rounded-lg border border-[#E4E4E7] bg-[#F6F6F7]">
+                            <div className="inline-flex shrink-0 items-center border border-[#0C0C0C] bg-[#FAFAFA]">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, -1)}
                                 aria-label={`Restar cantidad de ${item.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center text-[#52525B] hover:text-[#0E0E10]"
+                                className="inline-flex h-8 w-8 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
                               >
                                 <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
-                              <span className="tabular-nums min-w-6 text-center text-xs font-bold text-[#0E0E10]">
+                              <span className="dm-mono min-w-7 border-x border-[#D4D4CE] text-center text-xs font-semibold text-[#0C0C0C]">
                                 {item.quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, 1)}
                                 aria-label={`Sumar cantidad de ${item.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center text-[#52525B] hover:text-[#0E0E10]"
+                                className="inline-flex h-8 w-8 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
                               >
                                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
                             </div>
 
-                            <div className="flex min-w-0 flex-wrap items-baseline justify-end gap-x-1.5 gap-y-0.5 text-right">
-                              <span className="tabular-nums text-sm font-extrabold text-[#0E0E10]">
+                            <div className="dm-mono flex min-w-0 flex-wrap items-baseline justify-end gap-x-1.5 gap-y-0.5 text-right">
+                              <span className="text-sm font-semibold text-[#0C0C0C]">
                                 {formatEUR(item.price * item.quantity)}
                               </span>
-                              {item.compareAt && (
-                                <span className="tabular-nums text-[11px] text-[#71717A] line-through">
+                              {item.compareAt && item.compareAt > item.price && (
+                                <span className="text-[11px] text-[#52524E] line-through">
                                   {formatEUR(item.compareAt * item.quantity)}
                                 </span>
                               )}
@@ -312,19 +319,20 @@ export const CartDrawer: React.FC = () => {
                     ))}
                   </ul>
 
-                  <div className="min-w-0 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 sm:p-3.5">
+                  {/* Selector compacto grid-cols-3 */}
+                  <div className="min-w-0 border border-[#0C0C0C] bg-[#FAFAFA] p-3 sm:p-3.5">
                     <div className="flex min-w-0 items-center justify-between gap-2">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#52525B]">
+                      <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
                         Método de pago
                       </p>
-                      <span className="shrink-0 text-[11px] font-medium text-[#15803D]">
+                      <span className="dm-mono shrink-0 text-[11px] text-[#0C0C0C]">
                         Sin comisiones
                       </span>
                     </div>
                     <div
                       role="radiogroup"
                       aria-label="Método de pago"
-                      className="mt-2 grid grid-cols-3 gap-1.5"
+                      className="mt-2.5 grid grid-cols-3 gap-1.5"
                     >
                       {PAYMENT_OPTIONS.map((option) => {
                         const Icon = option.icon;
@@ -336,52 +344,52 @@ export const CartDrawer: React.FC = () => {
                             role="radio"
                             aria-checked={active}
                             onClick={() => setPaymentMethod(option.id)}
-                            className={`flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1.5 py-2 text-center transition-colors sm:px-2 sm:py-2.5 ${
+                            className={`flex min-h-[54px] min-w-0 flex-col items-center justify-center gap-1 rounded-none border px-1.5 py-2 text-center transition-colors ${
                               active
-                                ? 'border-[#0E0E10] bg-[#0E0E10] text-[#FFFFFF]'
-                                : 'border-[#E4E4E7] bg-[#F6F6F7] text-[#0E0E10] hover:border-[#D4D4D8] hover:bg-[#FFFFFF]'
+                                ? 'border-[#0C0C0C] bg-[#0C0C0C] text-[#FAFAFA]'
+                                : 'border-[#D4D4CE] bg-[#FAFAFA] text-[#0C0C0C] hover:border-[#0C0C0C]'
                             }`}
                           >
                             <Icon
                               className={`h-4 w-4 shrink-0 ${
-                                active ? 'text-[#FFFFFF]' : 'text-[#52525B]'
+                                active ? 'text-[#FAFAFA]' : 'text-[#52524E]'
                               }`}
                               aria-hidden="true"
                             />
-                            <span className="w-full break-words text-[11px] font-bold leading-tight sm:text-xs">
+                            <span className="w-full break-words text-[11px] font-semibold leading-tight">
                               {option.label}
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                    <p className="mt-2 text-[11px] leading-snug text-[#52525B]">
+                    <p className="mt-2 text-[11px] leading-snug text-[#52524E]">
                       {activePaymentOption.helper}
                     </p>
                   </div>
                 </div>
               )}
 
-              {/* Cross-sell / Productos recomendados */}
+              {/* Recomendaciones dinámicas 1:1 */}
               {recommendedProducts.length > 0 && (
                 <section aria-labelledby="cart-recommended-heading" className="min-w-0">
-                  <div className="flex min-w-0 items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center justify-between gap-2 pb-2">
                     <h3
                       id="cart-recommended-heading"
-                      className="min-w-0 truncate text-xs font-bold uppercase tracking-wider text-[#52525B]"
+                      className="dm-mono min-w-0 truncate text-[11px] uppercase tracking-[0.1em] text-[#52524E]"
                     >
-                      {items.length === 0 ? 'Productos recomendados' : 'Completa tu pedido'}
+                      {items.length === 0 ? 'Selección recomendada' : 'Completa tu pedido'}
                     </h3>
-                    <span className="shrink-0 text-[11px] font-medium text-[#71717A]">
+                    <span className="dm-mono shrink-0 text-[11px] text-[#0C0C0C]">
                       Envío gratis
                     </span>
                   </div>
 
-                  <ul className="mt-2.5 space-y-2.5">
+                  <ul className="border-t border-l border-[#D4D4CE]">
                     {recommendedProducts.map((product) => (
                       <li
                         key={product.id}
-                        className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-2.5 transition-colors hover:border-[#D4D4D8] sm:gap-3"
+                        className="flex min-w-0 items-center gap-2.5 border-r border-b border-[#D4D4CE] bg-[#FAFAFA] p-2.5 sm:gap-3"
                       >
                         <button
                           type="button"
@@ -390,26 +398,31 @@ export const CartDrawer: React.FC = () => {
                             navigate(product.route);
                           }}
                           aria-label={`Ver ${product.name}`}
-                          className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:gap-3"
+                          className="group flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C] sm:gap-3"
                         >
                           <img
                             src={assetUrl(product.image)}
                             alt={product.name}
                             loading="lazy"
-                            className="h-14 w-14 aspect-square shrink-0 rounded-lg border border-[#E4E4E7] bg-[#F6F6F7] object-cover"
+                            className="aspect-square h-14 w-14 shrink-0 border border-[#D4D4CE] bg-[#F2F2F0] object-cover"
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="line-clamp-1 text-sm font-semibold text-[#0E0E10] group-hover:underline">
+                            <p className="line-clamp-1 text-sm font-semibold text-[#0C0C0C] group-hover:underline">
                               {product.name}
                             </p>
-                            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                              <span className="tabular-nums text-xs font-extrabold text-[#0E0E10]">
+                            <div className="dm-mono mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                              <span className="text-xs font-semibold text-[#0C0C0C]">
                                 {formatEUR(product.price)}
                               </span>
                               {product.compareAt > product.price && (
-                                <span className="tabular-nums text-[11px] text-[#71717A] line-through">
-                                  {formatEUR(product.compareAt)}
-                                </span>
+                                <>
+                                  <span className="text-[11px] text-[#52524E] line-through">
+                                    {formatEUR(product.compareAt)}
+                                  </span>
+                                  <span className="text-[11px] font-semibold text-[#9E2A2B]">
+                                    −{product.discountPct}%
+                                  </span>
+                                </>
                               )}
                             </div>
                           </div>
@@ -432,8 +445,8 @@ export const CartDrawer: React.FC = () => {
                               false
                             )
                           }
-                          aria-label={`Añadir ${product.name} al carrito`}
-                          className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#0E0E10] px-3 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                          aria-label={`Añadir ${product.name} a la cesta`}
+                          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-none bg-[#0C0C0C] px-3 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
                         >
                           + Añadir
                         </button>
@@ -448,36 +461,35 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer Summary */}
         {items.length > 0 && !confirmedOrder && (
-          <div className="shrink-0 border-t border-[#E4E4E7] bg-[#FFFFFF] p-3.5 sm:p-5">
-            <div className="space-y-1 text-xs sm:space-y-1.5 sm:text-sm">
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-[#52525B]">
+          <div className="shrink-0 border-t border-[#0C0C0C] bg-[#FAFAFA] p-4 sm:p-5">
+            <div className="space-y-1.5 text-xs sm:text-sm">
+              <div className="flex min-w-0 items-center justify-between gap-2 text-[#52524E]">
                 <span>Subtotal</span>
-                <span className="tabular-nums font-medium text-[#0E0E10]">
+                <span className="dm-mono font-medium text-[#0C0C0C]">
                   {formatEUR(subtotal)}
                 </span>
               </div>
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-[#52525B]">
+              <div className="flex min-w-0 items-center justify-between gap-2 text-[#52524E]">
                 <span>Envío 48–72 h en España</span>
-                <span className="tabular-nums font-bold text-[#15803D]">0,00 € (Gratis)</span>
+                <span className="dm-mono font-semibold text-[#0C0C0C]">0,00 € (Gratis)</span>
               </div>
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-[#E4E4E7] pt-1.5 text-sm font-extrabold text-[#0E0E10] sm:pt-2 sm:text-base">
+              <div className="flex min-w-0 items-center justify-between gap-2 border-t border-[#D4D4CE] pt-2 text-sm font-bold text-[#0C0C0C] sm:text-base">
                 <span>Total (IVA incluido)</span>
-                <span className="tabular-nums">{formatEUR(subtotal)}</span>
+                <span className="dm-mono">{formatEUR(subtotal)}</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={handleConfirmOrder}
-              className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 py-2 text-center text-sm font-bold leading-snug text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:mt-3.5 sm:min-h-12 sm:py-2.5"
+              className="mt-3.5 inline-flex min-h-12 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C] sm:text-sm"
             >
               Confirmar pedido ({paymentMethod}) — {formatEUR(subtotal)}
             </button>
 
-            <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] sm:mt-2.5">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
-              <span>30 días de prueba · Sin recargos ocultos</span>
-            </div>
+            <p className="dm-mono mt-2.5 text-center text-[11px] text-[#52524E]">
+              30 días de prueba · Sin recargos ocultos
+            </p>
           </div>
         )}
       </div>

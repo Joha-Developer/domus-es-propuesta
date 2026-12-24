@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Compass,
-  LifeBuoy,
-  Search,
-} from 'lucide-react';
-import { Reveal } from '../components/Reveal';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import { RoutePath, useRouter } from '../context/RouterContext';
+import { assetUrl } from '../utils/format';
 
 interface NotFoundPageProps {
   setSearchQuery: (query: string) => void;
@@ -22,8 +15,8 @@ const QUICK_CATEGORIES: { label: string; route: RoutePath }[] = [
 ];
 
 const FEATURED_PRODUCTS: { label: string; route: RoutePath }[] = [
-  { label: 'Brasa · Barbacoa sin humo', route: '/brasa' },
-  { label: 'BabyNap · Cojín ergonómico', route: '/babynap' },
+  { label: 'Brasa · Barbacoa portátil', route: '/brasa' },
+  { label: 'Amparo™ · Zapatillas ortopédicas', route: '/amparo' },
 ];
 
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) => {
@@ -37,127 +30,126 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
   };
 
   return (
-    <main className="bg-[#FFFFFF] text-[#0E0E10]">
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <Reveal y={20} delay={0}>
-          <div className="mx-auto max-w-3xl rounded-3xl border border-[#E4E4E7] bg-[#FAF8F5] px-6 py-10 text-center shadow-[0_12px_40px_rgba(14,14,16,0.04)] sm:px-12 sm:py-14">
-            <Reveal y={14} delay={40}>
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#52525B]">
-                <Compass className="h-3.5 w-3.5 shrink-0 text-[#0E0E10]" aria-hidden="true" />
-                <span>Error 404 · Enlace no encontrado</span>
-              </p>
-            </Reveal>
+    <main className="bg-[#FAFAFA] text-[#0C0C0C]">
+      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-3xl border border-[#0C0C0C] bg-[#F2F2F0] px-6 py-10 text-left sm:px-12 sm:py-14">
+          <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+            Error 404 · Ruta no disponible
+          </p>
 
-            <Reveal y={16} delay={90}>
-              <p
+          <p
+            aria-hidden="true"
+            className="dm-display mt-4 select-none text-[64px] font-bold leading-none text-[#0C0C0C]"
+          >
+            404
+          </p>
+
+          <h1 className="dm-display mt-3 text-3xl font-bold text-[#0C0C0C] sm:text-4xl">
+            Esta página se ha movido o ya no está disponible.
+          </h1>
+
+          <p className="dm-body mt-4 text-sm text-[#52524E] sm:text-base">
+            Puede que el enlace haya caducado o contenga una errata. Usa el buscador o vuelve al
+            catálogo principal para encontrar lo que necesitas.
+          </p>
+
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            aria-label="Buscar productos en el catálogo de Domus-ES"
+            className="mt-8 flex items-stretch border border-[#0C0C0C] bg-[#FAFAFA]"
+          >
+            <label htmlFor="not-found-search" className="sr-only">
+              Buscar productos en Domus-ES
+            </label>
+            <div className="relative flex flex-1 items-center">
+              <Search
+                className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#52524E]"
                 aria-hidden="true"
-                className="font-editorial mt-5 select-none text-[4rem] leading-none tracking-[-0.03em] text-[#0E0E10]"
-              >
-                404
-              </p>
-              <h1 className="font-editorial mt-2 text-[2rem] leading-[1.08] tracking-[-0.015em] text-[#0E0E10] sm:text-[2.85rem]">
-                Esta página se ha movido o ya no está disponible.
-              </h1>
-            </Reveal>
+              />
+              <input
+                id="not-found-search"
+                type="search"
+                value={localQuery}
+                onChange={(e) => setLocalQuery(e.target.value)}
+                placeholder="Buscar productos"
+                className="min-h-12 w-full rounded-none bg-transparent pr-3 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 border-l border-[#0C0C0C] bg-[#0C0C0C] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
+            >
+              <span>Buscar</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </form>
 
-            <Reveal y={16} delay={140}>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base">
-                Puede que el enlace haya caducado o tenga una errata. Usa el buscador o vuelve al
-                catálogo principal para encontrar lo que necesitas.
-              </p>
-            </Reveal>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                navigate('/');
+              }}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-[#0C0C0C] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624]"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Volver a la tienda</span>
+            </button>
 
-            <Reveal y={16} delay={190}>
-              <form
-                onSubmit={handleSearchSubmit}
-                role="search"
-                aria-label="Buscar productos en el catálogo de Domus-ES"
-                className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] p-1.5 pl-4 shadow-2xs transition-all focus-within:border-[#0E0E10] focus-within:ring-2 focus-within:ring-[#0E0E10]/10"
-              >
-                <label htmlFor="not-found-search" className="sr-only">
-                  Buscar productos en Domus-ES
-                </label>
-                <Search className="h-4 w-4 shrink-0 text-[#71717A]" aria-hidden="true" />
-                <input
-                  id="not-found-search"
-                  type="search"
-                  value={localQuery}
-                  onChange={(e) => setLocalQuery(e.target.value)}
-                  placeholder="Buscar productos"
-                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0E0E10] px-5 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:text-sm"
-                >
-                  <span>Buscar</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              </form>
-            </Reveal>
-
-            <Reveal y={16} delay={240}>
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    navigate('/');
-                  }}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0E0E10] px-7 text-sm font-bold text-[#FFFFFF] shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#18181B] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:w-auto"
-                >
-                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Volver a la tienda</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate('/atencion-al-cliente')}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-6 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-[#F6F6F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:w-auto"
-                >
-                  <LifeBuoy className="h-4 w-4 shrink-0 text-[#52525B]" aria-hidden="true" />
-                  <span>Atención al cliente</span>
-                </button>
-              </div>
-            </Reveal>
-
-            <Reveal y={16} delay={290}>
-              <div className="mt-9 border-t border-[#E4E4E7] pt-7">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#71717A]">
-                  Categorías y destacados
-                </p>
-
-                <nav
-                  aria-label="Accesos rápidos a categorías y productos destacados"
-                  className="mt-4 flex flex-wrap items-center justify-center gap-2"
-                >
-                  {QUICK_CATEGORIES.map((item) => (
-                    <button
-                      key={item.route}
-                      type="button"
-                      onClick={() => navigate(item.route)}
-                      className="inline-flex min-h-10 items-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-
-                  {FEATURED_PRODUCTS.map((item) => (
-                    <button
-                      key={item.route}
-                      type="button"
-                      onClick={() => navigate(item.route)}
-                      className="inline-flex min-h-10 items-center gap-1 rounded-full border border-[#D4D4D8] bg-[#FFFFFF] px-4 py-1.5 text-xs font-bold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </button>
-                  ))}
-                </nav>
-              </div>
-            </Reveal>
+            <a
+              href={assetUrl('/atencion-al-cliente')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/atencion-al-cliente');
+              }}
+              className="inline-flex min-h-11 items-center justify-center rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+            >
+              Atención al cliente
+            </a>
           </div>
-        </Reveal>
+
+          <div className="mt-8 border-t border-[#0C0C0C] pt-6">
+            <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+              Accesos directos
+            </p>
+
+            <nav
+              aria-label="Accesos rápidos a categorías y productos destacados"
+              className="mt-3 flex flex-wrap gap-2"
+            >
+              {QUICK_CATEGORIES.map((item) => (
+                <a
+                  key={item.route}
+                  href={assetUrl(item.route)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(item.route);
+                  }}
+                  className="inline-flex min-h-11 items-center rounded-none border border-[#D4D4CE] bg-[#FAFAFA] px-4 text-xs font-semibold text-[#0C0C0C] transition-colors hover:border-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                >
+                  {item.label}
+                </a>
+              ))}
+
+              {FEATURED_PRODUCTS.map((item) => (
+                <a
+                  key={item.route}
+                  href={assetUrl(item.route)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(item.route);
+                  }}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-4 text-xs font-semibold text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
       </section>
     </main>
   );

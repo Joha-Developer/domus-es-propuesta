@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, MapPin, Phone, ShieldCheck, Truck, User, X } from 'lucide-react';
+import { Check, MapPin, Phone, User, X } from 'lucide-react';
 import { LandingPack, LandingTheme } from '../data/landingTypes';
 import { useNativeDialog } from '../hooks/useNativeDialog';
 import { formatEUR, generateDemoOrderNumber, getSpainShippingTimeline } from '../utils/format';
@@ -10,7 +10,7 @@ interface CodOrderModalProps {
   selectedPack: LandingPack;
   packLabel?: string;
   productLabel: string;
-  theme: LandingTheme;
+  theme?: LandingTheme;
 }
 
 interface FormValues {
@@ -27,13 +27,21 @@ interface FormErrors {
   cityProvince?: string;
 }
 
+interface ConfirmedSnapshot {
+  orderNumber: string;
+  customerName: string;
+  cityProvince: string;
+  packLabel: string;
+  total: number;
+  deliveryRangeLabel: string;
+}
+
 export const CodOrderModal: React.FC<CodOrderModalProps> = ({
   isOpen,
   onClose,
   selectedPack,
   packLabel,
   productLabel,
-  theme,
 }) => {
   const displayPackLabel = packLabel ?? selectedPack.title;
   const [values, setValues] = useState<FormValues>({
@@ -43,11 +51,7 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
     cityProvince: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [orderConfirmed, setOrderConfirmed] = useState<{
-    orderNumber: string;
-    customerName: string;
-    cityProvince: string;
-  } | null>(null);
+  const [orderConfirmed, setOrderConfirmed] = useState<ConfirmedSnapshot | null>(null);
 
   const timeline = useMemo(() => getSpainShippingTimeline(), []);
 
@@ -83,110 +87,137 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
+    // Snapshot del total y selección antes de cualquier reset
     setOrderConfirmed({
       orderNumber: generateDemoOrderNumber(),
       customerName: values.fullName.trim(),
       cityProvince: values.cityProvince.trim(),
+      packLabel: displayPackLabel,
+      total: selectedPack.price,
+      deliveryRangeLabel: timeline.deliveryRangeLabel,
     });
   };
 
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       aria-labelledby="cod-modal-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="m-auto max-h-[92dvh] w-[min(560px,calc(100vw-24px))] max-w-none overflow-hidden rounded-3xl border border-[#E4E4E7] bg-[#FFFFFF] p-0 text-[#0E0E10] shadow-2xl"
+      className="m-auto max-h-[92dvh] w-[min(560px,calc(100vw-24px))] max-w-none overflow-hidden rounded-none border border-[#0C0C0C] bg-[#FAFAFA] p-0 text-[#0C0C0C]"
     >
-      <div className="flex max-h-[92dvh] flex-col">
+      <div className="flex max-h-[92dvh] min-h-0 flex-col bg-[#FAFAFA]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#E4E4E7] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[#0C0C0C] bg-[#FAFAFA] px-5 py-4 sm:px-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
-              <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Sin pago por adelantado · Envío gratis</span>
-            </span>
-            <h2 id="cod-modal-title" className="mt-1.5 text-lg font-extrabold text-[#0E0E10]">
-              Pedido rápido contra reembolso
+            <p className="dm-mono text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+              Sin pago por adelantado · Envío gratis 48–72 h
+            </p>
+            <h2
+              id="cod-modal-title"
+              className="dm-display mt-1 text-xl font-bold text-[#0C0C0C]"
+            >
+              Pedido contra reembolso
             </h2>
           </div>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Cerrar formulario de pedido rápido"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#52525B] hover:bg-[#F6F6F7] hover:text-[#0E0E10]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-transparent text-[#0C0C0C] hover:border-[#0C0C0C] hover:bg-[#F2F2F0]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Body */}
-        <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+        <div
+          data-lenis-prevent
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-5 py-5 sm:px-6"
+        >
           {orderConfirmed ? (
-            <div className="rounded-2xl border border-[#15803D]/25 bg-[#ECFDF5] p-6 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#15803D] text-[#FFFFFF]">
-                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            <div className="border border-[#0C0C0C] bg-[#F2F2F0] p-6 text-left">
+              <div className="inline-flex h-10 w-10 items-center justify-center bg-[#0C0C0C] text-[#FAFAFA]">
+                <Check className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-[#15803D]">
+              <p className="dm-mono mt-4 text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
                 Pedido contra reembolso confirmado
               </p>
-              <p className="tabular-nums mt-1 text-3xl font-extrabold text-[#0E0E10]">
+              <p className="dm-mono mt-1 text-3xl font-bold text-[#0C0C0C]">
                 {orderConfirmed.orderNumber}
               </p>
-              <p className="mt-2 text-sm text-[#52525B]">
-                Gracias, <span className="font-bold text-[#0E0E10]">{orderConfirmed.customerName}</span>. Hemos
-                registrado tu <span className="font-bold text-[#0E0E10]">{displayPackLabel}</span> hacia{' '}
-                <span className="font-bold text-[#0E0E10]">{orderConfirmed.cityProvince}</span>.
+              <p className="mt-2.5 text-sm leading-relaxed text-[#52524E]">
+                Gracias,{' '}
+                <strong className="font-semibold text-[#0C0C0C]">
+                  {orderConfirmed.customerName}
+                </strong>
+                . Hemos registrado tu{' '}
+                <strong className="font-semibold text-[#0C0C0C]">
+                  {orderConfirmed.packLabel}
+                </strong>{' '}
+                hacia{' '}
+                <strong className="font-semibold text-[#0C0C0C]">
+                  {orderConfirmed.cityProvince}
+                </strong>
+                .
               </p>
 
-              <div className="mt-4 space-y-2 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 text-left text-xs text-[#52525B]">
-                <div className="flex justify-between">
+              <div className="mt-4 space-y-2 border border-[#0C0C0C] bg-[#FAFAFA] p-4 text-xs text-[#52524E]">
+                <div className="flex justify-between gap-3">
                   <span>Importe a pagar al mensajero:</span>
-                  <span className="tabular-nums font-extrabold text-[#0E0E10]">
-                    {formatEUR(selectedPack.price)}
+                  <span className="dm-mono font-bold text-[#0C0C0C]">
+                    {formatEUR(orderConfirmed.total)}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-3">
                   <span>Entrega estimada en España:</span>
-                  <span className="font-bold text-[#15803D]">{timeline.deliveryRangeLabel}</span>
+                  <span className="dm-mono font-semibold text-[#0C0C0C]">
+                    {orderConfirmed.deliveryRangeLabel}
+                  </span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 text-sm font-bold text-[#FFFFFF] hover:bg-[#18181B]"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
               >
                 Volver a {productLabel}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              {/* Selected Pack Summary */}
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F7] p-3.5">
+              {/* Resumen de selección */}
+              <div className="flex items-center justify-between gap-3 border border-[#0C0C0C] bg-[#F2F2F0] p-3.5">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#0E0E10]">{displayPackLabel}</p>
-                  <p className="text-xs text-[#15803D]">
+                  <p className="text-sm font-bold text-[#0C0C0C]">{displayPackLabel}</p>
+                  <p className="dm-mono mt-0.5 text-[11px] text-[#52524E]">
                     Entrega estimada: {timeline.deliveryRangeLabel}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="tabular-nums text-base font-extrabold text-[#0E0E10]">
+                <div className="dm-mono shrink-0 text-right">
+                  <p className="text-base font-bold text-[#0C0C0C]">
                     {formatEUR(selectedPack.price)}
                   </p>
-                  <p className="tabular-nums text-xs text-[#71717A] line-through">
-                    {formatEUR(selectedPack.compareAt)}
-                  </p>
+                  {selectedPack.compareAt > selectedPack.price && (
+                    <p className="text-xs text-[#52524E] line-through">
+                      {formatEUR(selectedPack.compareAt)}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              {/* Field 1: Nombre */}
+              {/* Campo 1: Nombre */}
               <div>
-                <label htmlFor="cod-fullname" className="mb-1 block text-xs font-bold text-[#0E0E10]">
+                <label
+                  htmlFor="cod-fullname"
+                  className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                >
                   Nombre y apellidos
                 </label>
                 <div className="relative">
                   <User
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#52524E]"
                     aria-hidden="true"
                   />
                   <input
@@ -197,24 +228,29 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
                     value={values.fullName}
                     onChange={(e) => setValues((v) => ({ ...v, fullName: e.target.value }))}
                     placeholder="Ej. Carlos Martín López"
-                    className={`h-11 w-full rounded-xl border bg-[#FFFFFF] pr-3 pl-10 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none ${
-                      errors.fullName ? 'border-[#DC2626]' : 'border-[#D4D4D8] focus:border-[#0E0E10]'
+                    className={`h-11 w-full rounded-none border bg-[#FAFAFA] pr-3 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none ${
+                      errors.fullName
+                        ? 'border-[#9E2A2B]'
+                        : 'border-[#D4D4CE] focus:border-[#0C0C0C]'
                     }`}
                   />
                 </div>
                 {errors.fullName && (
-                  <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.fullName}</p>
+                  <p className="mt-1 text-xs font-medium text-[#9E2A2B]">{errors.fullName}</p>
                 )}
               </div>
 
-              {/* Field 2: Teléfono */}
+              {/* Campo 2: Teléfono */}
               <div>
-                <label htmlFor="cod-phone" className="mb-1 block text-xs font-bold text-[#0E0E10]">
-                  Teléfono móvil (para aviso del repartidor)
+                <label
+                  htmlFor="cod-phone"
+                  className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                >
+                  Teléfono móvil (aviso de reparto)
                 </label>
                 <div className="relative">
                   <Phone
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#52524E]"
                     aria-hidden="true"
                   />
                   <input
@@ -224,24 +260,29 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
                     value={values.phone}
                     onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
                     placeholder="Ej. 612 345 678"
-                    className={`h-11 w-full rounded-xl border bg-[#FFFFFF] pr-3 pl-10 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none ${
-                      errors.phone ? 'border-[#DC2626]' : 'border-[#D4D4D8] focus:border-[#0E0E10]'
+                    className={`h-11 w-full rounded-none border bg-[#FAFAFA] pr-3 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none ${
+                      errors.phone
+                        ? 'border-[#9E2A2B]'
+                        : 'border-[#D4D4CE] focus:border-[#0C0C0C]'
                     }`}
                   />
                 </div>
                 {errors.phone && (
-                  <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.phone}</p>
+                  <p className="mt-1 text-xs font-medium text-[#9E2A2B]">{errors.phone}</p>
                 )}
               </div>
 
-              {/* Field 3: Dirección completa y CP */}
+              {/* Campo 3: Dirección completa y CP */}
               <div>
-                <label htmlFor="cod-address" className="mb-1 block text-xs font-bold text-[#0E0E10]">
+                <label
+                  htmlFor="cod-address"
+                  className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                >
                   Dirección completa y código postal
                 </label>
                 <div className="relative">
                   <MapPin
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#52524E]"
                     aria-hidden="true"
                   />
                   <input
@@ -251,19 +292,24 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
                     value={values.address}
                     onChange={(e) => setValues((v) => ({ ...v, address: e.target.value }))}
                     placeholder="Ej. Calle Alcalá 124, 3º B · 28009"
-                    className={`h-11 w-full rounded-xl border bg-[#FFFFFF] pr-3 pl-10 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none ${
-                      errors.address ? 'border-[#DC2626]' : 'border-[#D4D4D8] focus:border-[#0E0E10]'
+                    className={`h-11 w-full rounded-none border bg-[#FAFAFA] pr-3 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none ${
+                      errors.address
+                        ? 'border-[#9E2A2B]'
+                        : 'border-[#D4D4CE] focus:border-[#0C0C0C]'
                     }`}
                   />
                 </div>
                 {errors.address && (
-                  <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.address}</p>
+                  <p className="mt-1 text-xs font-medium text-[#9E2A2B]">{errors.address}</p>
                 )}
               </div>
 
-              {/* Field 4: Ciudad / Provincia */}
+              {/* Campo 4: Ciudad / Provincia */}
               <div>
-                <label htmlFor="cod-city" className="mb-1 block text-xs font-bold text-[#0E0E10]">
+                <label
+                  htmlFor="cod-city"
+                  className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C]"
+                >
                   Ciudad / Provincia
                 </label>
                 <input
@@ -273,26 +319,26 @@ export const CodOrderModal: React.FC<CodOrderModalProps> = ({
                   value={values.cityProvince}
                   onChange={(e) => setValues((v) => ({ ...v, cityProvince: e.target.value }))}
                   placeholder="Ej. Madrid, Madrid"
-                  className={`h-11 w-full rounded-xl border bg-[#FFFFFF] px-3.5 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:outline-none ${
-                    errors.cityProvince ? 'border-[#DC2626]' : 'border-[#D4D4D8] focus:border-[#0E0E10]'
+                  className={`h-11 w-full rounded-none border bg-[#FAFAFA] px-3.5 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none ${
+                    errors.cityProvince
+                      ? 'border-[#9E2A2B]'
+                      : 'border-[#D4D4CE] focus:border-[#0C0C0C]'
                   }`}
                 />
                 {errors.cityProvince && (
-                  <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.cityProvince}</p>
+                  <p className="mt-1 text-xs font-medium text-[#9E2A2B]">{errors.cityProvince}</p>
                 )}
               </div>
 
               <button
                 type="submit"
-                style={{ backgroundColor: theme.accent }}
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl px-5 text-sm font-bold text-[#FFFFFF] shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C] sm:text-sm"
               >
                 Confirmar pedido contra reembolso — {formatEUR(selectedPack.price)}
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-[#71717A]">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
-                <span>Pagas {formatEUR(selectedPack.price)} al repartidor al recibir tu pedido</span>
+              <p className="dm-mono text-center text-[11px] text-[#52524E]">
+                Pagas {formatEUR(selectedPack.price)} al repartidor al recibir tu pedido
               </p>
             </form>
           )}

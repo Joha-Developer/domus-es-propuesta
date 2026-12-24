@@ -1,17 +1,24 @@
 import React from 'react';
-import { ArrowRight, ShoppingBag, Star } from 'lucide-react';
 import { Product } from '../data/catalog';
+import { PRODUCT_LANDINGS_MAP } from '../data/landings';
 import { useRouter } from '../context/RouterContext';
 import { useCart } from '../context/CartContext';
 import { assetUrl, formatEUR } from '../utils/format';
 
 interface ProductCardProps {
   product: Product;
+  eager?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false }) => {
   const { navigate } = useRouter();
   const { addItem } = useCart();
+
+  const landing = PRODUCT_LANDINGS_MAP[product.visualKey];
+  const secondSlideSrc = landing?.gallerySlides?.[1]?.src;
+  const hoverImage =
+    secondSlideSrc && secondSlideSrc !== product.image ? secondSlideSrc : undefined;
+  const hasDiscount = product.compareAt > product.price && product.discountPct > 0;
 
   return (
     <article
@@ -25,105 +32,76 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           if (product.route) navigate(product.route);
         }
       }}
-      className="group flex h-full min-w-0 cursor-pointer flex-col bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0E10] focus-visible:ring-offset-2"
+      className="dm-card group flex h-full min-w-0 cursor-pointer flex-col border-r border-b border-[#D4D4CE] bg-[#FAFAFA] transition-colors hover:bg-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0C0C0C]"
     >
-      {/* Visual (1/1) */}
-      <div className="relative block aspect-square w-full overflow-hidden rounded-sm bg-[#F6F6F7]">
+      {/* Visual 1:1 sin recortes con swap a la 2.ª foto en :hover */}
+      <div className="dm-card-media relative aspect-square w-full overflow-hidden border-b border-[#D4D4CE] bg-[#F2F2F0]">
         <img
           src={assetUrl(product.image)}
           alt={product.name}
-          loading="lazy"
-          className="aspect-square h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className="h-full w-full object-cover"
         />
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            addItem({
-              id: product.id,
-              name: product.name,
-              subtitle: product.subtitle,
-              price: product.price,
-              compareAt: product.compareAt,
-              image: product.image,
-              visualKey: product.visualKey,
-            });
-          }}
-          aria-label={`Añadir ${product.name} al carrito`}
-          className="absolute right-2.5 bottom-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF]/95 text-[#0E0E10] shadow-xs backdrop-blur-xs transition-colors hover:bg-[#0E0E10] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:hidden"
-        >
-          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-        </button>
+        {hoverImage && (
+          <img
+            src={assetUrl(hoverImage)}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="dm-card-secondary absolute inset-0 h-full w-full object-cover"
+          />
+        )}
       </div>
 
-      {/* Content */}
-      <div className="flex min-w-0 flex-1 flex-col justify-between pt-3 sm:pt-3.5">
+      {/* Contenido alineado para mantener precio y acción al pie */}
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-4">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#0E0E10] transition-colors group-hover:text-[#52525B] sm:text-base">
+          <p className="dm-mono truncate text-[10px] uppercase tracking-[0.1em] text-[#52524E]">
+            {product.department}
+          </p>
+          <h3 className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-[#0C0C0C] sm:text-[15px]">
             {product.name}
           </h3>
-
-          <div className="mt-1 flex min-w-0 items-center justify-between gap-x-2 text-[11px] sm:text-xs">
-            <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[#71717A]">
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: product.accentHex }}
-                aria-hidden="true"
-              />
-              <span className="truncate">{product.department}</span>
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[#52525B]">
-              <Star
-                className="h-3 w-3 fill-[#D97706] text-[#D97706] sm:h-3.5 sm:w-3.5"
-                aria-hidden="true"
-              />
-              <span className="tabular-nums">{product.rating}</span>
-            </span>
-          </div>
-
-          <p className="mt-1 hidden line-clamp-1 text-xs leading-relaxed text-[#52525B] sm:block">
-            {product.subtitle}
-          </p>
         </div>
 
-        <div className="mt-2 min-w-0 sm:mt-3">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 sm:gap-2">
-            <span className="tabular-nums text-sm font-extrabold text-[#0E0E10] sm:text-base">
+        <div className="mt-4 flex min-w-0 flex-col gap-3">
+          <div className="dm-mono flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-sm font-semibold text-[#0C0C0C] sm:text-[15px]">
               {formatEUR(product.price)}
             </span>
-            <span className="tabular-nums text-[11px] text-[#71717A] line-through sm:text-xs">
-              {formatEUR(product.compareAt)}
-            </span>
-            <span className="tabular-nums text-[11px] font-semibold text-[#52525B]">
-              -{product.discountPct}%
-            </span>
+            {hasDiscount && (
+              <>
+                <span className="text-xs text-[#52524E] line-through">
+                  {formatEUR(product.compareAt)}
+                </span>
+                <span className="text-xs font-semibold text-[#9E2A2B]">
+                  −{product.discountPct}%
+                </span>
+              </>
+            )}
           </div>
 
-          <div className="mt-3 hidden min-w-0 items-center gap-2 sm:flex">
-            <span className="inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0E0E10] px-3 text-xs font-bold text-[#FFFFFF] transition-colors group-hover:bg-[#18181B]">
-              <span className="truncate">Ver producto</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                addItem({
-                  id: product.id,
-                  name: product.name,
-                  subtitle: product.subtitle,
-                  price: product.price,
-                  compareAt: product.compareAt,
-                  image: product.image,
-                  visualKey: product.visualKey,
-                });
-              }}
-              aria-label={`Añadir ${product.name} al carrito`}
-              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] px-3 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#F6F6F7]"
-            >
-              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              addItem({
+                id: product.id,
+                name: product.name,
+                subtitle: product.subtitle,
+                price: product.price,
+                compareAt: product.compareAt,
+                image: product.image,
+                visualKey: product.visualKey,
+              });
+            }}
+            aria-label={`Añadir ${product.name} a la cesta`}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-none bg-[#0C0C0C] px-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
+          >
+            Añadir a la cesta
+          </button>
         </div>
       </div>
     </article>

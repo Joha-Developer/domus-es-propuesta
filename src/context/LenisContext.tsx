@@ -23,6 +23,7 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
+      prevent: (node) => Boolean(node.closest('dialog')),
     });
 
     lenisRef.current = lenis;

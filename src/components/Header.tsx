@@ -1,54 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ChevronRight,
-  HelpCircle,
-  Menu,
-  Search,
-  ShoppingBag,
-  Truck,
-  X,
-} from 'lucide-react';
-import { DEPARTMENTS, DepartmentId, getDepartmentRoute } from '../data/catalog';
-import { useRouter } from '../context/RouterContext';
+  DEPARTMENTS,
+  DepartmentId,
+  getDepartmentRoute,
+  PRODUCTS,
+} from '../data/catalog';
+import { RoutePath, useRouter } from '../context/RouterContext';
 import { useCart } from '../context/CartContext';
 import { useLenis } from '../context/LenisContext';
 import { useNativeDialog } from '../hooks/useNativeDialog';
-import { assetUrl } from '../utils/format';
+import { assetUrl, formatEUR } from '../utils/format';
 
 interface HeaderProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
 }
 
-const QUICK_NAV_DEPTS: DepartmentId[] = ['Hogar', 'Salud', 'Tecnología'];
+const LEFT_COLUMN_DEPTS = DEPARTMENTS.slice(0, 5);
+const RIGHT_COLUMN_DEPTS = DEPARTMENTS.slice(5, 10);
 
-const MEGAMENU_GROUPS: {
-  title: string;
-  items: DepartmentId[];
-}[] = [
-  {
-    title: 'Casa y Exterior',
-    items: ['Hogar', 'Semillas'],
-  },
-  {
-    title: 'Bienestar y Estilo',
-    items: ['Salud', 'Para ella', 'Cuidado Personal', 'Calzado Ortopédico'],
-  },
-  {
-    title: 'Uso Diario y Familia',
-    items: ['Tecnología', 'Para tu vehículo', 'Para tu mascota', 'Juguetes'],
-  },
-];
-
-export const Header: React.FC<HeaderProps> = ({
-  searchQuery,
-  onSearchChange,
-}) => {
-  const { route, activeLanding, activeCategory, navigate } = useRouter();
+export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
+  const { route, activeCategory, navigate } = useRouter();
   const { totalItems, openDrawer } = useCart();
   const { scrollToId } = useLenis();
 
@@ -59,6 +32,25 @@ export const Header: React.FC<HeaderProps> = ({
   const headerRef = useRef<HTMLElement | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mobileMenuDialogRef = useNativeDialog(mobileMenuOpen, () => setMobileMenuOpen(false));
+
+  const productCountByDept = useMemo(() => {
+    const counts: Partial<Record<DepartmentId, number>> = {};
+    for (const product of PRODUCTS) {
+      counts[product.department] = (counts[product.department] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
+
+  const liveSearchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return PRODUCTS.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.subtitle.toLowerCase().includes(q) ||
+        p.department.toLowerCase().includes(q)
+    ).slice(0, 6);
+  }, [searchQuery]);
 
   const clearMegaMenuCloseTimeout = () => {
     if (closeTimeoutRef.current !== null) {
@@ -77,14 +69,13 @@ export const Header: React.FC<HeaderProps> = ({
     closeTimeoutRef.current = setTimeout(() => {
       setMegaMenuOpen(false);
       closeTimeoutRef.current = null;
-    }, 150);
+    }, 160);
   };
 
   useEffect(() => {
     return () => clearMegaMenuCloseTimeout();
   }, []);
 
-  // Close desktop megamenu on Escape or outside click
   useEffect(() => {
     if (!megaMenuOpen) return;
 
@@ -108,21 +99,29 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [megaMenuOpen]);
 
-  // Close megamenu on route change
   useEffect(() => {
     setMegaMenuOpen(false);
+    setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
   }, [route]);
 
-  const handleDepartmentClick = (dept: DepartmentId) => {
+  const handleRouteClick = (e: React.MouseEvent, target: RoutePath, anchor?: string) => {
+    e.preventDefault();
     setMegaMenuOpen(false);
     setMobileMenuOpen(false);
-    navigate(getDepartmentRoute(dept));
+    setMobileSearchOpen(false);
+    if (anchor && route === target) {
+      scrollToId(anchor);
+      return;
+    }
+    navigate(target, anchor ? { anchor } : undefined);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     setMegaMenuOpen(false);
+    setMobileSearchOpen(false);
     if (route !== '/') {
       navigate('/', { anchor: 'catalogo' });
     } else {
@@ -130,325 +129,318 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const handleFaqClick = () => {
-    setMobileMenuOpen(false);
-    setMegaMenuOpen(false);
-    if (route === '/' || (activeLanding && document.getElementById('faqs'))) {
-      scrollToId('faqs');
-    } else {
-      navigate('/', { anchor: 'faqs' });
-    }
-  };
+  const renderDeptRow = (dept: (typeof DEPARTMENTS)[number], idx: number) => {
+    const isSelected = activeCategory?.id === dept.id;
+    const count = productCountByDept[dept.id] ?? 0;
+    const num = String(idx + 1).padStart(2, '0');
+    const deptRoute = getDepartmentRoute(dept.id);
 
-  const isLanding = Boolean(activeLanding);
+    return (
+      <a
+        key={dept.id}
+        href={assetUrl(deptRoute)}
+        onClick={(e) => handleRouteClick(e, deptRoute)}
+        aria-current={isSelected ? 'page' : undefined}
+        className={`group flex min-h-11 items-center justify-between gap-4 border-b border-[#D4D4CE] px-4 py-3 text-left transition-colors ${
+          isSelected
+            ? 'bg-[#0C0C0C] text-[#FAFAFA]'
+            : 'bg-[#FAFAFA] text-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-[#FAFAFA]'
+        }`}
+      >
+        <div className="flex min-w-0 items-baseline gap-3">
+          <span
+            className={`dm-mono shrink-0 text-xs ${
+              isSelected
+                ? 'text-[#A3A39E]'
+                : 'text-[#52524E] group-hover:text-[#A3A39E]'
+            }`}
+          >
+            {num}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{dept.label}</p>
+            <p
+              className={`truncate text-xs ${
+                isSelected
+                  ? 'text-[#A3A39E]'
+                  : 'text-[#52524E] group-hover:text-[#A3A39E]'
+              }`}
+            >
+              {dept.tagline}
+            </p>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <span
+            className={`dm-mono text-xs ${
+              isSelected
+                ? 'text-[#A3A39E]'
+                : 'text-[#52524E] group-hover:text-[#A3A39E]'
+            }`}
+          >
+            [{String(count).padStart(2, '0')}]
+          </span>
+          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </div>
+      </a>
+    );
+  };
 
   return (
     <>
-      {megaMenuOpen && !isLanding && (
+      {megaMenuOpen && (
         <div
           aria-hidden="true"
           onClick={() => setMegaMenuOpen(false)}
-          className="fixed inset-0 z-30 hidden bg-black/15 lg:block"
+          className="fixed inset-0 top-16 z-30 hidden bg-[#0C0C0C]/20 lg:block"
         />
       )}
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-black/[0.08] bg-white/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_-1px_0_rgba(255,255,255,0.6),0_4px_24px_rgba(0,0,0,0.04)]"
+        className="sticky top-0 z-40 border-b border-[#0C0C0C] bg-[#FAFAFA]"
       >
-      {/* Top Announcement Bar */}
-      <div className="bg-[#0E0E10] px-3 py-2 text-center text-[11px] font-medium tracking-wide text-[#FFFFFF] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
-          <Truck className="hidden h-3.5 w-3.5 shrink-0 text-[#A1A1AA] sm:inline-block" aria-hidden="true" />
-          <p className="leading-snug">
-            Envío gratis 48–72 h en España · Paga <strong>contra reembolso</strong>, con <strong>Bizum</strong> o <strong>Tarjeta</strong> · 30 días de prueba
-          </p>
-        </div>
-      </div>
-
-      {/* Main Nav */}
-      {!isLanding ? (
-        <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between gap-2 lg:gap-4">
-            {/* Mobile Hamburger (44x44px) + Brand */}
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                aria-label="Abrir menú y categorías"
-                aria-expanded={mobileMenuOpen}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0E0E10] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] lg:hidden"
-              >
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onSearchChange('');
-                  setMegaMenuOpen(false);
-                  navigate('/');
-                }}
-                className="inline-flex shrink-0 items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-              >
-                <span className="whitespace-nowrap text-lg font-extrabold tracking-tight text-[#0E0E10] sm:text-xl">
-                  DOMUS<span className="font-semibold text-[#52525B]">-ES</span>
-                </span>
-              </button>
-            </div>
-
-            {/* Desktop Single-Row Nav: Categorías (Megamenu) + Quick Links */}
-            <nav
-              aria-label="Navegación principal de Domus-ES"
-              className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-7"
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Izquierda: Hamburguesa móvil + Wordmark DOMUS */}
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Abrir menú y categorías"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-[#0C0C0C] transition-colors hover:bg-[#F2F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C] lg:hidden"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  clearMegaMenuCloseTimeout();
-                  setMegaMenuOpen((open) => !open);
-                }}
-                onMouseEnter={openMegaMenu}
-                onMouseLeave={scheduleMegaMenuClose}
-                aria-expanded={megaMenuOpen}
-                aria-controls="desktop-megamenu"
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b py-1 text-[13px] tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
-                  megaMenuOpen
-                    ? 'border-[#0E0E10] font-semibold text-[#0E0E10]'
-                    : 'border-transparent font-medium text-[#52525B] hover:border-[#0E0E10] hover:text-[#0E0E10]'
-                }`}
-              >
-                <span>Categorías</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    megaMenuOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
 
-              {QUICK_NAV_DEPTS.map((deptId) => {
-                const isActive = activeCategory?.id === deptId;
-                return (
-                  <button
-                    key={deptId}
-                    type="button"
-                    onClick={() => handleDepartmentClick(deptId)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`shrink-0 whitespace-nowrap border-b py-1 text-[13px] tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] ${
-                      isActive
-                        ? 'border-[#0E0E10] font-semibold text-[#0E0E10]'
-                        : 'border-transparent font-medium text-[#52525B] hover:border-[#0E0E10] hover:text-[#0E0E10]'
-                    }`}
-                  >
-                    {deptId}
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={handleFaqClick}
-                className="shrink-0 whitespace-nowrap border-b border-transparent py-1 text-[13px] font-medium tracking-wide text-[#52525B] transition-colors hover:border-[#0E0E10] hover:text-[#0E0E10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-              >
-                ¿Tienes alguna duda?
-              </button>
-            </nav>
-
-            {/* Right: Search + Cart (Single Row) */}
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-              <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
-                <label htmlFor="desktop-catalog-search" className="sr-only">
-                  Buscar en el catálogo de Domus-ES
-                </label>
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#71717A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="desktop-catalog-search"
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Buscar producto..."
-                  className="h-10 w-40 rounded-md border border-[#D4D4D8] bg-white/80 pr-3 pl-9 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:border-[#0E0E10] focus:outline-none xl:w-52"
-                />
-              </form>
-
-              <button
-                type="button"
-                onClick={() => setMobileSearchOpen((v) => !v)}
-                aria-label={mobileSearchOpen ? 'Cerrar buscador' : 'Buscar productos'}
-                aria-expanded={mobileSearchOpen}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0E0E10] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] md:hidden"
-              >
-                {mobileSearchOpen ? (
-                  <X className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Search className="h-5 w-5" aria-hidden="true" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={openDrawer}
-                aria-label={`Abrir carrito (${totalItems} productos)`}
-                className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[#D4D4D8] bg-white/80 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-              >
-                <ShoppingBag className="h-4 w-4 text-[#0E0E10]" aria-hidden="true" />
-                <span className="hidden sm:inline">Carrito</span>
-                <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0E0E10] px-1.5 text-[11px] font-bold text-[#FFFFFF]">
-                  {totalItems}
-                </span>
-              </button>
-            </div>
+            <a
+              href={assetUrl('/')}
+              onClick={(e) => {
+                onSearchChange('');
+                handleRouteClick(e, '/');
+              }}
+              className="dm-display inline-flex min-h-11 items-center text-xl font-bold uppercase tracking-[0.06em] text-[#0C0C0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
+            >
+              DOMUS
+            </a>
           </div>
 
-          {/* Desktop Apple Glassmorphism Megamenu */}
-          {megaMenuOpen && (
-            <div
-              id="desktop-megamenu"
-              data-lenis-prevent
+          {/* Centro (desktop): 4 accesos tipográficos planos + botón Índice [10] */}
+          <nav
+            aria-label="Navegación principal de Domus-ES"
+            className="hidden lg:flex lg:items-center lg:gap-7"
+          >
+            <a
+              href="#catalogo"
+              onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
+              className="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-medium tracking-[0.04em] text-[#0C0C0C] underline-offset-4 hover:underline"
+            >
+              Catálogo
+            </a>
+
+            <a
+              href={assetUrl('/categoria/hogar')}
+              onClick={(e) => handleRouteClick(e, '/categoria/hogar')}
+              aria-current={activeCategory?.slug === 'hogar' ? 'page' : undefined}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-[13px] tracking-[0.04em] text-[#0C0C0C] underline-offset-4 hover:underline ${
+                activeCategory?.slug === 'hogar' ? 'font-bold underline' : 'font-medium'
+              }`}
+            >
+              Hogar
+            </a>
+
+            <a
+              href={assetUrl('/categoria/salud')}
+              onClick={(e) => handleRouteClick(e, '/categoria/salud')}
+              aria-current={activeCategory?.slug === 'salud' ? 'page' : undefined}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-[13px] tracking-[0.04em] text-[#0C0C0C] underline-offset-4 hover:underline ${
+                activeCategory?.slug === 'salud' ? 'font-bold underline' : 'font-medium'
+              }`}
+            >
+              Salud
+            </a>
+
+            <a
+              href={assetUrl('/atencion-al-cliente')}
+              onClick={(e) => handleRouteClick(e, '/atencion-al-cliente')}
+              aria-current={route === '/atencion-al-cliente' ? 'page' : undefined}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-[13px] tracking-[0.04em] text-[#0C0C0C] underline-offset-4 hover:underline ${
+                route === '/atencion-al-cliente' ? 'font-bold underline' : 'font-medium'
+              }`}
+            >
+              Ayuda
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                clearMegaMenuCloseTimeout();
+                setMegaMenuOpen((open) => !open);
+              }}
               onMouseEnter={openMegaMenu}
               onMouseLeave={scheduleMegaMenuClose}
-              className="absolute right-3 left-3 top-[calc(100%+8px)] z-50 hidden max-h-[78dvh] overflow-y-auto rounded-3xl border border-black/[0.10] bg-white/[0.97] p-6 shadow-[0_24px_64px_rgba(14,14,16,0.16)] backdrop-blur-2xl backdrop-saturate-150 lg:block sm:right-6 sm:left-6 lg:right-8 lg:left-8"
+              aria-expanded={megaMenuOpen}
+              aria-controls="desktop-megamenu"
+              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2.5 text-[13px] font-medium tracking-[0.04em] transition-colors ${
+                megaMenuOpen
+                  ? 'bg-[#0C0C0C] text-[#FAFAFA]'
+                  : 'text-[#0C0C0C] hover:bg-[#F2F2F0]'
+              }`}
             >
-              <div className="grid grid-cols-12 gap-6">
-                {/* Left 8 cols: 10 Original Categories grouped cleanly */}
-                <div className="col-span-8 grid grid-cols-3 gap-6 border-r border-black/[0.08] pr-6">
-                  {MEGAMENU_GROUPS.map((group) => (
-                    <div key={group.title}>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">
-                        {group.title}
-                      </p>
-                      <ul className="mt-3 space-y-1">
-                        {group.items.map((deptId) => {
-                          const meta = DEPARTMENTS.find((d) => d.id === deptId);
-                          const isSelected = activeCategory?.id === deptId;
-                          return (
-                            <li key={deptId}>
-                              <button
-                                type="button"
-                                onClick={() => handleDepartmentClick(deptId)}
-                                className={`group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left transition-colors ${
-                                  isSelected
-                                    ? 'bg-[#0E0E10] text-[#FFFFFF]'
-                                    : 'text-[#0E0E10] hover:bg-black/[0.05]'
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <p className="text-sm font-bold">{deptId}</p>
-                                  {meta && (
-                                    <p
-                                      className={`truncate text-[11px] ${
-                                        isSelected ? 'text-[#D4D4D8]' : 'text-[#71717A]'
-                                      }`}
-                                    >
-                                      {meta.tagline}
-                                    </p>
-                                  )}
-                                </div>
-                                <ChevronRight
-                                  className={`h-4 w-4 shrink-0 ${
-                                    isSelected ? 'text-[#FFFFFF]' : 'text-[#71717A]'
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ))}
+              <span>Índice</span>
+              <span className="dm-mono text-xs">[10]</span>
+            </button>
+          </nav>
+
+          {/* Derecha: lupa móvil + Cesta [N] */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((v) => !v)}
+              aria-label={mobileSearchOpen ? 'Cerrar buscador' : 'Buscar productos'}
+              aria-expanded={mobileSearchOpen}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-[#0C0C0C] transition-colors hover:bg-[#F2F2F0] lg:hidden"
+            >
+              {mobileSearchOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Search className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label={`Abrir cesta (${totalItems} productos)`}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-none border border-[#0C0C0C] bg-[#FAFAFA] px-3.5 text-[13px] font-semibold tracking-[0.04em] text-[#0C0C0C] transition-colors hover:bg-[#0C0C0C] hover:text-[#FAFAFA]"
+            >
+              <span>Cesta</span>
+              <span className="dm-mono text-xs">[{totalItems}]</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mega-Índice Arquitectónico Desktop a ancho completo */}
+        {megaMenuOpen && (
+          <div
+            id="desktop-megamenu"
+            data-lenis-prevent
+            onMouseEnter={openMegaMenu}
+            onMouseLeave={scheduleMegaMenuClose}
+            className="absolute right-0 left-0 top-full z-50 hidden max-h-[82dvh] overflow-y-auto border-b border-[#0C0C0C] bg-[#FAFAFA] lg:block"
+          >
+            <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+              {/* Buscador instantáneo inline */}
+              <form onSubmit={handleSearchSubmit} className="mb-6">
+                <label htmlFor="desktop-megamenu-search" className="sr-only">
+                  Buscar en los 18 productos de Domus-ES
+                </label>
+                <div className="flex items-stretch border border-[#0C0C0C] bg-[#FAFAFA]">
+                  <div className="relative flex flex-1 items-center">
+                    <Search
+                      className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#52524E]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="desktop-megamenu-search"
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => onSearchChange(e.target.value)}
+                      placeholder="Buscar en el catálogo (ej. Brasa, Amparo, BabyNap, lámpara...)"
+                      className="h-11 w-full rounded-none bg-transparent pr-4 pl-10 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none"
+                    />
+                  </div>
+                  {searchQuery.trim() !== '' && (
+                    <button
+                      type="button"
+                      onClick={() => onSearchChange('')}
+                      className="dm-mono inline-flex min-h-11 items-center border-l border-[#D4D4CE] px-4 text-xs uppercase text-[#52524E] hover:bg-[#F2F2F0] hover:text-[#0C0C0C]"
+                    >
+                      Limpiar
+                    </button>
+                  )}
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-11 items-center border-l border-[#0C0C0C] bg-[#0C0C0C] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA] hover:bg-[#262624]"
+                  >
+                    Ver en catálogo
+                  </button>
                 </div>
 
-                {/* Right 4 cols: Featured Landings (Brasa & BabyNap) */}
-                <div className="col-span-4 flex flex-col justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#71717A]">
-                      Productos destacados con envío gratis
-                    </p>
-                    <div className="mt-3 space-y-2.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMegaMenuOpen(false);
-                          navigate('/brasa');
-                        }}
-                        className="group flex w-full items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/80 p-2.5 text-left transition-all hover:border-[#C84B28]/40 hover:bg-white"
-                      >
-                        <img
-                          src={assetUrl('/images/original/brasa/brasa-1.webp')}
-                          alt="Barbacoa Brasa sin humo"
-                          className="aspect-square h-14 w-14 shrink-0 rounded-xl object-cover"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <span className="inline-block rounded-full bg-[#FDF1ED] px-2 py-0.5 text-[10px] font-bold text-[#C84B28]">
-                            Hogar · 39,99 €
-                          </span>
-                          <p className="mt-0.5 truncate text-sm font-bold text-[#0E0E10]">
-                            Brasa — Barbacoa Antihumo
-                          </p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-[#52525B] group-hover:text-[#0E0E10]" aria-hidden="true" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMegaMenuOpen(false);
-                          navigate('/babynap');
-                        }}
-                        className="group flex w-full items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/80 p-2.5 text-left transition-all hover:border-[#3F7D6B]/40 hover:bg-white"
-                      >
-                        <img
-                          src={assetUrl('/images/original/babynap/babynap-1.jpg')}
-                          alt="Cojín ergonómico BabyNap para bebés"
-                          className="aspect-square h-14 w-14 shrink-0 rounded-xl object-cover"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <span className="inline-block rounded-full bg-[#ECF5F2] px-2 py-0.5 text-[10px] font-bold text-[#3F7D6B]">
-                            Salud · 36,99 €
-                          </span>
-                          <p className="mt-0.5 truncate text-sm font-bold text-[#0E0E10]">
-                            BabyNap — Cojín para Bebés
-                          </p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-[#52525B] group-hover:text-[#0E0E10]" aria-hidden="true" />
-                      </button>
-                    </div>
+                {/* Resultados en vivo de los 18 productos */}
+                {searchQuery.trim() !== '' && (
+                  <div className="mt-3">
+                    {liveSearchResults.length === 0 ? (
+                      <p className="border border-[#D4D4CE] bg-[#F2F2F0] px-4 py-3 text-xs text-[#52524E]">
+                        Sin coincidencias directas para «{searchQuery}». Prueba con otro término o limpia el filtro.
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-3 border-t border-l border-[#D4D4CE]">
+                        {liveSearchResults.map((product) => (
+                          <a
+                            key={product.id}
+                            href={assetUrl(product.route)}
+                            onClick={(e) => handleRouteClick(e, product.route)}
+                            className="flex min-h-11 items-center gap-3 border-r border-b border-[#D4D4CE] bg-[#FAFAFA] p-3 text-left transition-colors hover:bg-[#F2F2F0]"
+                          >
+                            <img
+                              src={assetUrl(product.image)}
+                              alt={product.name}
+                              className="aspect-square h-12 w-12 shrink-0 border border-[#D4D4CE] bg-[#F2F2F0] object-cover"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-xs font-semibold text-[#0C0C0C]">
+                                {product.name}
+                              </p>
+                              <p className="dm-mono mt-0.5 text-[11px] text-[#52524E]">
+                                {product.department} · {formatEUR(product.price)}
+                              </p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
+                )}
+              </form>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMegaMenuOpen(false);
-                      if (route !== '/') {
-                        navigate('/', { anchor: 'catalogo' });
-                      } else {
-                        scrollToId('catalogo');
-                      }
-                    }}
-                    className="inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-[#0E0E10] px-4 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#18181B]"
-                  >
-                    Ver todo el catálogo
-                  </button>
+              {/* Tabla 2 columnas (5 + 5) separadas por filetes 1px */}
+              <div className="flex items-center justify-between border-b border-[#0C0C0C] pb-2">
+                <p className="dm-mono text-[11px] uppercase tracking-[0.12em] text-[#52524E]">
+                  Índice de archivo · 10 categorías Domus-ES
+                </p>
+                <a
+                  href="#catalogo"
+                  onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
+                  className="dm-mono text-[11px] uppercase tracking-[0.08em] text-[#0C0C0C] underline-offset-4 hover:underline"
+                >
+                  Ver 18 piezas ↗
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 border-l border-[#D4D4CE]">
+                <div className="border-r border-[#0C0C0C]">
+                  {LEFT_COLUMN_DEPTS.map((dept, i) => renderDeptRow(dept, i))}
+                </div>
+                <div className="border-r border-[#D4D4CE]">
+                  {RIGHT_COLUMN_DEPTS.map((dept, i) => renderDeptRow(dept, i + 5))}
                 </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* Mobile Expandable Search Row */}
-          {mobileSearchOpen && (
-            <form onSubmit={handleSearchSubmit} className="border-t border-black/[0.08] py-2.5 md:hidden">
+        {/* Buscador inline móvil */}
+        {mobileSearchOpen && (
+          <div className="border-t border-[#0C0C0C] bg-[#FAFAFA] px-4 py-3 lg:hidden">
+            <form onSubmit={handleSearchSubmit}>
               <label htmlFor="mobile-inline-search" className="sr-only">
                 Buscar producto en Domus-ES
               </label>
-              <div className="relative flex items-center gap-2">
-                <div className="relative flex-1">
+              <div className="flex items-stretch border border-[#0C0C0C] bg-[#FAFAFA]">
+                <div className="relative flex flex-1 items-center">
                   <Search
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
+                    className="pointer-events-none absolute left-3 h-4 w-4 text-[#52524E]"
                     aria-hidden="true"
                   />
                   <input
@@ -456,217 +448,218 @@ export const Header: React.FC<HeaderProps> = ({
                     type="search"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    placeholder="Buscar Brasa, BabyNap, compresor..."
+                    placeholder="Buscar producto..."
                     autoFocus
-                    className="h-11 w-full rounded-full border border-[#D4D4D8] bg-[#FFFFFF] pr-4 pl-10 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:border-[#0E0E10] focus:outline-none"
+                    className="h-11 w-full rounded-none bg-transparent pr-3 pl-9 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-11 shrink-0 rounded-full bg-[#0E0E10] px-4 text-xs font-semibold text-[#FFFFFF]"
+                  className="inline-flex min-h-11 shrink-0 items-center border-l border-[#0C0C0C] bg-[#0C0C0C] px-4 text-xs font-semibold uppercase tracking-[0.06em] text-[#FAFAFA]"
                 >
                   Ir
                 </button>
               </div>
             </form>
-          )}
-        </div>
-      ) : (
-        /* Distraction-Free Landing Header (/brasa or /babynap) */
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#52525B] transition-colors hover:bg-black/5 hover:text-[#0E0E10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10] sm:text-sm"
-              >
-                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">Volver a Domus-ES</span>
-              </button>
 
-              <span className="hidden h-4 w-px bg-[#D4D4D8] sm:inline-block" aria-hidden="true" />
-
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="hidden shrink-0 whitespace-nowrap text-lg font-extrabold tracking-tight text-[#0E0E10] sm:inline-flex"
-              >
-                DOMUS<span className="font-semibold text-[#52525B]">-ES</span>
-              </button>
-            </div>
-
-            <div className="hidden items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#15803D] lg:inline-flex">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Stock en España · Entrega 48–72 h</span>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={handleFaqClick}
-                className="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium text-[#52525B] transition-colors hover:bg-black/5 hover:text-[#0E0E10] sm:inline-flex"
-              >
-                Dudas frecuentes
-              </button>
-
-              <button
-                type="button"
-                onClick={openDrawer}
-                aria-label={`Abrir carrito (${totalItems} productos)`}
-                className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[#D4D4D8] bg-white/80 px-3.5 text-sm font-semibold text-[#0E0E10] transition-colors hover:border-[#0E0E10] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E10]"
-              >
-                <ShoppingBag className="h-4 w-4 text-[#0E0E10]" aria-hidden="true" />
-                <span className="hidden sm:inline">Carrito</span>
-                <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0E0E10] px-1.5 text-[11px] font-bold text-[#FFFFFF]">
-                  {totalItems}
-                </span>
-              </button>
-            </div>
+            {searchQuery.trim() !== '' && liveSearchResults.length > 0 && (
+              <ul className="mt-2 border-t border-l border-[#D4D4CE]">
+                {liveSearchResults.slice(0, 4).map((product) => (
+                  <li key={product.id}>
+                    <a
+                      href={assetUrl(product.route)}
+                      onClick={(e) => handleRouteClick(e, product.route)}
+                      className="flex min-h-11 items-center gap-3 border-r border-b border-[#D4D4CE] bg-[#FAFAFA] p-2.5"
+                    >
+                      <img
+                        src={assetUrl(product.image)}
+                        alt={product.name}
+                        className="aspect-square h-10 w-10 shrink-0 border border-[#D4D4CE] object-cover"
+                      />
+                      <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[#0C0C0C]">
+                        {product.name}
+                      </span>
+                      <span className="dm-mono shrink-0 text-xs text-[#0C0C0C]">
+                        {formatEUR(product.price)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
-      {/* Mobile Drawer Modal (<dialog>) */}
+      {/* Drawer móvil arquitectónico */}
       <dialog
         ref={mobileMenuDialogRef}
+        data-lenis-prevent
         aria-labelledby="mobile-drawer-title"
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="m-0 h-full max-h-none w-[min(340px,88vw)] max-w-none border-r border-[#E4E4E7] bg-[#FFFFFF] p-0 text-[#0E0E10] shadow-2xl"
+        className="m-0 h-full max-h-none w-[min(360px,90vw)] max-w-none rounded-none border-r border-[#0C0C0C] bg-[#FAFAFA] p-0 text-[#0C0C0C]"
       >
-        <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-[#E4E4E7] px-4 py-3.5">
-            <h2 id="mobile-drawer-title" className="text-base font-extrabold tracking-tight">
-              DOMUS<span className="font-semibold text-[#52525B]">-ES</span> · Categorías
+        <div className="flex h-full flex-col bg-[#FAFAFA]">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#0C0C0C] px-4 py-3">
+            <h2
+              id="mobile-drawer-title"
+              className="dm-display text-lg font-bold uppercase tracking-[0.06em]"
+            >
+              DOMUS <span className="dm-mono text-xs font-normal text-[#52524E]">[10]</span>
             </h2>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Cerrar menú"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#52525B] hover:bg-[#F6F6F7] hover:text-[#0E0E10]"
               autoFocus
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none text-[#0C0C0C] hover:bg-[#F2F2F0]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 py-4">
+          <div
+            data-lenis-prevent
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4"
+          >
+            {/* Buscador al inicio */}
             <form onSubmit={handleSearchSubmit} className="mb-5">
               <label
                 htmlFor="drawer-search-input"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#71717A]"
+                className="dm-mono mb-1.5 block text-[11px] uppercase tracking-[0.1em] text-[#52524E]"
               >
-                Buscar producto
+                Buscar productos
               </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="drawer-search-input"
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Ej. Brasa, BabyNap, lámpara..."
-                  className="h-11 w-full rounded-xl border border-[#D4D4D8] bg-[#FFFFFF] pr-3 pl-10 text-sm text-[#0E0E10] placeholder:text-[#71717A] focus:border-[#0E0E10] focus:outline-none"
-                />
+              <div className="flex items-stretch border border-[#0C0C0C] bg-[#FAFAFA]">
+                <div className="relative flex flex-1 items-center">
+                  <Search
+                    className="pointer-events-none absolute left-3 h-4 w-4 text-[#52524E]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="drawer-search-input"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => onSearchChange(e.target.value)}
+                    placeholder="Ej. Brasa, BabyNap, Amparo..."
+                    className="h-11 w-full rounded-none bg-transparent pr-3 pl-9 text-sm text-[#0C0C0C] placeholder:text-[#52524E] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 shrink-0 items-center border-l border-[#0C0C0C] bg-[#0C0C0C] px-3.5 text-xs font-semibold uppercase text-[#FAFAFA]"
+                >
+                  Ir
+                </button>
               </div>
+
+              {searchQuery.trim() !== '' && liveSearchResults.length > 0 && (
+                <ul className="mt-2 border-t border-l border-[#D4D4CE]">
+                  {liveSearchResults.slice(0, 4).map((product) => (
+                    <li key={product.id}>
+                      <a
+                        href={assetUrl(product.route)}
+                        onClick={(e) => handleRouteClick(e, product.route)}
+                        className="flex min-h-11 items-center gap-2.5 border-r border-b border-[#D4D4CE] bg-[#F2F2F0] px-3 py-2 text-xs font-medium text-[#0C0C0C]"
+                      >
+                        <span className="min-w-0 flex-1 truncate">{product.name}</span>
+                        <span className="dm-mono shrink-0">{formatEUR(product.price)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </form>
 
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-              Las 10 categorías de Domus-ES
+            {/* Las 10 categorías con filetes 1px */}
+            <p className="dm-mono mb-2 text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+              Categorías
             </p>
-            <ul className="space-y-1">
+            <ul className="border-t border-[#D4D4CE]">
               <li>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    if (route !== '/') {
-                      navigate('/', { anchor: 'catalogo' });
-                    } else {
-                      scrollToId('catalogo');
-                    }
-                  }}
-                  className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors ${
+                <a
+                  href="#catalogo"
+                  onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
+                  className={`flex min-h-11 items-center justify-between border-b border-[#D4D4CE] px-2 text-sm font-semibold ${
                     route === '/'
-                      ? 'bg-[#0E0E10] text-[#FFFFFF]'
-                      : 'text-[#0E0E10] hover:bg-[#F6F6F7]'
+                      ? 'bg-[#0C0C0C] text-[#FAFAFA]'
+                      : 'text-[#0C0C0C] hover:bg-[#F2F2F0]'
                   }`}
                 >
-                  <span>Todos los productos</span>
-                  <ChevronRight className="h-4 w-4 opacity-60" aria-hidden="true" />
-                </button>
+                  <span>Todo el catálogo</span>
+                  <span className="dm-mono text-xs">[18]</span>
+                </a>
               </li>
-              {DEPARTMENTS.map((dept) => {
+              {DEPARTMENTS.map((dept, idx) => {
                 const isSelected = activeCategory?.id === dept.id;
+                const deptRoute = getDepartmentRoute(dept.id);
+                const count = productCountByDept[dept.id] ?? 0;
                 return (
                   <li key={dept.id}>
-                    <button
-                      type="button"
-                      onClick={() => handleDepartmentClick(dept.id)}
+                    <a
+                      href={assetUrl(deptRoute)}
+                      onClick={(e) => handleRouteClick(e, deptRoute)}
                       aria-current={isSelected ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-medium transition-colors ${
+                      className={`flex min-h-11 items-center justify-between border-b border-[#D4D4CE] px-2 text-sm ${
                         isSelected
-                          ? 'bg-[#0E0E10] font-semibold text-[#FFFFFF]'
-                          : 'text-[#0E0E10] hover:bg-[#F6F6F7]'
+                          ? 'bg-[#0C0C0C] font-semibold text-[#FAFAFA]'
+                          : 'font-medium text-[#0C0C0C] hover:bg-[#F2F2F0]'
                       }`}
                     >
-                      <span>{dept.label}</span>
-                      <ChevronRight className="h-4 w-4 opacity-60" aria-hidden="true" />
-                    </button>
+                      <span className="flex items-baseline gap-2.5 truncate">
+                        <span className="dm-mono text-xs text-[#52524E]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="truncate">{dept.label}</span>
+                      </span>
+                      <span className="dm-mono text-xs text-[#52524E]">
+                        [{String(count).padStart(2, '0')}]
+                      </span>
+                    </a>
                   </li>
                 );
               })}
             </ul>
 
-            <button
-              type="button"
-              onClick={handleFaqClick}
-              className="mt-4 flex min-h-11 w-full items-center gap-2 rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] px-3 text-left text-sm font-semibold text-[#0E0E10] hover:bg-[#E4E4E7]/60"
-            >
-              <HelpCircle className="h-4 w-4 text-[#52525B]" aria-hidden="true" />
-              <span>¿Tienes alguna duda?</span>
-            </button>
-
-            <div className="mt-5 space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                Landings de producto
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate('/brasa');
-                }}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] px-3.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#E4E4E7]/60"
-              >
-                <span className="flex items-center gap-2.5">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#C84B28]" aria-hidden="true" />
-                  <span>Brasa — Barbacoa Antihumo</span>
-                </span>
-                <span className="tabular-nums text-[#52525B]">39,99 €</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate('/babynap');
-                }}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F6F6F7] px-3.5 text-xs font-bold text-[#0E0E10] transition-colors hover:bg-[#E4E4E7]/60"
-              >
-                <span className="flex items-center gap-2.5">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#3F7D6B]" aria-hidden="true" />
-                  <span>BabyNap — Cojín para Bebés</span>
-                </span>
-                <span className="tabular-nums text-[#52525B]">36,99 €</span>
-              </button>
-            </div>
+            {/* Enlaces de ayuda */}
+            <p className="dm-mono mt-6 mb-2 text-[11px] uppercase tracking-[0.1em] text-[#52524E]">
+              Ayuda al cliente
+            </p>
+            <ul className="border-t border-[#D4D4CE]">
+              {[
+                { label: 'Atención al cliente', route: '/atencion-al-cliente' as RoutePath },
+                { label: 'Envíos y entregas', route: '/envios-y-entregas' as RoutePath },
+                {
+                  label: 'Devoluciones (30 días)',
+                  route: '/devoluciones-y-reembolsos' as RoutePath,
+                },
+                { label: 'Garantías', route: '/garantias' as RoutePath },
+              ].map((link) => (
+                <li key={link.route}>
+                  <a
+                    href={assetUrl(link.route)}
+                    onClick={(e) => handleRouteClick(e, link.route)}
+                    className="flex min-h-11 items-center justify-between border-b border-[#D4D4CE] px-2 text-sm font-medium text-[#0C0C0C] hover:bg-[#F2F2F0]"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#52524E]" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="#faqs"
+                  onClick={(e) => handleRouteClick(e, '/', 'faqs')}
+                  className="flex min-h-11 items-center justify-between border-b border-[#D4D4CE] px-2 text-sm font-medium text-[#0C0C0C] hover:bg-[#F2F2F0]"
+                >
+                  <span>Preguntas frecuentes</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#52524E]" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </dialog>
-      </header>
     </>
   );
 };
