@@ -30,10 +30,10 @@ export const Footer: React.FC = () => {
     <footer className="border-t border-[#2E2925] bg-[#1C1917] pt-14 pb-10 text-[#FAF8F4]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#2E2925] pb-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Columna 1: domus.es + Contacto */}
+          {/* Columna 1: Domus.es + Contacto */}
           <div>
             <p className="dm-display text-2xl font-semibold tracking-[-0.02em] text-[#FAF8F4]">
-              domus<span className="text-[#A8C1D8]">.es</span>
+              Domus<span className="text-[#A8C1D8]">.es</span>
             </p>
 
             <p className="mt-4 text-xs leading-relaxed text-[#D6CEC2]">

@@ -187,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
         className="sticky top-0 z-40 border-b border-[#E5DDD2] bg-[#FAF8F4]/95"
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Izquierda: Wordmark elegante domus.es */}
+          {/* Izquierda: Wordmark elegante Domus.es */}
           <a
             href={assetUrl('/')}
             onClick={(e) => {
@@ -196,14 +196,41 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
             }}
             className="dm-display inline-flex min-h-11 shrink-0 items-center text-2xl font-semibold tracking-[-0.02em] text-[#1C1917] transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
           >
-            domus<span className="text-[#1B3B5A]">.es</span>
+            Domus<span className="text-[#1B3B5A]">.es</span>
           </a>
 
-          {/* Centro (desktop): enlaces limpios + Categorías */}
+          {/* Centro (desktop): ÚNICAMENTE 3 elementos (Categorías, Catálogo, Ayuda) */}
           <nav
             aria-label="Navegación principal de Domus-ES"
             className="hidden lg:flex lg:items-center lg:gap-7"
           >
+            <button
+              type="button"
+              onClick={() => {
+                clearMegaMenuCloseTimeout();
+                setMegaMenuOpen((open) => !open);
+              }}
+              onMouseEnter={openMegaMenu}
+              onMouseLeave={scheduleMegaMenuClose}
+              aria-expanded={megaMenuOpen}
+              aria-controls="desktop-megamenu"
+              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm transition-colors ${
+                megaMenuOpen
+                  ? 'bg-[#F1ECE4] font-semibold text-[#1B3B5A]'
+                  : activeCategory
+                    ? 'font-semibold text-[#1B3B5A] hover:bg-[#F1ECE4]/70'
+                    : 'font-medium text-[#1C1917] hover:bg-[#F1ECE4]/70 hover:text-[#1B3B5A]'
+              }`}
+            >
+              <span>Categorías</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  megaMenuOpen ? 'rotate-180 text-[#1B3B5A]' : 'text-[#57534E]'
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
             <a
               href={assetUrl('/catalogo')}
               onClick={(e) => handleRouteClick(e, '/catalogo')}
@@ -218,32 +245,6 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
             </a>
 
             <a
-              href={assetUrl('/categoria/hogar')}
-              onClick={(e) => handleRouteClick(e, '/categoria/hogar')}
-              aria-current={activeCategory?.slug === 'hogar' ? 'page' : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm underline-offset-4 transition-colors hover:text-[#1B3B5A] hover:underline ${
-                activeCategory?.slug === 'hogar'
-                  ? 'font-semibold text-[#1B3B5A] underline'
-                  : 'font-medium text-[#1C1917]'
-              }`}
-            >
-              Hogar
-            </a>
-
-            <a
-              href={assetUrl('/categoria/salud')}
-              onClick={(e) => handleRouteClick(e, '/categoria/salud')}
-              aria-current={activeCategory?.slug === 'salud' ? 'page' : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm underline-offset-4 transition-colors hover:text-[#1B3B5A] hover:underline ${
-                activeCategory?.slug === 'salud'
-                  ? 'font-semibold text-[#1B3B5A] underline'
-                  : 'font-medium text-[#1C1917]'
-              }`}
-            >
-              Salud
-            </a>
-
-            <a
               href={assetUrl('/atencion-al-cliente')}
               onClick={(e) => handleRouteClick(e, '/atencion-al-cliente')}
               aria-current={route === '/atencion-al-cliente' ? 'page' : undefined}
@@ -255,31 +256,6 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
             >
               Ayuda
             </a>
-
-            <button
-              type="button"
-              onClick={() => {
-                clearMegaMenuCloseTimeout();
-                setMegaMenuOpen((open) => !open);
-              }}
-              onMouseEnter={openMegaMenu}
-              onMouseLeave={scheduleMegaMenuClose}
-              aria-expanded={megaMenuOpen}
-              aria-controls="desktop-megamenu"
-              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors ${
-                megaMenuOpen
-                  ? 'bg-[#F1ECE4] text-[#1B3B5A]'
-                  : 'text-[#1C1917] hover:bg-[#F1ECE4]/70 hover:text-[#1B3B5A]'
-              }`}
-            >
-              <span>Categorías</span>
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  megaMenuOpen ? 'rotate-180 text-[#1B3B5A]' : 'text-[#57534E]'
-                }`}
-                aria-hidden="true"
-              />
-            </button>
           </nav>
 
           {/* Derecha: lupa móvil, Cesta, hamburguesa móvil */}
@@ -567,7 +543,7 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
               id="mobile-drawer-title"
               className="dm-display text-xl font-semibold tracking-[-0.02em] text-[#1C1917]"
             >
-              domus<span className="text-[#1B3B5A]">.es</span>
+              Domus<span className="text-[#1B3B5A]">.es</span>
             </h2>
             <button
               type="button"
@@ -641,57 +617,82 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
               </form>
             </search>
 
-            {/* Las 10 categorías */}
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-              Categorías
-            </p>
-            <ul className="divide-y divide-[#E5DDD2] overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]">
-              <li>
+            {/* Navegación principal móvil: ÚNICAMENTE 3 elementos (Categorías, Catálogo, Ayuda) */}
+            <nav aria-label="Navegación principal móvil">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+                Menú principal
+              </p>
+              <div className="divide-y divide-[#E5DDD2] overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]">
+                <details className="dm-accordion">
+                  <summary
+                    className={`flex min-h-11 items-center justify-between px-3.5 text-sm font-medium transition-colors hover:bg-[#F1ECE4]/60 ${
+                      activeCategory ? 'bg-[#EBF1F6] font-semibold text-[#1B3B5A]' : 'text-[#1C1917]'
+                    }`}
+                  >
+                    <span>Categorías</span>
+                  </summary>
+                  <ul className="divide-y divide-[#E5DDD2] border-t border-[#E5DDD2] bg-[#FAF8F4]/70">
+                    {DEPARTMENTS.map((dept) => {
+                      const isSelected = activeCategory?.id === dept.id;
+                      const deptRoute = getDepartmentRoute(dept.id);
+                      const count = productCountByDept[dept.id] ?? 0;
+                      return (
+                        <li key={dept.id}>
+                          <a
+                            href={assetUrl(deptRoute)}
+                            onClick={(e) => handleRouteClick(e, deptRoute)}
+                            aria-current={isSelected ? 'page' : undefined}
+                            className={`flex min-h-11 items-center justify-between px-4 text-sm transition-colors ${
+                              isSelected
+                                ? 'bg-[#EBF1F6] font-semibold text-[#1B3B5A]'
+                                : 'font-medium text-[#1C1917] hover:bg-[#F1ECE4]/60'
+                            }`}
+                          >
+                            <span className="truncate">{dept.label}</span>
+                            <span className="dm-price text-xs text-[#57534E]">{count}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+
                 <a
                   href={assetUrl('/catalogo')}
                   onClick={(e) => handleRouteClick(e, '/catalogo')}
                   aria-current={isCatalog ? 'page' : undefined}
-                  className={`flex min-h-11 items-center justify-between px-3.5 text-sm font-semibold transition-colors ${
+                  className={`flex min-h-11 items-center justify-between px-3.5 text-sm transition-colors ${
                     isCatalog
-                      ? 'bg-[#EBF1F6] text-[#1B3B5A]'
-                      : 'text-[#1C1917] hover:bg-[#F1ECE4]/60'
+                      ? 'bg-[#EBF1F6] font-semibold text-[#1B3B5A]'
+                      : 'font-medium text-[#1C1917] hover:bg-[#F1ECE4]/60'
                   }`}
                 >
                   <span>Catálogo</span>
-                  <span className="dm-price text-xs">{PRODUCTS.length}</span>
+                  <span className="dm-price text-xs text-[#57534E]">{PRODUCTS.length}</span>
                 </a>
-              </li>
-              {DEPARTMENTS.map((dept) => {
-                const isSelected = activeCategory?.id === dept.id;
-                const deptRoute = getDepartmentRoute(dept.id);
-                const count = productCountByDept[dept.id] ?? 0;
-                return (
-                  <li key={dept.id}>
-                    <a
-                      href={assetUrl(deptRoute)}
-                      onClick={(e) => handleRouteClick(e, deptRoute)}
-                      aria-current={isSelected ? 'page' : undefined}
-                      className={`flex min-h-11 items-center justify-between px-3.5 text-sm transition-colors ${
-                        isSelected
-                          ? 'bg-[#EBF1F6] font-semibold text-[#1B3B5A]'
-                          : 'font-medium text-[#1C1917] hover:bg-[#F1ECE4]/60'
-                      }`}
-                    >
-                      <span className="truncate">{dept.label}</span>
-                      <span className="dm-price text-xs text-[#57534E]">{count}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
 
-            {/* Enlaces de ayuda */}
+                <a
+                  href={assetUrl('/atencion-al-cliente')}
+                  onClick={(e) => handleRouteClick(e, '/atencion-al-cliente')}
+                  aria-current={route === '/atencion-al-cliente' ? 'page' : undefined}
+                  className={`flex min-h-11 items-center justify-between px-3.5 text-sm transition-colors ${
+                    route === '/atencion-al-cliente'
+                      ? 'bg-[#EBF1F6] font-semibold text-[#1B3B5A]'
+                      : 'font-medium text-[#1C1917] hover:bg-[#F1ECE4]/60'
+                  }`}
+                >
+                  <span>Ayuda</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#57534E]" aria-hidden="true" />
+                </a>
+              </div>
+            </nav>
+
+            {/* Enlaces secundarios de información */}
             <p className="mt-6 mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-              Ayuda al cliente
+              Información y envíos
             </p>
             <ul className="divide-y divide-[#E5DDD2] overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]">
               {[
-                { label: 'Atención al cliente', route: '/atencion-al-cliente' as RoutePath },
                 { label: 'Envíos y entregas', route: '/envios-y-entregas' as RoutePath },
                 {
                   label: 'Devoluciones (30 días)',

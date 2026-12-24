@@ -297,6 +297,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
             {/* Izquierda: Galería 1:1 (lg:col-span-7) */}
             <div className="lg:col-span-7">
               <div className="lg:sticky lg:top-24">
+                <div className="dm-hero-fade">
                 {/* Móvil: carrusel horizontal táctil scroll-snap-type: x mandatory */}
                 <div
                   className="md:hidden"
@@ -416,11 +417,12 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                     </div>
                   )}
                 </div>
+                </div>
               </div>
             </div>
 
             {/* Derecha: Buy Box cálido (lg:col-span-5) en orden estricto */}
-            <div className="lg:col-span-5">
+            <div className="dm-hero-fade lg:col-span-5">
               {/* 1. <h1> único */}
               <h1 className="dm-display text-3xl font-semibold text-[#1C1917] sm:text-4xl">
                 {config.headline}
@@ -881,51 +883,51 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
         className="scroll-mt-20 border-b border-[#E5DDD2] bg-[#F1ECE4] py-14 lg:py-20"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Resumen numérico */}
-              <div className="lg:col-span-4">
-                <div className="rounded-2xl border border-[#E5DDD2] bg-[#FFFFFF] p-6">
-                  <div className="flex items-baseline gap-3">
-                    <span className="dm-display text-5xl font-bold text-[#1C1917]">
-                      {config.rating}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Resumen numérico */}
+            <Reveal className="lg:col-span-4">
+              <div className="rounded-2xl border border-[#E5DDD2] bg-[#FFFFFF] p-6">
+                <div className="flex items-baseline gap-3">
+                  <span className="dm-display text-5xl font-bold text-[#1C1917]">
+                    {config.rating}
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="h-4 w-4 fill-[#C2572A] text-[#C2572A]"
+                        />
+                      ))}
                     </span>
-                    <div className="flex flex-col gap-1">
-                      <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={i}
-                            className="h-4 w-4 fill-[#C2572A] text-[#C2572A]"
-                          />
-                        ))}
-                      </span>
-                      <span className="text-xs text-[#57534E]">
-                        Sobre 5 · {config.reviewsCount} reseñas
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 space-y-2.5 border-t border-[#E5DDD2] pt-5">
-                    {config.ratingBars.map((bar) => (
-                      <div key={bar.stars} className="dm-price flex items-center gap-3 text-xs">
-                        <span className="w-8 font-medium text-[#57534E]">{bar.stars} ★</span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F1ECE4]">
-                          <div
-                            className="h-full rounded-full bg-[#C2572A]"
-                            style={{ width: `${bar.pct}%` }}
-                          />
-                        </div>
-                        <span className="w-9 text-right font-semibold text-[#1C1917]">
-                          {bar.pct}%
-                        </span>
-                      </div>
-                    ))}
+                    <span className="text-xs text-[#57534E]">
+                      Sobre 5 · {config.reviewsCount} reseñas
+                    </span>
                   </div>
                 </div>
-              </div>
 
-              {/* Lista de reseñas y filtros */}
-              <div className="lg:col-span-8">
+                <div className="mt-6 space-y-2.5 border-t border-[#E5DDD2] pt-5">
+                  {config.ratingBars.map((bar) => (
+                    <div key={bar.stars} className="dm-price flex items-center gap-3 text-xs">
+                      <span className="w-8 font-medium text-[#57534E]">{bar.stars} ★</span>
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F1ECE4]">
+                        <div
+                          className="h-full rounded-full bg-[#C2572A]"
+                          style={{ width: `${bar.pct}%` }}
+                        />
+                      </div>
+                      <span className="w-9 text-right font-semibold text-[#1C1917]">
+                        {bar.pct}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Lista de reseñas y filtros */}
+            <div className="lg:col-span-8">
+              <Reveal scale={false}>
                 <h2 className="dm-display text-2xl font-semibold text-[#1C1917] sm:text-3xl">
                   {config.reviewsSection.heading}
                 </h2>
@@ -950,13 +952,12 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                     );
                   })}
                 </div>
+              </Reveal>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {filteredReviews.map((review) => (
-                    <article
-                      key={review.id}
-                      className="flex flex-col justify-between rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-5"
-                    >
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {filteredReviews.map((review, idx) => (
+                  <Reveal key={review.id} delay={(idx % 3) * 75} className="h-full">
+                    <article className="flex h-full flex-col justify-between rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[#57534E]">
@@ -990,18 +991,18 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                         <span>{review.date}</span>
                       </div>
                     </article>
-                  ))}
-                </div>
+                  </Reveal>
+                ))}
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Zona 4 — FAQs (#FAF8F4, details.dm-accordion) */}
       <section id="faqs" className="scroll-mt-20 bg-[#FAF8F4] py-14 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <Reveal>
+          <Reveal scale={false}>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
                 <h2 className="dm-display text-3xl font-semibold text-[#1C1917] sm:text-4xl">

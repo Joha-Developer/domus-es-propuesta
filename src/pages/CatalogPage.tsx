@@ -83,7 +83,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             </span>
           </div>
 
-          <div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="dm-hero-fade mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="dm-display text-4xl font-medium text-[#1C1917] sm:text-5xl">
                 Catálogo
@@ -138,7 +138,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
 
       {/* Barra de control + Grid de productos */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal scale={false}>
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Filtrar catálogo por categoría"
@@ -212,6 +213,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             </div>
           </div>
         </div>
+        </Reveal>
 
         {filteredProducts.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4] px-6 py-14 text-center">

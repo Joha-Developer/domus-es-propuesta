@@ -11,6 +11,7 @@ import { INFO_PAGES_LIST, InfoPageConfig } from '../data/infoPages';
 import { useRouter } from '../context/RouterContext';
 import { useLenis } from '../context/LenisContext';
 import { assetUrl } from '../utils/format';
+import { Reveal } from '../components/Reveal';
 
 interface InfoPageProps {
   config: InfoPageConfig;
@@ -205,7 +206,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
             </span>
           </div>
 
-          <div className="mt-7 max-w-3xl">
+          <div className="dm-hero-fade mt-7 max-w-3xl">
             <p className="text-xs font-medium text-[#57534E]">
               {config.updatedLabel}
             </p>
@@ -219,18 +220,17 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
 
           {/* 3 tarjetas resumen */}
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {config.highlights.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] px-5 py-4"
-              >
-                <p className="text-xs font-medium text-[#57534E]">
-                  {item.label}
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-[#1C1917]">
-                  {item.value}
-                </p>
-              </div>
+            {config.highlights.map((item, idx) => (
+              <Reveal key={item.label} scale={false} delay={idx * 75}>
+                <div className="h-full rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] px-5 py-4">
+                  <p className="text-xs font-medium text-[#57534E]">
+                    {item.label}
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold text-[#1C1917]">
+                    {item.value}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -242,10 +242,11 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
           <aside className="lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-24">
               {/* Índice rápido */}
-              <nav
-                aria-label="Índice de secciones"
-                className="overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]"
-              >
+              <Reveal scale={false}>
+                <nav
+                  aria-label="Índice de secciones"
+                  className="overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]"
+                >
                 <p className="border-b border-[#E5DDD2] bg-[#F1ECE4]/70 px-4 py-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                   Índice rápido
                 </p>
@@ -276,8 +277,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                   )}
                 </ul>
               </nav>
+              </Reveal>
 
               {/* Páginas relacionadas */}
+              <Reveal scale={false} delay={75}>
               <div className="rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                   Más en {config.category}
@@ -322,8 +325,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                   </ul>
                 </div>
               </div>
+              </Reveal>
 
               {/* Tarjeta soporte */}
+              <Reveal scale={false} delay={150}>
               <div className="rounded-xl bg-[#1B3B5A] p-5 text-[#FAF8F4]">
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#FAF8F4]/75">
                   Soporte Domus-ES
@@ -339,59 +344,62 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                   <span>soporte@domus-es.com</span>
                 </a>
               </div>
+              </Reveal>
             </div>
           </aside>
 
           {/* Secciones documentales */}
           <div className="space-y-6 lg:col-span-8">
             {config.sections.map((section) => (
-              <article
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-6 sm:p-8"
-              >
-                <h2 className="dm-display text-2xl font-medium text-[#1C1917] sm:text-3xl">
-                  {section.title}
-                </h2>
+              <Reveal key={section.id} scale={false}>
+                <article
+                  id={section.id}
+                  className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#FFFFFF] p-6 sm:p-8"
+                >
+                  <h2 className="dm-display text-2xl font-medium text-[#1C1917] sm:text-3xl">
+                    {section.title}
+                  </h2>
 
-                <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#57534E] sm:text-base">
-                  {section.paragraphs.map((paragraph, pIdx) => (
-                    <p key={pIdx}>{renderFormattedText(paragraph)}</p>
-                  ))}
-                </div>
-
-                {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-5 space-y-2.5 border-t border-[#E5DDD2] pt-5">
-                    {section.bullets.map((bullet, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#57534E]"
-                      >
-                        <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B3B5A]"
-                          aria-hidden="true"
-                        />
-                        <span>{renderFormattedText(bullet)}</span>
-                      </li>
+                  <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#57534E] sm:text-base">
+                    {section.paragraphs.map((paragraph, pIdx) => (
+                      <p key={pIdx}>{renderFormattedText(paragraph)}</p>
                     ))}
-                  </ul>
-                )}
-
-                {section.callout && (
-                  <div className="mt-5 rounded-xl border border-[#E5DDD2] border-l-4 border-l-[#1B3B5A] bg-[#F1ECE4]/70 px-4 py-3.5 text-sm leading-relaxed text-[#1C1917]">
-                    {section.callout}
                   </div>
-                )}
-              </article>
+
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul className="mt-5 space-y-2.5 border-t border-[#E5DDD2] pt-5">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#57534E]"
+                        >
+                          <span
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B3B5A]"
+                            aria-hidden="true"
+                          />
+                          <span>{renderFormattedText(bullet)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.callout && (
+                    <div className="mt-5 rounded-xl border border-[#E5DDD2] border-l-4 border-l-[#1B3B5A] bg-[#F1ECE4]/70 px-4 py-3.5 text-sm leading-relaxed text-[#1C1917]">
+                      {section.callout}
+                    </div>
+                  )}
+                </article>
+              </Reveal>
             ))}
 
             {/* Formulario de contacto en /atencion-al-cliente */}
             {config.hasContactForm && (
-              <section
-                id="formulario-contacto"
-                aria-labelledby="contact-form-heading"
-                className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#F1ECE4] p-6 sm:p-8"
-              >
+              <Reveal scale={false}>
+                <section
+                  id="formulario-contacto"
+                  aria-labelledby="contact-form-heading"
+                  className="scroll-mt-24 rounded-xl border border-[#E5DDD2] bg-[#F1ECE4] p-6 sm:p-8"
+                >
                 <div>
                   <h2
                     id="contact-form-heading"
@@ -671,7 +679,8 @@ export const InfoPage: React.FC<InfoPageProps> = ({ config }) => {
                     </div>
                   </form>
                 )}
-              </section>
+                </section>
+              </Reveal>
             )}
           </div>
         </div>

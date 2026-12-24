@@ -51,7 +51,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
             </span>
           </div>
 
-          <div className="mt-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="dm-hero-fade mt-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="dm-display text-4xl font-medium text-[#1C1917] sm:text-5xl">
                 {category.label}
@@ -65,33 +65,35 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
           </div>
 
           {/* Pills suaves para cambiar entre las 10 categorías */}
-          <nav
-            aria-label="Cambiar de categoría"
-            className="no-scrollbar mt-7 flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
-          >
-            {DEPARTMENTS.map((dept) => {
-              const isCurrent = dept.id === category.id;
-              const deptRoute = getDepartmentRoute(dept.id);
-              return (
-                <a
-                  key={dept.id}
-                  href={assetUrl(deptRoute)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(deptRoute);
-                  }}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
-                    isCurrent
-                      ? 'bg-[#1B3B5A] text-[#FAF8F4]'
-                      : 'border border-[#E5DDD2] bg-[#FFFFFF] text-[#1C1917] hover:border-[#CFC4B4] hover:bg-[#FAF8F4]'
-                  }`}
-                >
-                  {dept.label}
-                </a>
-              );
-            })}
-          </nav>
+          <Reveal scale={false}>
+            <nav
+              aria-label="Cambiar de categoría"
+              className="no-scrollbar mt-7 flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
+            >
+              {DEPARTMENTS.map((dept) => {
+                const isCurrent = dept.id === category.id;
+                const deptRoute = getDepartmentRoute(dept.id);
+                return (
+                  <a
+                    key={dept.id}
+                    href={assetUrl(deptRoute)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(deptRoute);
+                    }}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
+                      isCurrent
+                        ? 'bg-[#1B3B5A] text-[#FAF8F4]'
+                        : 'border border-[#E5DDD2] bg-[#FFFFFF] text-[#1C1917] hover:border-[#CFC4B4] hover:bg-[#FAF8F4]'
+                    }`}
+                  >
+                    {dept.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </Reveal>
         </div>
       </section>
 

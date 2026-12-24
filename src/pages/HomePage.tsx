@@ -128,59 +128,11 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Selección de temporada */}
-      <section
-        aria-labelledby="season-heading"
-        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2
-            id="season-heading"
-            className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
-          >
-            Selección de temporada
-          </h2>
-          <a
-            href={assetUrl('/catalogo')}
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/catalogo');
-            }}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#1B3B5A] underline-offset-4 hover:underline"
-          >
-            <span>Ver todo el catálogo</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-
-        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
-          {seasonProducts.map((product, i) => (
-            <Reveal key={product.id} delay={(i % 4) * 75} className="h-full">
-              <ProductCard product={product} eager={i < 4} />
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <a
-            href={assetUrl('/catalogo')}
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/catalogo');
-            }}
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#1B3B5A] px-7 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
-          >
-            <span>Ver catálogo completo ({PRODUCTS.length})</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      {/* 4. Explora por estancia (#departamentos, banda cálida #F1ECE4) */}
+      {/* 3. Explora por estancia (#departamentos, banda cálida #F1ECE4) */}
       <section
         id="departamentos"
         aria-labelledby="departments-heading"
-        className="scroll-mt-20 border-t border-[#E5DDD2] bg-[#F1ECE4] py-14 sm:py-20"
+        className="scroll-mt-20 border-b border-[#E5DDD2] bg-[#F1ECE4] py-14 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2
@@ -226,6 +178,54 @@ export const HomePage: React.FC = () => {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* 4. Selección de temporada */}
+      <section
+        aria-labelledby="season-heading"
+        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2
+            id="season-heading"
+            className="dm-display text-3xl font-medium text-[#1C1917] sm:text-4xl"
+          >
+            Selección de temporada
+          </h2>
+          <a
+            href={assetUrl('/catalogo')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/catalogo');
+            }}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#1B3B5A] underline-offset-4 hover:underline"
+          >
+            <span>Ver todo el catálogo</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+          {seasonProducts.map((product, i) => (
+            <Reveal key={product.id} delay={(i % 4) * 75} className="h-full">
+              <ProductCard product={product} eager={i < 4} />
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href={assetUrl('/catalogo')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/catalogo');
+            }}
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#1B3B5A] px-7 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B5A]"
+          >
+            <span>Ver catálogo completo ({PRODUCTS.length})</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
         </div>
       </section>
 
