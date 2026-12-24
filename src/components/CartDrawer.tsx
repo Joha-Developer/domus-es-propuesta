@@ -274,7 +274,7 @@ export const CartDrawer: React.FC = () => {
                               type="button"
                               onClick={() => removeItem(item.id)}
                               aria-label={`Eliminar ${item.name} de la cesta`}
-                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none text-[#52524E] transition-colors hover:bg-[#F2F2F0] hover:text-[#0C0C0C]"
+                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-[#52524E] transition-colors hover:bg-[#F2F2F0] hover:text-[#0C0C0C]"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -286,7 +286,7 @@ export const CartDrawer: React.FC = () => {
                                 type="button"
                                 onClick={() => updateQuantity(item.id, -1)}
                                 aria-label={`Restar cantidad de ${item.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
+                                className="inline-flex h-11 w-11 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
                               >
                                 <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -297,7 +297,7 @@ export const CartDrawer: React.FC = () => {
                                 type="button"
                                 onClick={() => updateQuantity(item.id, 1)}
                                 aria-label={`Sumar cantidad de ${item.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
+                                className="inline-flex h-11 w-11 items-center justify-center text-[#0C0C0C] hover:bg-[#F2F2F0]"
                               >
                                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -446,7 +446,7 @@ export const CartDrawer: React.FC = () => {
                             )
                           }
                           aria-label={`Añadir ${product.name} a la cesta`}
-                          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-none bg-[#0C0C0C] px-3 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none bg-[#0C0C0C] px-3 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#262624] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C0C0C]"
                         >
                           + Añadir
                         </button>

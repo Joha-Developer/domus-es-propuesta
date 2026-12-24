@@ -388,7 +388,7 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => scrollToId('resenas')}
-                  className="dm-mono inline-flex min-h-9 items-center text-xs text-[#52524E] underline underline-offset-4 hover:text-[#0C0C0C]"
+                  className="dm-mono inline-flex min-h-11 items-center text-xs text-[#52524E] underline underline-offset-4 hover:text-[#0C0C0C]"
                 >
                   {config.rating}/5 · {config.reviewsCount} opiniones
                 </button>
@@ -489,13 +489,17 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
                                       [group.id]: option.id,
                                     }))
                                   }
-                                  style={{ backgroundColor: option.swatchHex ?? '#0C0C0C' }}
-                                  className={`h-9 w-9 rounded-none border transition-all ${
+                                  className={`inline-flex h-11 w-11 items-center justify-center rounded-none border bg-[#FAFAFA] p-1 transition-all ${
                                     selected
                                       ? 'border-2 border-[#0C0C0C] ring-2 ring-[#0C0C0C] ring-offset-2 ring-offset-[#FAFAFA]'
                                       : 'border-[#D4D4CE] hover:border-[#0C0C0C]'
                                   }`}
                                 >
+                                  <span
+                                    aria-hidden="true"
+                                    style={{ backgroundColor: option.swatchHex ?? '#0C0C0C' }}
+                                    className="block h-full w-full border border-[#0C0C0C]/15"
+                                  />
                                   <span className="sr-only">{option.label}</span>
                                 </button>
                               );
