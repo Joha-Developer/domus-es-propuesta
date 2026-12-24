@@ -7,12 +7,13 @@ import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { ProductLandingTemplate } from './components/ProductLandingTemplate';
 import { CategoryPage } from './pages/CategoryPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 const AppShell: React.FC = () => {
-  const { route, isNotFound, activeLanding, activeInfoPage, activeCategory } = useRouter();
+  const { route, isNotFound, isCatalog, activeLanding, activeInfoPage, activeCategory } = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleClearFilters = () => {
@@ -33,11 +34,14 @@ const AppShell: React.FC = () => {
           <InfoPage config={activeInfoPage} />
         ) : activeCategory ? (
           <CategoryPage category={activeCategory} />
-        ) : route === '/' || !activeLanding ? (
-          <HomePage
+        ) : isCatalog ? (
+          <CatalogPage
             searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
             onClearFilters={handleClearFilters}
           />
+        ) : route === '/' || !activeLanding ? (
+          <HomePage />
         ) : (
           <ProductLandingTemplate config={activeLanding} />
         )}

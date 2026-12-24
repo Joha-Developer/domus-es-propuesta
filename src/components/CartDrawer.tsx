@@ -235,7 +235,7 @@ export const CartDrawer: React.FC = () => {
                     type="button"
                     onClick={() => {
                       handleClose();
-                      navigate('/', { anchor: 'catalogo' });
+                      navigate('/catalogo');
                     }}
                     className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1B3B5A] px-5 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
                   >

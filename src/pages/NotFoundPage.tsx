@@ -26,7 +26,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSearchQuery(localQuery.trim());
-    navigate('/', { anchor: 'catalogo' });
+    navigate('/catalogo');
   };
 
   return (
@@ -86,12 +86,24 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ setSearchQuery }) =>
               type="button"
               onClick={() => {
                 setSearchQuery('');
-                navigate('/');
+                navigate('/catalogo');
               }}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
             >
+              <span>Explorar catálogo</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                navigate('/');
+              }}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#CFC4B4] bg-[#FFFFFF] px-6 text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#1B3B5A] hover:text-[#1B3B5A]"
+            >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Volver a la tienda</span>
+              <span>Volver al inicio</span>
             </button>
 
             <a

@@ -692,66 +692,66 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
       <section className="border-y border-[#E5DDD2] bg-[#F1ECE4] text-[#1C1917]">
         {/* Cómo usar (3 pasos) */}
         <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <Reveal>
+          <Reveal scale={false}>
             <h2 className="dm-display text-3xl font-semibold text-[#1C1917] sm:text-4xl">
               {config.demoSection.heading}
             </h2>
+          </Reveal>
 
-            <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-5">
-                <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#E5DDD2] bg-[#FFFFFF]">
-                  {activeChapter && (
-                    <img
-                      key={activeChapter.id}
-                      src={assetUrl(activeChapter.image)}
-                      alt={activeChapter.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                </div>
-                {activeChapter?.caption && (
-                  <p className="mt-3 text-xs leading-relaxed text-[#57534E] sm:text-sm">
-                    {activeChapter.caption}
-                  </p>
+          <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            <Reveal delay={75} className="lg:col-span-5">
+              <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#E5DDD2] bg-[#FFFFFF]">
+                {activeChapter && (
+                  <img
+                    key={activeChapter.id}
+                    src={assetUrl(activeChapter.image)}
+                    alt={activeChapter.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
                 )}
               </div>
+              {activeChapter?.caption && (
+                <p className="mt-3 text-xs leading-relaxed text-[#57534E] sm:text-sm">
+                  {activeChapter.caption}
+                </p>
+              )}
+            </Reveal>
 
-              <div className="flex flex-col gap-3 lg:col-span-7">
-                {config.demoSection.chapters.map((chapter, idx) => {
-                  const active = idx === activeChapterIdx;
-                  return (
-                    <button
-                      key={chapter.id}
-                      type="button"
-                      onClick={() => setActiveChapterIdx(idx)}
-                      aria-pressed={active}
-                      className={`flex min-h-11 w-full flex-col gap-1.5 rounded-2xl border p-5 text-left transition-colors sm:p-6 ${
-                        active
-                          ? 'border-2 border-[#1B3B5A] bg-[#FFFFFF]'
-                          : 'border-[#E5DDD2] bg-[#FAF8F4]/70 hover:border-[#CFC4B4] hover:bg-[#FFFFFF]'
+            <Reveal delay={150} scale={false} className="flex flex-col gap-3 lg:col-span-7">
+              {config.demoSection.chapters.map((chapter, idx) => {
+                const active = idx === activeChapterIdx;
+                return (
+                  <button
+                    key={chapter.id}
+                    type="button"
+                    onClick={() => setActiveChapterIdx(idx)}
+                    aria-pressed={active}
+                    className={`flex min-h-11 w-full flex-col gap-1.5 rounded-2xl border p-5 text-left transition-colors sm:p-6 ${
+                      active
+                        ? 'border-2 border-[#1B3B5A] bg-[#FFFFFF]'
+                        : 'border-[#E5DDD2] bg-[#FAF8F4]/70 hover:border-[#CFC4B4] hover:bg-[#FFFFFF]'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-[0.08em] ${
+                        active ? 'text-[#1B3B5A]' : 'text-[#57534E]'
                       }`}
                     >
-                      <span
-                        className={`text-xs font-semibold uppercase tracking-[0.08em] ${
-                          active ? 'text-[#1B3B5A]' : 'text-[#57534E]'
-                        }`}
-                      >
-                        Paso {idx + 1}
-                      </span>
-                      <p className="dm-display text-xl font-semibold text-[#1C1917]">
-                        {chapter.title}
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#57534E]">
-                        {chapter.subtitle}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
+                      Paso {idx + 1}
+                    </span>
+                    <p className="dm-display text-xl font-semibold text-[#1C1917]">
+                      {chapter.title}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#57534E]">
+                      {chapter.subtitle}
+                    </p>
+                  </button>
+                );
+              })}
+            </Reveal>
+          </div>
         </div>
 
         {/* Ficha técnica y Contenido de la caja */}
@@ -822,52 +822,53 @@ export const ProductLandingTemplate: React.FC<ProductLandingTemplateProps> = ({
               className="border-b border-[#E5DDD2] bg-[#FAF8F4] py-14 lg:py-20"
             >
               <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-                <Reveal delay={index * 60}>
-                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                    <div
-                      className={`order-2 lg:col-span-6 ${
-                        isImageLeftDesktop ? 'lg:order-2' : 'lg:order-1'
-                      }`}
-                    >
-                      <h2 className="dm-display text-3xl font-semibold text-[#1C1917] sm:text-4xl">
-                        {block.title}
-                      </h2>
-                      <p className="dm-body mt-4 text-base text-[#57534E]">
-                        {renderRichBody(block.body)}
-                      </p>
-                      <ul className="mt-6 space-y-2.5 border-t border-[#E5DDD2] pt-5">
-                        {block.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 text-sm font-medium text-[#1C1917] sm:text-base"
-                          >
-                            <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B3B5A]"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <Reveal
+                    delay={75}
+                    scale={false}
+                    className={`order-2 lg:col-span-6 ${
+                      isImageLeftDesktop ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <h2 className="dm-display text-3xl font-semibold text-[#1C1917] sm:text-4xl">
+                      {block.title}
+                    </h2>
+                    <p className="dm-body mt-4 text-base text-[#57534E]">
+                      {renderRichBody(block.body)}
+                    </p>
+                    <ul className="mt-6 space-y-2.5 border-t border-[#E5DDD2] pt-5">
+                      {block.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm font-medium text-[#1C1917] sm:text-base"
+                        >
+                          <span
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B3B5A]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
 
-                    <div
-                      className={`order-1 lg:col-span-6 ${
-                        isImageLeftDesktop ? 'lg:order-1' : 'lg:order-2'
-                      }`}
-                    >
-                      <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4]">
-                        <img
-                          src={assetUrl(block.image)}
-                          alt={block.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
+                  <Reveal
+                    delay={0}
+                    className={`order-1 lg:col-span-6 ${
+                      isImageLeftDesktop ? 'lg:order-1' : 'lg:order-2'
+                    }`}
+                  >
+                    <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#E5DDD2] bg-[#F1ECE4]">
+                      <img
+                        src={assetUrl(block.image)}
+                        alt={block.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
-                  </div>
-                </Reveal>
+                  </Reveal>
+                </div>
               </div>
             </section>
           );

@@ -78,7 +78,11 @@ while ((infoMatch = infoPattern.exec(infoContent)) !== null) {
   });
 }
 
-const allRoutes = [...productRoutes, ...categoryRoutes, ...infoRoutes];
+const staticRoutes = [
+  { route: '/catalogo', title: 'Catálogo completo | Domus-ES' },
+];
+
+const allRoutes = [...staticRoutes, ...productRoutes, ...categoryRoutes, ...infoRoutes];
 
 for (const entry of allRoutes) {
   writeRouteHtml(entry.route, entry.title);
@@ -93,5 +97,5 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
 console.log(
-  `Pre-renderizado completado: ${allRoutes.length} rutas (${productRoutes.length} productos, ${categoryRoutes.length} categorías, ${infoRoutes.length} legales/ayuda) + 404.html + .nojekyll.`
+  `Pre-renderizado completado: ${allRoutes.length} rutas (${staticRoutes.length} catálogo, ${productRoutes.length} productos, ${categoryRoutes.length} categorías, ${infoRoutes.length} legales/ayuda) + 404.html + .nojekyll.`
 );

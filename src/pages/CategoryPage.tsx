@@ -107,7 +107,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
             </p>
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/catalogo')}
               className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1B3B5A] px-6 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#132B42]"
             >
               Ir al catálogo completo
@@ -116,7 +116,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
         ) : (
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
             {categoryProducts.map((product, idx) => (
-              <Reveal key={product.id} delay={(idx % 4) * 60} className="h-full">
+              <Reveal key={product.id} delay={(idx % 4) * 75} className="h-full">
                 <ProductCard product={product} eager={idx < 4} />
               </Reveal>
             ))}

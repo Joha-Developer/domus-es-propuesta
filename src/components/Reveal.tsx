@@ -4,6 +4,7 @@ interface RevealProps {
   children: React.ReactNode;
   delay?: number;
   y?: number;
+  scale?: boolean;
   className?: string;
 }
 
@@ -16,7 +17,8 @@ function getPrefersReducedMotion(): boolean {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  y = 20,
+  y = 28,
+  scale = true,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -58,8 +60,8 @@ export const Reveal: React.FC<RevealProps> = ({
         }
       },
       {
-        threshold: 0.04,
-        rootMargin: '0px 0px -24px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -48px 0px',
       }
     );
 
@@ -72,18 +74,35 @@ export const Reveal: React.FC<RevealProps> = ({
     return <div className={className}>{children}</div>;
   }
 
+  const useCustomY = y !== 28;
+  const hiddenTransformClasses = `${useCustomY ? '' : 'translate-y-7'} ${
+    scale ? 'scale-[0.97]' : ''
+  }`;
+  const customTransform = useCustomY
+    ? isVisible
+      ? `translate3d(0, 0, 0) scale(1)`
+      : `translate3d(0, ${y}px, 0) scale(${scale ? 0.97 : 1})`
+    : undefined;
+
   return (
     <div
       ref={ref}
       onTransitionEnd={(e) => {
-        if (isVisible && e.target === e.currentTarget && e.propertyName === 'transform') {
+        if (
+          isVisible &&
+          e.target === e.currentTarget &&
+          (e.propertyName === 'transform' || e.propertyName === 'opacity')
+        ) {
           setIsSettled(true);
         }
       }}
-      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
+      className={`transition-[opacity,transform] duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible
+          ? 'opacity-100 translate-y-0 scale-100'
+          : `opacity-0 ${hiddenTransformClasses}`
+      } ${className}`}
       style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(0, ${y}px, 0)`,
+        ...(customTransform ? { transform: customTransform } : {}),
         transitionDelay: `${delay}ms`,
         willChange: isSettled ? 'auto' : 'transform, opacity',
       }}

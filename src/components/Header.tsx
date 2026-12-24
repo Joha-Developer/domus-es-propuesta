@@ -25,7 +25,7 @@ const FEATURED_PRODUCTS = (['brasa', 'amparo'] as const)
   .filter((product): product is NonNullable<typeof product> => Boolean(product));
 
 export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
-  const { route, activeCategory, navigate } = useRouter();
+  const { route, isCatalog, activeCategory, navigate } = useRouter();
   const { totalItems, openDrawer } = useCart();
   const { scrollToId } = useLenis();
 
@@ -126,10 +126,8 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
     setMobileMenuOpen(false);
     setMegaMenuOpen(false);
     setMobileSearchOpen(false);
-    if (route !== '/') {
-      navigate('/', { anchor: 'catalogo' });
-    } else {
-      scrollToId('catalogo');
+    if (route !== '/catalogo') {
+      navigate('/catalogo');
     }
   };
 
@@ -207,9 +205,14 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
             className="hidden lg:flex lg:items-center lg:gap-7"
           >
             <a
-              href="#catalogo"
-              onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
-              className="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium text-[#1C1917] underline-offset-4 transition-colors hover:text-[#1B3B5A] hover:underline"
+              href={assetUrl('/catalogo')}
+              onClick={(e) => handleRouteClick(e, '/catalogo')}
+              aria-current={isCatalog ? 'page' : undefined}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm underline-offset-4 transition-colors hover:text-[#1B3B5A] hover:underline ${
+                isCatalog
+                  ? 'font-semibold text-[#1B3B5A] underline'
+                  : 'font-medium text-[#1C1917]'
+              }`}
             >
               Catálogo
             </a>
@@ -417,11 +420,13 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
                       Categorías Domus-ES
                     </p>
                     <a
-                      href="#catalogo"
-                      onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
-                      className="text-xs font-semibold text-[#1B3B5A] underline-offset-4 hover:underline"
+                      href={assetUrl('/catalogo')}
+                      onClick={(e) => handleRouteClick(e, '/catalogo')}
+                      aria-current={isCatalog ? 'page' : undefined}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B3B5A] underline-offset-4 hover:underline"
                     >
-                      Todo el catálogo
+                      <span>Todo el catálogo</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
 
@@ -643,15 +648,16 @@ export const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) =
             <ul className="divide-y divide-[#E5DDD2] overflow-hidden rounded-xl border border-[#E5DDD2] bg-[#FFFFFF]">
               <li>
                 <a
-                  href="#catalogo"
-                  onClick={(e) => handleRouteClick(e, '/', 'catalogo')}
+                  href={assetUrl('/catalogo')}
+                  onClick={(e) => handleRouteClick(e, '/catalogo')}
+                  aria-current={isCatalog ? 'page' : undefined}
                   className={`flex min-h-11 items-center justify-between px-3.5 text-sm font-semibold transition-colors ${
-                    route === '/'
+                    isCatalog
                       ? 'bg-[#EBF1F6] text-[#1B3B5A]'
                       : 'text-[#1C1917] hover:bg-[#F1ECE4]/60'
                   }`}
                 >
-                  <span>Todo el catálogo</span>
+                  <span>Catálogo</span>
                   <span className="dm-price text-xs">{PRODUCTS.length}</span>
                 </a>
               </li>

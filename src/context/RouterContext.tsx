@@ -11,6 +11,7 @@ export type AppRoute = RoutePath;
 interface RouterContextValue {
   route: RoutePath;
   isNotFound: boolean;
+  isCatalog: boolean;
   activeLanding: ProductLandingConfig | null;
   activeInfoPage: InfoPageConfig | null;
   activeCategory: DepartmentMeta | null;
@@ -60,6 +61,10 @@ export function resolveRoute(rawPath: string): ResolvedRoute {
     return { route: '/', isNotFound: false };
   }
 
+  if (clean === '/catalogo') {
+    return { route: '/catalogo', isNotFound: false };
+  }
+
   const infoPageSlug = clean.startsWith('/') ? clean.slice(1) : clean;
   if (infoPageSlug && !infoPageSlug.includes('/') && INFO_PAGES_MAP[infoPageSlug]) {
     return { route: INFO_PAGES_MAP[infoPageSlug].route, isNotFound: false };
@@ -95,6 +100,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const { scrollToTop, scrollToId } = useLenis();
 
   const { isNotFound } = useMemo(() => resolveRoute(route), [route]);
+  const isCatalog = !isNotFound && route === '/catalogo';
   const activeLanding = useMemo(() => (isNotFound ? null : getLandingByRoute(route)), [isNotFound, route]);
   const activeInfoPage = useMemo(() => (isNotFound ? null : getInfoPageByRoute(route)), [isNotFound, route]);
   const activeCategory = useMemo(() => {
@@ -138,6 +144,8 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     if (isNotFound) {
       document.title = 'Página no encontrada (404) — Domus-ES';
+    } else if (isCatalog) {
+      document.title = 'Catálogo completo — Domus-ES';
     } else if (activeLanding) {
       document.title = activeLanding.seoTitle ?? `${activeLanding.productLabel} | Domus-ES`;
     } else if (activeCategory) {
@@ -147,7 +155,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     } else {
       document.title = 'Domus-ES · Tienda online en España con pago contra reembolso';
     }
-  }, [isNotFound, activeLanding, activeCategory, activeInfoPage]);
+  }, [isNotFound, isCatalog, activeLanding, activeCategory, activeInfoPage]);
 
   useEffect(() => {
     const handlePopOrHash = () => {
@@ -166,7 +174,15 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   return (
     <RouterContext.Provider
-      value={{ route, isNotFound, activeLanding, activeInfoPage, activeCategory, navigate }}
+      value={{
+        route,
+        isNotFound,
+        isCatalog,
+        activeLanding,
+        activeInfoPage,
+        activeCategory,
+        navigate,
+      }}
     >
       {children}
     </RouterContext.Provider>
